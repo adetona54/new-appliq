@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* Keep tailwind.config.ts as the single source of brand tokens (CLAUDE.md §4).
+   Tailwind v4 is CSS-first, but @config lets the existing JS config stay
+   authoritative so tokens live in one place. Path is relative to this file. */
+@config "../tailwind.config.ts";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  /* Brand tokens from tailwind.config.ts (paper background, ink text). */
+  background-color: theme(colors.paper);
+  color: theme(colors.ink);
+  font-family: theme(fontFamily.sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

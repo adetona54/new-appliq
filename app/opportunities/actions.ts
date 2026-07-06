@@ -1,0 +1,143 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { OpportunityType, MaterialStatus } from "@prisma/client";
+import { prisma } from "@/lib/db";
+import { getCurrentUser } from "@/lib/current-user";
+
+// ---------------------------------------------------------------------------
+// Pillar 1 server actions. Every mutation is scoped to getCurrentUser() so a
+// user can only ever touch their own opportunities/materials — the ownership
+// checks here are the authorization boundary until NextAuth arrives.
+// ---------------------------------------------------------------------------
+
+function str(formData: FormData, key: string): string {
+  return (formData.get(key) as string | null)?.trim() ?? "";
+}
+
+function optionalStr(formData: FormData, key: string): string | null {
+  const v = str(formData, key);
+  return v.length > 0 ? v : null;
+}
+
+/** Resolve a material only if it belongs to the current user. Throws otherwise. */
+async function ownedMaterial(materialId: string) {
+  const user = await getCurrentUser();
+  const material = await prisma.requiredMaterial.findUnique({
+    where: { id: materialId },
+    include: { opportunity: { select: { id: true, userId: true } } },
+  });
+  if (!material || material.opportunity.userId !== user.id) {
+    throw new Error("Material not found");
+  }
+  return material;
+}
+
+/** Resolve an opportunity only if it belongs to the current user. Throws otherwise. */
+async function ownedOpportunity(opportunityId: string) {
+  const user = await getCurrentUser();
+  const opportunity = await prisma.opportunity.findUnique({
+    where: { id: opportunityId },
+    select: { id: true, userId: true },
+  });
+  if (!opportunity || opportunity.userId !== user.id) {
+    throw new Error("Opportunity not found");
+  }
+  return opportunity;
+}
+
+export async function createOpportunity(formData: FormData) {
+  const user = await getCurrentUser();
+
+  const title = str(formData, "title");
+  if (!title) throw new Error("Title is required");
+
+  const typeRaw = str(formData, "type");
+  const type =
+    typeRaw in OpportunityType
+      ? (typeRaw as OpportunityType)
+      : OpportunityType.OTHER;
+
+  const deadlineRaw = optionalStr(formData, "deadline");
+  const deadline = deadlineRaw ? new Date(deadlineRaw) : null;
+
+  const opportunity = await prisma.opportunity.create({
+    data: {
+      userId: user.id,
+      title,
+      type,
+      organization: optionalStr(formData, "organization"),
+      applicationUrl: optionalStr(formData, "applicationUrl"),
+      deadline: deadline && !Number.isNaN(deadline.getTime()) ? deadline : null,
+    },
+  });
+
+  revalidatePath("/");
+  redirect(`/opportunities/${opportunity.id}`);
+}
+
+export async function deleteOpportunity(opportunityId: string) {
+  await ownedOpportunity(opportunityId);
+  await prisma.opportunity.delete({ where: { id: opportunityId } });
+  revalidatePath("/");
+  redirect("/");
+}
+
+export async function addMaterial(opportunityId: string, formData: FormData) {
+  await ownedOpportunity(opportunityId);
+
+  const label = str(formData, "label");
+  if (!label) throw new Error("Material label is required");
+
+  await prisma.requiredMaterial.create({
+    data: {
+      opportunityId,
+      label,
+      note: optionalStr(formData, "note"),
+      // New materials start Missing — the checklist's whole point is watching
+      // them move toward Ready.
+      status: MaterialStatus.MISSING,
+    },
+  });
+
+  revalidatePath(`/opportunities/${opportunityId}`);
+  revalidatePath("/");
+}
+
+export async function updateMaterialStatus(
+  materialId: string,
+  status: MaterialStatus,
+) {
+  if (!(status in MaterialStatus)) throw new Error("Invalid status");
+  const material = await ownedMaterial(materialId);
+
+  await prisma.requiredMaterial.update({
+    where: { id: materialId },
+    data: { status },
+  });
+
+  revalidatePath(`/opportunities/${material.opportunity.id}`);
+  revalidatePath("/");
+}
+
+export async function updateMaterial(materialId: string, formData: FormData) {
+  const material = await ownedMaterial(materialId);
+
+  const label = str(formData, "label");
+  if (!label) throw new Error("Material label is required");
+
+  await prisma.requiredMaterial.update({
+    where: { id: materialId },
+    data: { label, note: optionalStr(formData, "note") },
+  });
+
+  revalidatePath(`/opportunities/${material.opportunity.id}`);
+}
+
+export async function deleteMaterial(materialId: string) {
+  const material = await ownedMaterial(materialId);
+  await prisma.requiredMaterial.delete({ where: { id: materialId } });
+  revalidatePath(`/opportunities/${material.opportunity.id}`);
+  revalidatePath("/");
+}

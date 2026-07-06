@@ -1,0 +1,153 @@
+// Appliq — Data Model
+// Maps to Product Pillars 1–5 in CLAUDE.md (Document Checklist, Pipeline, Reminders,
+// Urgency, Dashboard). Urgency (hot/warm/cool) is derived at query time from
+// `deadline`, not stored — do not add an `urgency` column.
+// Pillars 6–8 (Add by Link, Discovery, Community Sharing) are intentionally NOT
+// modeled yet — do not add speculative fields/tables for them until those pillars
+// are actually scoped.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum OpportunityType {
+  HACKATHON
+  GRANT
+  RESEARCH_COMPETITION
+  INTERNSHIP
+  SCHOLARSHIP
+  FELLOWSHIP
+  ACCELERATOR       // e.g. Y Combinator — referenced explicitly in the canonical landing page
+  EXCHANGE_PROGRAM  // referenced in the landing page's ticker copy
+  OTHER
+}
+
+// Pillar 2: Opportunity Pipeline — 5-stage kanban, sourced from the canonical
+// landing page design (docs/Appliq Landing.html). This replaced an earlier
+// 4-stage model (Saved -> In Progress -> Submitted -> Result) — do not
+// reintroduce those old stage names.
+enum Stage {
+  SAVED
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+// Pillar 3: Smart Deadline Reminders. PUSH is the v1 channel (fixed cadence:
+// 7 days out, 3 days out, morning-of — see CLAUDE.md Pillar 3). EMAIL is v1
+// fallback. SMS/WHATSAPP are near-term extensions, not v1-blocking.
+enum ReminderChannel {
+  PUSH
+  EMAIL
+  SMS
+  WHATSAPP
+}
+
+enum ReminderStatus {
+  SCHEDULED
+  SENT
+  FAILED
+  CANCELLED
+}
+
+// ---------------------------------------------------------------------------
+// Core models
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String?  // nullable to support OAuth-only accounts (NextAuth)
+  name          String
+  school        String?
+  fieldOfStudy  String?
+  country       String?  // used to tailor reminder channel defaults (e.g. WhatsApp-first regions)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  opportunities Opportunity[]
+
+  @@map("users")
+}
+
+model Opportunity {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title              String
+  type               OpportunityType
+  organization        String?
+  description         String?
+  applicationUrl       String?
+  eligibility          String?
+  fundingValue        String?         // stored as string: values vary wildly in format ("$5,000", "Full tuition")
+  deadline             DateTime?
+
+  stage       Stage    @default(SAVED)
+  // No separate outcome field: Stage itself carries the result (OFFER / REJECTED
+  // are terminal stages in the 5-stage pipeline), unlike the earlier model where
+  // outcome was tracked separately from stage.
+
+  requiredMaterials RequiredMaterial[]
+  reminders         Reminder[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, stage])
+  @@index([userId, deadline])
+  @@map("opportunities")
+}
+
+// Pillar 1: Document Checklist — THE core wedge feature. Do not simplify this
+// back to a boolean "completed" flag; the three-state model (Missing/In
+// Progress/Ready) is the product's signature interaction, shown as a status
+// pill + icon (· / ◐ / ✓) in the canonical design.
+enum MaterialStatus {
+  MISSING
+  IN_PROGRESS
+  READY
+}
+
+model RequiredMaterial {
+  id             String         @id @default(cuid())
+  opportunityId  String
+  opportunity    Opportunity    @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  label          String         // e.g. "Personal statement", "Academic transcript", "Recommendation — Prof. X"
+  note           String?        // e.g. "650 words · final", "Requested Apr 18" — short status context shown under the label
+  status         MaterialStatus @default(MISSING)
+
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@map("required_materials")
+}
+
+// Pillar 2: Smart Deadline Reminders
+model Reminder {
+  id             String          @id @default(cuid())
+  opportunityId  String
+  opportunity    Opportunity     @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  channel        ReminderChannel
+  scheduledFor   DateTime
+  sentAt         DateTime?
+  status         ReminderStatus  @default(SCHEDULED)
+
+  createdAt      DateTime        @default(now())
+
+  @@index([status, scheduledFor])
+  @@map("reminders")
+}

@@ -1,0 +1,224 @@
+# CLAUDE.md — Appliq
+
+This file gives Claude Code persistent context on the Appliq project. It is loaded automatically at the start of every session. Keep it accurate and up to date — when a decision changes, update this file in the same PR.
+
+---
+
+## 1. Product Overview
+
+**Appliq** is a web application that helps students — primarily undergraduates and graduate students — track and manage applications for opportunities: scholarships, fellowships, internships, accelerators, competitions, grants, and exchange programs.
+
+**Core insight:** Students don't miss opportunities because they don't know about them — they miss them because they lose track of what's actually required (which document is done, which is missing) and forget to act before the deadline. Appliq is an organization and follow-through tool, not a discovery/aggregator tool. Discovery is a stretch goal, not the core wedge.
+
+**The core wedge, specifically: the per-opportunity document checklist.** Every opportunity has its own checklist — personal statement, transcript, recommendation letters, proof of citizenship, CV, etc. — each in one of three states: `Missing`, `In Progress`, `Ready`. This is the headline feature and the thing that differentiates Appliq from a generic task manager or spreadsheet. Do not bury this behind the pipeline/dashboard views — it should be the first thing a new user experiences.
+
+**Market positioning: Pan-African, not single-country.** Appliq is built for African students broadly — the landing page explicitly names Lagos, Accra, Nairobi, Kigali, Dakar, and Addis Ababa, and personas are drawn from Nigeria, Ghana, and Kenya. This supersedes the earlier "Nigerian university / UNILAG-anchor" framing. The underlying design constraint is unchanged and still applies broadly across these markets: **any feature decision should be checked against "does this still work for a mobile-first student on an inconsistent data connection?"** — that test just isn't limited to Lagos alone anymore.
+
+**Full product brief:** see `docs/Appliq_Product_Brief.md` for background research and success metrics. Note: the brief's persona and market framing predates this repositioning — Sections 3 and 4 of this file are the current source of truth on target users and positioning; update the brief to match when it's next revised.
+
+---
+
+## 2. Product Pillars (build in this order)
+
+1. **Document Checklist** — the core wedge. Per-opportunity list of required materials, each in state `Missing → In Progress → Ready`, with a completion percentage. Build this first and make it the centerpiece of the first usable version — not a secondary field on an opportunity record.
+2. **Opportunity Pipeline** — track opportunities through a 5-stage kanban: `Saved → Applied → Interview → Offer → Rejected`. This replaced an earlier 4-stage model (`Saved → In Progress → Submitted → Result`) — do not reintroduce the old stage names.
+3. **Smart Deadline Reminders** — browser push reminders at fixed intervals: **7 days out, 3 days out, morning-of**. Explicitly designed to avoid "11pm the night before" panic — spacing is a deliberate product decision, not just a default. Email/SMS/WhatsApp channels are a near-term extension of this, not a v1 requirement (see Tech Stack notes).
+4. **Urgency System** — visual/color treatment tied to time-to-deadline: **hot** (≤7 days), **warm** (≤14 days), **cool** (14+ days). Applies consistently across the dashboard, pipeline cards, and reminder copy — the same thresholds everywhere, not re-derived per screen.
+5. **Progress Dashboard** — at-a-glance home view: deadlines this week, documents ready, average readiness %, most-urgent opportunity, upcoming list. This is downstream of 1–4, not a separate data source.
+6. **Add by Link** — paste a URL, Appliq extracts deadline and requirements automatically. Real feature, not a stretch goal, but sequence it after 1–5 are solid since it depends on having a real opportunity/checklist data model to populate.
+7. **(Stretch) Discovery Layer** — curated/personalized opportunity feed. Do not start this until 1–6 are solid.
+8. **(Stretch) Community Sharing** — organizers publish curated opportunity lists to members. Do not start until 1–6 are solid.
+
+**Build order rationale:** data model → backend → frontend (using the landing page's design system as the visual anchor) → reminders/urgency logic, in that sequence. Reminders and urgency are the most operationally fiddly piece (timing logic, timezone handling, consistent thresholds across screens) — treat as their own isolated workstream, not a bolt-on at the end.
+
+---
+
+## 3. Target Users (build for these, in this priority order)
+
+Personas are now grounded in the landing page's actual testimonial/persona set — use these names and situations as the concrete reference point when reasoning about a feature, rather than the more abstract personas in the original brief.
+
+1. **Amina — final-year undergraduate, Lagos, Nigeria** (primary). Tracking 14 scholarship applications while finishing her thesis. Needs to know every document's status without opening 14 folders. Mobile-first, time-poor — design every flow assuming short mobile bursts between classes, not long desktop sessions.
+2. **Kofi — Master's student, Accra, Ghana** (secondary). Pursuing PhD funding across 6 different international programs simultaneously. Needs one pipeline, one dashboard, one source of truth — this persona is the argument for the Progress Dashboard pillar.
+3. **Fatima — early-career professional, Nairobi, Kenya** (secondary). Balancing a job while applying to fellowships and accelerators. Needs reminders timed right (7 days / 3 days / morning-of), not an 11pm-the-day-before panic — this persona is the argument for the Reminders + Urgency pillars.
+4. **The Campus Community Organizer** (tertiary/expansion) — wants to share curated opportunity lists with a peer group. Justifies the Community Sharing stretch pillar — don't build for them before 1–6 are done.
+
+---
+
+## 4. Brand & Design System
+
+> **Superseded notice:** this section previously described a dark indigo/electric-violet/Space-Grotesk identity from an early moodboard exploration. That direction is retired. The design below is sourced directly from the built landing page (`docs/Appliq Landing.html` — a React/Babel bundle) and is canonical. If you see the old violet/indigo palette referenced anywhere in old assets or conversation history, it's stale.
+
+The product should feel like **an editorial, warm, high-stakes-aware companion** — closer to a well-designed print magazine than a SaaS dashboard. Confident serif display type, warm paper tones, and a single loud accent color (lime) used sparingly for emphasis and action.
+
+### Design principles (apply to every UI decision)
+- **Editorial, not corporate-SaaS.** Serif display headlines with italic emphasis words, generous whitespace, magazine-style section tags (small caps, mono font) — not rounded corporate cards.
+- **Document-first.** The checklist (Missing/In Progress/Ready) is the product's signature interaction. Any new feature should ask "does this make the checklist more central, or does it compete with it for attention?"
+- **Urgency is honest, not decorative.** The hot/warm/cool color system exists to make time-to-deadline legible at a glance — apply it consistently, don't invent new urgency treatments per screen.
+- **Specific, not generic.** Real program names, real document types, real cities — "Chevening," "personal statement," "Nairobi" — never generic placeholder copy like "Opportunity #1" or "Document A."
+- **Warm, not saccharine.** The tone is competent-friend, not cheerleader. Copy is direct and a little wry ("Three days isn't three weeks") rather than exclamation-point enthusiasm.
+
+### Color palette
+| Name | Hex | Usage |
+|---|---|---|
+| Paper (cream) | `#F4EFE6` | Primary light background |
+| Ink | `#16140F` | Primary dark background / dark section fills, primary text on paper |
+| Lime | `#C7F23C` | The one loud accent — primary CTAs, progress rings, "ready" states, key numerals. Used the way the old moodboard reserved neon lime: sparingly, for action/emphasis, never as decoration. |
+| Coral | `#FF6A4D` | Urgency/"hot" states, secondary accent blocks |
+| Lilac | `#C9B8FF` | Secondary accent — "saved" pipeline stage, tertiary feature blocks |
+| Sky | `#9BD4FF` | Tertiary accent — used sparingly (e.g. "final round" tags) |
+| Butter | `#FFD86B` | Secondary accent — "applied" pipeline stage, warm-urgency states |
+| Muted ink | `#6B655A` | Secondary text, captions, metadata on paper background |
+
+### Typography
+- **Geist** — primary sans-serif, used for body copy, UI labels, and structural text.
+- **Instrument Serif** — display typeface for headlines, used with italic spans for emphasis words within a headline (e.g. "won" and "documents" set in italic serif inside an otherwise sans headline). This italic-word-within-headline pattern is a recurring brand device — reuse it rather than inventing new emphasis treatments.
+- **JetBrains Mono** — for labels, tags, timestamps, section eyebrows, and small data (e.g. "SCHOLARSHIP · MASTERCARD FOUNDATION"), typically uppercase with letter-spacing. This is what gives the product its "structured/data-aware" feel against the warm editorial background.
+
+### Tone/mood keywords
+Editorial · High-stakes-aware · Document-obsessed · Pan-African · Quietly competent · Direct, a little wry
+
+### Recurring UI patterns worth reusing
+- **Completion ring** — circular progress indicator (SVG) showing % of documents ready, used in the hero and dashboard.
+- **Status pill / row states** — `Missing` (·), `In Progress` (◐), `Ready` (✓) as both an icon and a text pill; this three-state pattern should be the standard for any binary-feeling status in the product (don't default to boolean checkboxes where this pattern applies).
+- **Sticker callouts** — small rotated badge elements on the hero ("9,400+ opportunities," "Free for students") — marketing-surface only, not for in-app UI.
+- **Ticker strips** — horizontally scrolling marquee of opportunity types / cities — marketing-surface only.
+
+### Assets
+- Landing page (canonical design source): `docs/Appliq Landing.html`
+- Full product brief: `docs/Appliq_Product_Brief.md` (note: positioning/persona sections there are now superseded by Sections 1 and 3 of this file — see the notice in Section 1)
+- Retired: the original violet/indigo moodboard — kept in history for reference only, not to be used for new work
+
+---
+
+## 5. Tech Stack
+
+> Status: **proposed, pending team ratification.** Claude Code should follow this stack unless the team has explicitly changed it here first — update this section in the same PR as any stack decision, don't let it drift out of date.
+
+- **Frontend:** React + Next.js, TypeScript. Chosen for continuity with the existing landing page approach and for server-side rendering benefits on slower connections.
+- **Styling:** Tailwind CSS, themed with the brand tokens from Section 4 (paper, ink, lime, coral, lilac, sky, butter; Geist, Instrument Serif, JetBrains Mono). Add these as custom Tailwind theme values, not one-off inline colors.
+- **Backend:** Next.js **Server Actions** for mutations, with server components reading directly via Prisma; split into a standalone Node/Express service only if/when it outgrows the monolith. *(Decision, Pillar 1: chose Server Actions over the originally-stated "API routes" — they give `useOptimistic` status updates with far less boilerplate, which matters for instant checklist feedback on shaky connections. Add a REST route handler only where a non-browser client genuinely needs one.)*
+- **Database:** PostgreSQL, accessed via Prisma ORM. Data is relational (users → opportunities → stages → reminders) — do not switch to a document store without a documented reason.
+- **Auth:** NextAuth.js (Auth.js v5) — supports email/password and OAuth (Google). *Not yet installed:* v5 only publishes under the `beta` npm tag, and Pillar 1 shipped with a dev-user stub (`lib/current-user.ts`) instead. Add `next-auth@beta` back to `package.json` in the auth PR and replace `getCurrentUser()`'s body there — that function is the single choke-point.
+- **Notifications infrastructure:**
+  - Push: OneSignal — v1 requirement. Browser push at the fixed 7-day / 3-day / morning-of cadence defined in Pillar 3.
+  - Email: Resend or SendGrid — v1, as a reliable fallback/duplicate channel to push.
+  - SMS/WhatsApp: Twilio (WhatsApp Business API) — near-term extension, not blocking v1. Still the realistic long-term channel for lower-connectivity, WhatsApp-habituated users across the target markets (Nigeria, Ghana, Kenya, and beyond).
+- **Hosting/infra:** Vercel (frontend + API routes), Supabase or Railway (managed Postgres).
+
+**Rationale for future reference:** Firebase/Firestore and MongoDB were considered and rejected — the core data model is relational, and reporting against the success metrics in Section 10 (activation, retention, deadline-save rate) is materially easier in SQL. A native mobile app (React Native) was also considered and deferred — the brief specifies mobile-first *web*, not native; revisit only if push reliability or offline support becomes a hard blocker.
+
+---
+
+## 6. Repository Structure
+
+```
+appliq/
+├── CLAUDE.md                ← this file
+├── README.md
+├── package.json             ← Next.js app at repo root; scripts live here
+├── tailwind.config.ts       ← brand tokens (Section 4) — single source, don't inline hex
+├── .env.example             ← copy to .env; see Section 6a for required vars
+├── docs/
+│   ├── Appliq_Product_Brief.md
+│   └── Appliq Landing.html   ← canonical design source (React/Babel bundle)
+├── prisma/
+│   ├── schema.prisma         ← the data model (see Section 6b) — read this before touching data logic
+│   └── seed.ts               ← demo user + realistic opportunities (`npm run db:seed`)
+├── app/                      ← Next.js App Router (pages + server actions)
+│   ├── layout.tsx            ← root layout, brand fonts
+│   ├── page.tsx              ← home = opportunity list (readiness-first)
+│   └── opportunities/
+│       ├── actions.ts        ← Pillar 1 server actions (all mutations)
+│       ├── new/page.tsx      ← create-opportunity form
+│       └── [id]/page.tsx     ← opportunity detail — the checklist centerpiece
+├── components/               ← UI (CompletionRing, StatusPill/Control, ChecklistPanel/Item, …)
+└── lib/                      ← db (Prisma singleton), current-user (auth stub), completion, urgency, format
+```
+
+There is **no `backend/` directory** — per Section 5 the backend is Server Actions + Prisma inside the Next app, not a separate service. The app uses the **standard root-level layout** (`app/`, `components/`, `lib/` at the repo root), not a `frontend/` subdir — Next resolves `app/` relative to `package.json`. Tailwind's `content` globs and the `@/*` path alias both point at the repo root.
+
+---
+
+## 6a. Commands & Current State
+
+**Stack versions (bleeding edge — match them):** Next.js 15, React 19, Prisma 6, Tailwind CSS 4, Vitest 2. (NextAuth 5 is planned but not yet installed — see Section 5.) When adding code or looking up APIs, target these majors, not older ones — v4/v5 configs differ substantially from v3/v4.
+
+```bash
+npm install
+cp .env.example .env            # then fill in real values (DATABASE_URL is required)
+npm run prisma:generate         # regenerate the Prisma client after any schema.prisma change
+npm run prisma:migrate          # create/apply a dev migration (prisma migrate dev)
+npm run db:seed                 # demo user + sample opportunities (prisma/seed.ts)
+npm run dev                     # Next.js dev server on :3000
+npm run build                   # production build
+npm run lint                    # next lint (ESLint 9 / eslint-config-next)
+npm run test                    # Vitest (unit tests for pure lib/ logic)
+npm run prisma:studio           # browse the DB in Prisma Studio
+```
+
+**Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it.
+
+**Current state (post-Pillar 1):** Pillar 1 (Document Checklist + minimal opportunity CRUD) is built — App Router pages, server actions, and the checklist UI exist and the production build + tests pass. **Not yet done:** real auth (a dev-user stub stands in — Section 5), and Pillars 2–8. Running the app end-to-end requires a reachable Postgres (`DATABASE_URL`) plus `prisma:migrate` + `db:seed`; the schema uses PG enums so there's no SQLite fallback.
+
+**Required env vars** (`.env.example`): `DATABASE_URL` (Postgres) is required for any DB work. `NEXTAUTH_*` matter once auth lands; `GOOGLE_CLIENT_ID/SECRET` (OAuth), `RESEND_API_KEY` or `SENDGRID_API_KEY` (email), `ONESIGNAL_APP_ID/API_KEY` (push), and `TWILIO_*` (SMS/WhatsApp) are only needed once you touch those integrations.
+
+---
+
+## 6b. Data Model (prisma/schema.prisma)
+
+The schema is the architectural anchor and encodes several product invariants as comments — read it before writing any data-layer code. Key relationships and rules:
+
+- **`User → Opportunity → { RequiredMaterial, Reminder }`**, all cascade-deleted from the parent. `passwordHash` is nullable to allow OAuth-only accounts.
+- **`RequiredMaterial` is Pillar 1 (the core wedge).** Its `status` is the three-state `MaterialStatus` enum (`MISSING / IN_PROGRESS / READY`) — never collapse it to a boolean `completed`. Completion % is computed from these, not stored.
+- **`Opportunity.stage`** is the 5-stage `Stage` enum (`SAVED / APPLIED / INTERVIEW / OFFER / REJECTED`). There is deliberately **no separate outcome field** — `OFFER`/`REJECTED` are terminal stages. Do not reintroduce the retired 4-stage model.
+- **Urgency (hot/warm/cool) is derived at query time from `deadline` — there is no `urgency` column.** Compute it from the thresholds in Section 2, Pillar 4; keep those thresholds in one shared helper so every screen agrees.
+- **`fundingValue` is a `String`** on purpose (values vary: "$5,000", "Full tuition").
+- **Pillars 6–8 (Add by Link, Discovery, Community Sharing) are intentionally not modeled.** Do not add speculative tables/columns for them until scoped.
+
+After editing `schema.prisma`, always run `npm run prisma:generate` (and `prisma:migrate` for schema changes) so the client stays in sync.
+
+---
+
+## 7. Coding Conventions
+
+> Fill in with team-agreed standards. Suggested starting points:
+
+- Prefer small, focused PRs per feature over large multi-feature branches.
+- Every feature branch should map to one Product Pillar or one clearly scoped sub-task within a pillar.
+- Write tests alongside feature code, not as a follow-up task.
+- Commit messages should reference which Pillar (1–6) the change belongs to.
+
+---
+
+## 8. Working with Claude Code on This Project
+
+- **One feature or one bug per session.** Run `/clear` between unrelated tasks to avoid context degradation over long sessions.
+- **Write decisions to files, not just chat.** If an architectural decision is made mid-session (e.g., "we're using Postgres, not Mongo"), it must be added to this file or a `docs/decisions.md` log in the same session — conversation history does not persist, this file does.
+- **Use git as the checkpoint.** Claude Code should open a branch and PR per feature so design/PM can review before merge — don't treat a single long session as the final word on a feature.
+- **Reference the design system, don't re-describe it.** When asking Claude Code to build UI, point to Section 4 of this file rather than re-explaining brand tone each time.
+- **Check against the origin-market constraint.** For any feature involving connectivity, notifications, or device assumptions, explicitly verify it still works for a mobile-first student on an inconsistent connection.
+
+---
+
+## 9. Open Questions
+
+1. ~~How far do we lean into the "curated discovery" layer vs. staying laser-focused on tracking as the wedge?~~ **Resolved:** the document checklist is the wedge (Section 1/2). Discovery remains a stretch pillar.
+2. What's the right notification strategy for regions with lower data connectivity or SMS-dependent habits, beyond the v1 push/email baseline?
+3. Should Appliq support team/group applications (common for hackathons/accelerators) in v1, or defer?
+4. What's the right trust model for a future "Community Sharing" feature — open, moderated, or invite-only?
+5. **New:** now that positioning is Pan-African rather than Nigeria-first, which markets beyond Nigeria/Ghana/Kenya (the current persona set) get design/testing priority next?
+6. **New:** the "Add by Link" pillar (paste a URL, auto-extract deadline/requirements) implies some kind of parsing service — is this rules-based per known program, an LLM-based extractor, or a hybrid? Needs a real technical spike before it's scheduled into a sprint.
+
+Do not resolve these unilaterally in code — flag them back to PM/design if a build decision depends on one.
+
+---
+
+## 10. Success Metrics (what "working" means)
+
+- **Activation:** % of signups who save their first opportunity within 48 hours
+- **Retention:** % of users with ≥1 tracked opportunity still active at 30/60/90 days
+- **Core value delivery:** % of tracked opportunities where the user takes an in-app status update before the deadline, vs. missed with no update
+- **Deadline save rate:** self-reported applications submitted on time that would have been missed without Appliq
+- **Waitlist → activated user conversion rate**
+
+Keep these in mind when making implementation tradeoffs — e.g., a feature that improves activation but hurts retention needs a conversation, not a silent ship.
