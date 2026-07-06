@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { OpportunityType, MaterialStatus } from "@prisma/client";
+import { OpportunityType, MaterialStatus, Stage } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 
@@ -75,6 +75,21 @@ export async function createOpportunity(formData: FormData) {
 
   revalidatePath("/");
   redirect(`/opportunities/${opportunity.id}`);
+}
+
+export async function updateStage(opportunityId: string, stage: Stage) {
+  if (!(stage in Stage)) throw new Error("Invalid stage");
+  await ownedOpportunity(opportunityId);
+
+  await prisma.opportunity.update({
+    where: { id: opportunityId },
+    data: { stage },
+  });
+
+  // Stage shows on the board, the home list, and the detail header.
+  revalidatePath("/pipeline");
+  revalidatePath("/");
+  revalidatePath(`/opportunities/${opportunityId}`);
 }
 
 export async function deleteOpportunity(opportunityId: string) {

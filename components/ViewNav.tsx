@@ -1,0 +1,29 @@
+import Link from "next/link";
+
+// List ⇆ Pipeline toggle shared by the two top-level views. `active` is passed
+// by each page, so no client-side usePathname is needed.
+export function ViewNav({ active }: { active: "list" | "pipeline" }) {
+  const items = [
+    { key: "list", href: "/", label: "List" },
+    { key: "pipeline", href: "/pipeline", label: "Pipeline" },
+  ] as const;
+
+  return (
+    <nav className="inline-flex rounded-full border border-ink/10 p-0.5">
+      {items.map((item) => (
+        <Link
+          key={item.key}
+          href={item.href}
+          aria-current={active === item.key ? "page" : undefined}
+          className={`rounded-full px-3.5 py-1.5 font-mono text-xs uppercase tracking-wide transition-colors ${
+            active === item.key
+              ? "bg-ink text-paper"
+              : "text-muted-ink hover:text-ink"
+          }`}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

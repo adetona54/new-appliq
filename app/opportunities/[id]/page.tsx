@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/lib/current-user";
 import { formatType, formatDate } from "@/lib/format";
 import type { MaterialStatusValue } from "@/lib/completion";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
+import { OpportunityStage } from "@/components/OpportunityStage";
+import type { StageValue } from "@/components/StagePill";
 import { ChecklistPanel } from "@/components/ChecklistPanel";
 import { SubmitButton } from "@/components/SubmitButton";
 import { deleteOpportunity } from "@/app/opportunities/actions";
@@ -69,6 +71,13 @@ export default async function OpportunityPage({
           )}
         </div>
       </header>
+
+      <div className="mt-6">
+        <OpportunityStage
+          opportunityId={opportunity.id}
+          stage={opportunity.stage as StageValue}
+        />
+      </div>
 
       <ChecklistPanel opportunityId={opportunity.id} materials={materials} />
 

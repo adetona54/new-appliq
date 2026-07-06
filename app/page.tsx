@@ -5,6 +5,8 @@ import { computeCompletion } from "@/lib/completion";
 import { formatType, formatDate } from "@/lib/format";
 import { CompletionRing } from "@/components/CompletionRing";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
+import { StagePill, type StageValue } from "@/components/StagePill";
+import { ViewNav } from "@/components/ViewNav";
 
 // Per-user, DB-backed view — render on demand rather than prerendering at build
 // (there's no request context or DB during `next build`).
@@ -32,12 +34,15 @@ export default async function HomePage() {
             Every <em>document</em>, every deadline.
           </h1>
         </div>
-        <Link
-          href="/opportunities/new"
-          className="shrink-0 rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90"
-        >
-          New
-        </Link>
+        <div className="flex shrink-0 items-center gap-3">
+          <ViewNav active="list" />
+          <Link
+            href="/opportunities/new"
+            className="rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90"
+          >
+            New
+          </Link>
+        </div>
       </header>
 
       <div className="mt-10 space-y-3">
@@ -76,7 +81,8 @@ export default async function HomePage() {
                     {opp.organization ? ` · ${opp.organization}` : ""}
                   </p>
                   <p className="mt-1 truncate font-serif text-xl">{opp.title}</p>
-                  <div className="mt-2 flex items-center gap-2">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <StagePill stage={opp.stage as StageValue} />
                     <UrgencyBadge deadline={opp.deadline} />
                     {opp.deadline && (
                       <span className="font-mono text-xs text-muted-ink">

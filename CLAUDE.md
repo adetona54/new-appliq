@@ -127,12 +127,13 @@ appliq/
 ├── app/                      ← Next.js App Router (pages + server actions)
 │   ├── layout.tsx            ← root layout, brand fonts
 │   ├── page.tsx              ← home = opportunity list (readiness-first)
+│   ├── pipeline/page.tsx     ← Pillar 2 kanban board (tap-to-move)
 │   └── opportunities/
-│       ├── actions.ts        ← Pillar 1 server actions (all mutations)
+│       ├── actions.ts        ← server actions, all mutations (Pillars 1–2)
 │       ├── new/page.tsx      ← create-opportunity form
 │       └── [id]/page.tsx     ← opportunity detail — the checklist centerpiece
-├── components/               ← UI (CompletionRing, StatusPill/Control, ChecklistPanel/Item, …)
-└── lib/                      ← db (Prisma singleton), current-user (auth stub), completion, urgency, format
+├── components/               ← UI (CompletionRing, Status/Stage Pill+Control, ChecklistPanel, PipelineBoard/Card, ViewNav, …)
+└── lib/                      ← db (Prisma singleton), current-user (auth stub), completion, urgency, pipeline, format
 ```
 
 There is **no `backend/` directory** — per Section 5 the backend is Server Actions + Prisma inside the Next app, not a separate service. The app uses the **standard root-level layout** (`app/`, `components/`, `lib/` at the repo root), not a `frontend/` subdir — Next resolves `app/` relative to `package.json`. Tailwind's `content` globs and the `@/*` path alias both point at the repo root.
@@ -158,7 +159,7 @@ npm run prisma:studio           # browse the DB in Prisma Studio
 
 **Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it.
 
-**Current state (post-Pillar 1):** Pillar 1 (Document Checklist + minimal opportunity CRUD) is built — App Router pages, server actions, and the checklist UI exist and the production build + tests pass. **Not yet done:** real auth (a dev-user stub stands in — Section 5), and Pillars 2–8. Running the app end-to-end requires a reachable Postgres (`DATABASE_URL`) plus `prisma:migrate` + `db:seed`; the schema uses PG enums so there's no SQLite fallback.
+**Current state (post-Pillar 2):** Pillars 1 (Document Checklist + minimal opportunity CRUD) and 2 (Opportunity Pipeline — a 5-stage `/pipeline` kanban with tap-to-move, optimistic + persisted) are built and verified end-to-end against live Postgres. Stage is shown on the home list and detail page too. **Not yet done:** real auth (a dev-user stub stands in — Section 5), and Pillars 3–8. Running the app end-to-end requires a reachable Postgres (`DATABASE_URL`) plus `prisma:migrate` + `db:seed`; the schema uses PG enums so there's no SQLite fallback. **Dev gotcha:** don't run `npm run build` while `npm run dev` is running — they share `.next` and the build clobbers the dev server's chunks (404s); restart dev + clear `.next` if it happens.
 
 **Required env vars** (`.env.example`): `DATABASE_URL` (Postgres) is required for any DB work. `NEXTAUTH_*` matter once auth lands; `GOOGLE_CLIENT_ID/SECRET` (OAuth), `RESEND_API_KEY` or `SENDGRID_API_KEY` (email), `ONESIGNAL_APP_ID/API_KEY` (push), and `TWILIO_*` (SMS/WhatsApp) are only needed once you touch those integrations.
 
