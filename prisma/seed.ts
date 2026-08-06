@@ -1,4 +1,12 @@
-import { PrismaClient, OpportunityType, Stage, MaterialStatus } from "@prisma/client";
+import {
+  PrismaClient,
+  OpportunityType,
+  Stage,
+  MaterialStatus,
+  ReminderChannel,
+  ReminderStatus,
+} from "@prisma/client";
+import { planReminders } from "../lib/reminders";
 
 // Seeds the demo user that getCurrentUser() stands in for until NextAuth lands
 // (see lib/current-user.ts), plus realistic opportunities. Specific, not
@@ -96,7 +104,33 @@ async function main() {
     },
   });
 
-  console.log(`Seeded demo user ${user.email} with 3 opportunities.`);
+  // Pillar 3: schedule the fixed 7d/3d/morning-of email reminders for every
+  // seeded opportunity with a deadline (mirrors syncOpportunityReminders, but
+  // kept inline so the seed stays dependency-free and tsx-runnable).
+  const opportunities = await prisma.opportunity.findMany({
+    where: { userId: user.id },
+    select: { id: true, deadline: true },
+  });
+
+  let reminderCount = 0;
+  for (const opp of opportunities) {
+    const planned = planReminders(opp.deadline);
+    if (planned.length === 0) continue;
+    await prisma.reminder.createMany({
+      data: planned.map((p) => ({
+        opportunityId: opp.id,
+        channel: ReminderChannel.EMAIL,
+        scheduledFor: p.scheduledFor,
+        status: ReminderStatus.SCHEDULED,
+      })),
+    });
+    reminderCount += planned.length;
+  }
+
+  console.log(
+    `Seeded demo user ${user.email} with ${opportunities.length} opportunities ` +
+      `and ${reminderCount} scheduled reminders.`,
+  );
 }
 
 main()

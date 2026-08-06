@@ -155,13 +155,24 @@ npm run build                   # production build
 npm run lint                    # next lint (ESLint 9 / eslint-config-next)
 npm run test                    # Vitest (unit tests for pure lib/ logic)
 npm run prisma:studio           # browse the DB in Prisma Studio
+
+# Pillar 3 — fire the reminder dispatcher by hand in dev (prod runs it on Vercel
+# Cron daily at 08:00 UTC, configured in vercel.json). With CRON_SECRET unset the
+# endpoint is open outside production; with it set, pass ?secret= or a Bearer header.
+curl "http://localhost:3000/api/cron/reminders"
 ```
 
-**Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it.
+**Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`, `pipeline`, `reminders`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it.
 
-**Current state (post-Pillar 2):** Pillars 1 (Document Checklist + minimal opportunity CRUD) and 2 (Opportunity Pipeline — a 5-stage `/pipeline` kanban with tap-to-move, optimistic + persisted) are built and verified end-to-end against live Postgres. Stage is shown on the home list and detail page too. **Not yet done:** real auth (a dev-user stub stands in — Section 5), and Pillars 3–8. Running the app end-to-end requires a reachable Postgres (`DATABASE_URL`) plus `prisma:migrate` + `db:seed`; the schema uses PG enums so there's no SQLite fallback. **Dev gotcha:** don't run `npm run build` while `npm run dev` is running — they share `.next` and the build clobbers the dev server's chunks (404s); restart dev + clear `.next` if it happens.
+**Current state (post-Pillar 3, email track):** Pillars 1 (Document Checklist + minimal opportunity CRUD), 2 (Opportunity Pipeline — a 5-stage `/pipeline` kanban with tap-to-move, optimistic + persisted), and 4 (Urgency — `lib/urgency.ts` + `UrgencyBadge`, applied consistently on the home list, detail header, and pipeline cards) are built and verified end-to-end against live Postgres.
 
-**Required env vars** (`.env.example`): `DATABASE_URL` (Postgres) is required for any DB work. `NEXTAUTH_*` matter once auth lands; `GOOGLE_CLIENT_ID/SECRET` (OAuth), `RESEND_API_KEY` or `SENDGRID_API_KEY` (email), `ONESIGNAL_APP_ID/API_KEY` (push), and `TWILIO_*` (SMS/WhatsApp) are only needed once you touch those integrations.
+**Pillar 3 is half-shipped on purpose — email only, no push yet.** What exists: fixed 7d/3d/morning-of scheduling (`lib/reminders.ts`, pure and `now`-injectable), persistence via the idempotent `syncOpportunityReminders()` (`lib/reminder-service.ts` — the only writer of `Reminder` rows), a `CRON_SECRET`-gated dispatcher at `/api/cron/reminders` that marks each row SENT/FAILED so nothing sends twice, and an editable deadline (`DeadlineControl` + `updateDeadline`) that reconciles the scheduled set on every change. Sending is Resend. **Deliberate layering — keep it:** scheduling math (`reminders.ts`) / persistence (`reminder-service.ts`) / sending (the route) stay separate.
+
+**Open decision, do not resolve in code:** Section 5 lists OneSignal *browser push* as the v1 requirement with email as the fallback; what shipped is the fallback only. The argument for staying email-first is that push on Android Chrome is least reliable exactly when a student is on a bad connection, while email survives being offline for a day. That's a positioning change to Section 5 and needs PM sign-off before either channel is built further.
+
+**Not yet done:** real auth (a dev-user stub stands in — Section 5), browser push, and Pillars 5–8. Running the app end-to-end requires a reachable Postgres (`DATABASE_URL`) plus `prisma:migrate` + `db:seed`; the schema uses PG enums so there's no SQLite fallback. **Dev gotcha:** don't run `npm run build` while `npm run dev` is running — they share `.next` and the build clobbers the dev server's chunks (404s); restart dev + clear `.next` if it happens.
+
+**Required env vars** (`.env.example`): `DATABASE_URL` (Postgres) is required for any DB work. `APP_BASE_URL` builds the links in outgoing email — it must match the port dev actually serves on (3000), or every dev reminder link is dead. Pillar 3 also uses `RESEND_API_KEY` (sending; unset = emails are skipped with a warning, never an error), `CRON_SECRET` (guards the dispatcher; unset = refuses to run in production), and the dev-only `REMINDER_FROM_EMAIL` / `REMINDER_TEST_RECIPIENT` (the Resend sandbox only delivers to the account owner). `NEXTAUTH_*` matter once auth lands; `GOOGLE_CLIENT_ID/SECRET` (OAuth), `ONESIGNAL_APP_ID/API_KEY` (push), and `TWILIO_*` (SMS/WhatsApp) are only needed once you touch those integrations.
 
 ---
 

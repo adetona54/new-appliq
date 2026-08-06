@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
-import { formatType, formatDate } from "@/lib/format";
+import { formatType } from "@/lib/format";
 import type { MaterialStatusValue } from "@/lib/completion";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { OpportunityStage } from "@/components/OpportunityStage";
+import { DeadlineControl } from "@/components/DeadlineControl";
 import type { StageValue } from "@/components/StagePill";
 import { ChecklistPanel } from "@/components/ChecklistPanel";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -54,11 +55,10 @@ export default async function OpportunityPage({
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <UrgencyBadge deadline={opportunity.deadline} />
-          {opportunity.deadline && (
-            <span className="font-mono text-xs text-muted-ink">
-              Deadline {formatDate(opportunity.deadline)}
-            </span>
-          )}
+          <DeadlineControl
+            opportunityId={opportunity.id}
+            deadline={opportunity.deadline ? opportunity.deadline.toISOString() : null}
+          />
           {opportunity.applicationUrl && (
             <a
               href={opportunity.applicationUrl}

@@ -5,6 +5,10 @@ import { redirect } from "next/navigation";
 import { OpportunityType, MaterialStatus, Stage } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
+import { syncOpportunityReminders } from "@/lib/reminder-service";
+import { sendOpportunityAddedEmail } from "@/lib/opportunity-email";
+
+const APP_BASE_URL = process.env.APP_BASE_URL || "http://localhost:3000";
 
 // ---------------------------------------------------------------------------
 // Pillar 1 server actions. Every mutation is scoped to getCurrentUser() so a
@@ -73,8 +77,51 @@ export async function createOpportunity(formData: FormData) {
     },
   });
 
+  // Pillar 3: schedule the 7d/3d/morning-of email reminders for this deadline.
+  await syncOpportunityReminders(opportunity.id);
+
+  // Instant "you're tracking this" confirmation. Never throws, so a mail hiccup
+  // can't fail the creation the user just completed.
+  await sendOpportunityAddedEmail({
+    to: user.email,
+    recipientName: user.name || "there",
+    opportunityTitle: opportunity.title,
+    organization: opportunity.organization,
+    deadline: opportunity.deadline,
+    opportunityUrl: `${APP_BASE_URL}/opportunities/${opportunity.id}`,
+  });
+
   revalidatePath("/");
   redirect(`/opportunities/${opportunity.id}`);
+}
+
+export async function updateDeadline(
+  opportunityId: string,
+  // A `yyyy-mm-dd` string from the date input, or null/"" to clear the deadline.
+  deadline: string | null,
+) {
+  await ownedOpportunity(opportunityId);
+
+  let parsed: Date | null = null;
+  if (deadline && deadline.trim()) {
+    const d = new Date(deadline);
+    parsed = Number.isNaN(d.getTime()) ? null : d;
+  }
+
+  await prisma.opportunity.update({
+    where: { id: opportunityId },
+    data: { deadline: parsed },
+  });
+
+  // Pillar 3: the deadline moved (or was cleared) — reconcile the scheduled
+  // reminders so the 7d/3d/morning-of windows match. Idempotent; clearing the
+  // deadline cancels the scheduled set.
+  await syncOpportunityReminders(opportunityId);
+
+  // Deadline drives urgency on the detail header, the home list, and the board.
+  revalidatePath("/");
+  revalidatePath("/pipeline");
+  revalidatePath(`/opportunities/${opportunityId}`);
 }
 
 export async function updateStage(opportunityId: string, stage: Stage) {
