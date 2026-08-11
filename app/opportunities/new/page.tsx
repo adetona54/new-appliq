@@ -2,6 +2,7 @@ import Link from "next/link";
 import { OpportunityType } from "@prisma/client";
 import { formatType } from "@/lib/format";
 import { SubmitButton } from "@/components/SubmitButton";
+import { ImportFromLink } from "@/components/ImportFromLink";
 import { createOpportunity } from "@/app/opportunities/actions";
 
 const inputClass =
@@ -27,7 +28,11 @@ export default function NewOpportunityPage() {
         checklist next.
       </p>
 
-      <form action={createOpportunity} className="mt-8 space-y-5">
+      <div className="mt-8">
+        <ImportFromLink />
+      </div>
+
+      <form action={createOpportunity} className="mt-6 space-y-5">
         <div className="space-y-1.5">
           <label htmlFor="title" className={labelClass}>
             Title
