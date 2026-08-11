@@ -3,6 +3,7 @@ import { MaterialStatus, ReminderStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { sendReminderEmail } from "@/lib/reminder-email";
 import { isReminderStale } from "@/lib/reminders";
+import { displayName } from "@/lib/format";
 
 // Pillar 3 — reminder dispatcher. Meant to be hit on a schedule (Vercel Cron in
 // prod; manually in dev). Sends every reminder whose fire time has arrived, then
@@ -94,7 +95,7 @@ export async function GET(req: Request) {
 
     const result = await sendReminderEmail({
       to: opp.user.email,
-      recipientName: opp.user.name || "there",
+      recipientName: displayName(opp.user),
       opportunityTitle: opp.title,
       organization: opp.organization,
       deadline: opp.deadline,

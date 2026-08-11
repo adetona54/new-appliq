@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { OpportunityType, MaterialStatus, Stage } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
+import { displayName } from "@/lib/format";
 import { syncOpportunityReminders } from "@/lib/reminder-service";
 import { sendOpportunityAddedEmail } from "@/lib/opportunity-email";
 
@@ -84,7 +85,7 @@ export async function createOpportunity(formData: FormData) {
   // can't fail the creation the user just completed.
   await sendOpportunityAddedEmail({
     to: user.email,
-    recipientName: user.name || "there",
+    recipientName: displayName(user),
     opportunityTitle: opportunity.title,
     organization: opportunity.organization,
     deadline: opportunity.deadline,

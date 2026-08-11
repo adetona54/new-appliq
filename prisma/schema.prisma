@@ -65,19 +65,81 @@ enum ReminderStatus {
 // ---------------------------------------------------------------------------
 
 model User {
-  id            String   @id @default(cuid())
-  email         String   @unique
-  passwordHash  String?  // nullable to support OAuth-only accounts (NextAuth)
-  name          String
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?   // nullable to support OAuth-only accounts (NextAuth)
+  // Nullable because the Auth.js adapter creates users from an OAuth profile
+  // that may carry no name. UI must fall back (see lib/format displayName).
+  name          String?
+  emailVerified DateTime? // written by the Auth.js adapter, not by app code
+  image         String?
   school        String?
   fieldOfStudy  String?
-  country       String?  // used to tailor reminder channel defaults (e.g. WhatsApp-first regions)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  country       String?   // used to tailor reminder channel defaults (e.g. WhatsApp-first regions)
+  // Pillar-5-adjacent onboarding state: null until the user finishes the
+  // first-run flow. Nullable rather than a boolean so we keep *when* it
+  // happened — the activation metric in CLAUDE.md §10 is time-boxed
+  // ("first opportunity within 48 hours") and needs a timestamp to compute.
+  onboardedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   opportunities Opportunity[]
+  accounts      Account[]
+  sessions      Session[]
 
   @@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth v5) adapter models. Shapes are dictated by
+// @auth/prisma-adapter — do not rename fields to match house style.
+//
+// Sessions use the JWT strategy (required by the Credentials provider), so the
+// Session table is not read at runtime; it is kept because the adapter's types
+// require it and switching to database sessions should not need a migration.
+// ---------------------------------------------------------------------------
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
 }
 
 model Opportunity {

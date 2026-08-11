@@ -2,11 +2,12 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 import { computeCompletion } from "@/lib/completion";
-import { formatType, formatDate } from "@/lib/format";
+import { formatType, formatDate, displayName } from "@/lib/format";
 import { CompletionRing } from "@/components/CompletionRing";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { StagePill, type StageValue } from "@/components/StagePill";
 import { ViewNav } from "@/components/ViewNav";
+import { SignOutButton } from "@/components/SignOutButton";
 
 // Per-user, DB-backed view — render on demand rather than prerendering at build
 // (there's no request context or DB during `next build`).
@@ -28,13 +29,14 @@ export default async function HomePage() {
       <header className="flex items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-            {user.name.split(" ")[0]}&rsquo;s applications
+            {displayName(user)}&rsquo;s applications
           </p>
           <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
             Every <em>document</em>, every deadline.
           </h1>
         </div>
         <div className="flex shrink-0 items-center gap-3">
+          <SignOutButton />
           <ViewNav active="list" />
           <Link
             href="/opportunities/new"

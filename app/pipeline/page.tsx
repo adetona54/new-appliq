@@ -2,8 +2,10 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 import { computeCompletion } from "@/lib/completion";
+import { displayName } from "@/lib/format";
 import type { StageValue } from "@/lib/pipeline";
 import { ViewNav } from "@/components/ViewNav";
+import { SignOutButton } from "@/components/SignOutButton";
 import { PipelineBoard } from "@/components/PipelineBoard";
 
 // Per-user, DB-backed board — render on demand (no request context/DB at build).
@@ -36,13 +38,14 @@ export default async function PipelinePage() {
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-            {user.name.split(" ")[0]}&rsquo;s pipeline
+            {displayName(user)}&rsquo;s pipeline
           </p>
           <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
             From <em>saved</em> to offer.
           </h1>
         </div>
         <div className="flex items-center gap-3">
+          <SignOutButton />
           <ViewNav active="pipeline" />
           <Link
             href="/opportunities/new"

@@ -6,15 +6,19 @@ import {
   ReminderChannel,
   ReminderStatus,
 } from "@prisma/client";
+import bcrypt from "bcryptjs";
 import { planReminders } from "../lib/reminders";
 
-// Seeds the demo user that getCurrentUser() stands in for until NextAuth lands
-// (see lib/current-user.ts), plus realistic opportunities. Specific, not
-// generic (CLAUDE.md §4): real program names, real document types, real people,
-// spread across the three checklist states so the ring shows partial progress.
+// Seeds a demo account plus realistic opportunities. Specific, not generic
+// (CLAUDE.md §4): real program names, real document types, real people, spread
+// across the three checklist states so the ring shows partial progress.
 const prisma = new PrismaClient();
 
 const DEMO_USER_EMAIL = "demo@appliq.app";
+
+// DEV ONLY. Since auth landed, the demo user needs a password to be reachable
+// through the real sign-in form. Never seed this against a real database.
+const DEMO_USER_PASSWORD = "appliq-demo";
 
 // Deadlines are relative to seed time so the urgency bands (hot/warm/cool) are
 // demonstrable without editing dates by hand.
@@ -26,15 +30,23 @@ function daysFromNow(days: number): Date {
 }
 
 async function main() {
+  const passwordHash = await bcrypt.hash(DEMO_USER_PASSWORD, 10);
+
   const user = await prisma.user.upsert({
     where: { email: DEMO_USER_EMAIL },
-    update: {},
+    // Reset the password on reseed so the documented dev login always works,
+    // even for a demo row created before auth existed.
+    update: { passwordHash, onboardedAt: new Date() },
     create: {
       email: DEMO_USER_EMAIL,
+      passwordHash,
       name: "Amina Bello",
       school: "University of Lagos",
       fieldOfStudy: "Public Health",
       country: "Nigeria",
+      // Pre-onboarded: this account already has opportunities, so the
+      // first-run flow would be wrong for it.
+      onboardedAt: new Date(),
     },
   });
 
