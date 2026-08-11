@@ -2,8 +2,13 @@ import Link from "next/link";
 
 // List ⇆ Pipeline toggle shared by the two top-level views. `active` is passed
 // by each page, so no client-side usePathname is needed.
-export function ViewNav({ active }: { active: "list" | "pipeline" }) {
+export function ViewNav({
+  active,
+}: {
+  active: "dashboard" | "list" | "pipeline";
+}) {
   const items = [
+    { key: "dashboard", href: "/dashboard", label: "Home" },
     { key: "list", href: "/", label: "List" },
     { key: "pipeline", href: "/pipeline", label: "Pipeline" },
   ] as const;
