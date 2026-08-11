@@ -162,7 +162,7 @@ npm run prisma:studio           # browse the DB in Prisma Studio
 curl "http://localhost:3000/api/cron/reminders"
 ```
 
-**Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`, `pipeline`, `reminders`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it.
+**Test harness = Vitest** (introduced with Pillar 1). `npm run test` runs unit tests for the pure `lib/` modules (`completion`, `urgency`, `pipeline`, `reminders`, `reminder-email`) — no DOM/React setup, kept deliberately light. Co-locate tests as `*.test.ts` next to the code. React-component/E2E testing isn't set up yet; add it (and record the choice here) when a feature first needs it. **Gotcha:** Vitest does not read `tsconfig.json` `paths`, so the `@/*` alias is declared separately in `vitest.config.ts` — without it, any `lib/` module importing a sibling via `@/lib/...` fails to load under test, which quietly caps what is testable. Keep the two in sync.
 
 **Current state (post-Pillar 3, email track):** Pillars 1 (Document Checklist + minimal opportunity CRUD), 2 (Opportunity Pipeline — a 5-stage `/pipeline` kanban with tap-to-move, optimistic + persisted), and 4 (Urgency — `lib/urgency.ts` + `UrgencyBadge`, applied consistently on the home list, detail header, and pipeline cards) are built and verified end-to-end against live Postgres.
 

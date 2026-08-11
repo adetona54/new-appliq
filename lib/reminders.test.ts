@@ -3,6 +3,7 @@ import {
   planReminders,
   reminderTime,
   reminderLabel,
+  isReminderStale,
   REMINDER_HOUR_UTC,
 } from "./reminders";
 
@@ -74,5 +75,35 @@ describe("reminderLabel", () => {
     expect(reminderLabel(7)).toBe("7 days out");
     expect(reminderLabel(3)).toBe("3 days out");
     expect(reminderLabel(0)).toBe("due today");
+  });
+});
+
+describe("isReminderStale", () => {
+  it("is stale once the deadline day has passed", () => {
+    expect(isReminderStale(deadlineInDays(-1), NOW)).toBe(true);
+    expect(isReminderStale(deadlineInDays(-11), NOW)).toBe(true);
+  });
+
+  it("is not stale for future deadlines", () => {
+    expect(isReminderStale(deadlineInDays(1), NOW)).toBe(false);
+    expect(isReminderStale(deadlineInDays(7), NOW)).toBe(false);
+  });
+
+  // The regression that motivated this helper: the morning-of reminder fires at
+  // 08:00 UTC on the deadline day. A deadline stored at midnight (a date picked
+  // with no time) is technically 8 hours in the past by then — an instant
+  // comparison would cancel the single most important email Appliq sends.
+  it("keeps the morning-of reminder for a midnight deadline", () => {
+    const midnightToday = new Date("2026-07-06T00:00:00Z");
+    const dispatchTime = new Date("2026-07-06T08:00:00Z");
+    expect(midnightToday.getTime()).toBeLessThan(dispatchTime.getTime());
+    expect(isReminderStale(midnightToday, dispatchTime)).toBe(false);
+  });
+
+  it("keeps a late-evening deadline alive all through its own day", () => {
+    const tonight = new Date("2026-07-06T23:00:00Z");
+    expect(isReminderStale(tonight, new Date("2026-07-06T08:00:00Z"))).toBe(false);
+    // ...and drops it the next morning, once the day is genuinely gone.
+    expect(isReminderStale(tonight, new Date("2026-07-07T08:00:00Z"))).toBe(true);
   });
 });

@@ -5,13 +5,16 @@
 // product decision, not a default — do not add/remove windows without updating
 // the pillar spec.
 //
-// This module is pure, dependency-free, and `now`-injectable so the scheduling
-// math is deterministically testable. Persistence lives in lib/reminder-service.ts
-// and sending in the /api/cron/reminders route — never here.
+// This module is pure and `now`-injectable so the scheduling math is
+// deterministically testable (its one import, lib/urgency, is likewise pure).
+// Persistence lives in lib/reminder-service.ts and sending in the
+// /api/cron/reminders route — never here.
 //
 // Timezone note (mirrors lib/urgency.ts): times are computed in UTC for
 // determinism. Per-user timezones are the known follow-up for this pillar; when
 // added, this is the one place the hour/day math should change.
+
+import { daysUntil } from "@/lib/urgency";
 
 // Days-before-deadline for each window. 0 = the morning of the deadline day.
 export type ReminderOffset = 7 | 3 | 0;
@@ -66,6 +69,29 @@ export function planReminders(
     }
   }
   return planned;
+}
+
+/**
+ * True when a still-SCHEDULED reminder is no longer worth sending because its
+ * deadline has already passed — the dispatcher cancels these instead.
+ *
+ * Why this is needed at dispatch time even though planReminders() never
+ * schedules into the past: rows are written when the deadline is set, but the
+ * dispatcher may not run for days (an outage, a paused cron, a backlog). Every
+ * window that came due meanwhile is still SCHEDULED and would otherwise send a
+ * "reminder" for a deadline long gone — the opposite of the trust this pillar
+ * is meant to build.
+ *
+ * Deliberately **calendar-day** granular, not an instant comparison: the
+ * morning-of reminder fires at 08:00 UTC on the deadline day, which is after a
+ * deadline stored at midnight (what you get when a user picks a date with no
+ * time). `deadline < now` would cancel exactly the reminder that matters most.
+ */
+export function isReminderStale(
+  deadline: Date,
+  now: Date = new Date(),
+): boolean {
+  return daysUntil(deadline, now) < 0;
 }
 
 /**

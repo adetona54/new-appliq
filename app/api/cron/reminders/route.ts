@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { MaterialStatus, ReminderStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { sendReminderEmail } from "@/lib/reminder-email";
+import { isReminderStale } from "@/lib/reminders";
 
 // Pillar 3 — reminder dispatcher. Meant to be hit on a schedule (Vercel Cron in
 // prod; manually in dev). Sends every reminder whose fire time has arrived, then
@@ -55,6 +56,10 @@ export async function GET(req: Request) {
 
   let sent = 0;
   let failed = 0;
+  // Cancelled because the deadline had already passed — reported separately so
+  // a silently-drained backlog is visible in the cron logs, not mistaken for
+  // a quiet run with nothing to do.
+  let stale = 0;
 
   for (const reminder of due) {
     const opp = reminder.opportunity;
@@ -66,6 +71,20 @@ export async function GET(req: Request) {
         where: { id: reminder.id },
         data: { status: ReminderStatus.CANCELLED },
       });
+      continue;
+    }
+
+    // Guard: the deadline has already passed. Rows are written when the
+    // deadline is set, but if the dispatcher goes days without running (outage,
+    // paused cron), every window that came due meanwhile is still SCHEDULED —
+    // and sending "7 days left" for a deadline gone by a week destroys exactly
+    // the trust this pillar exists to build. Cancel the backlog instead.
+    if (isReminderStale(opp.deadline, now)) {
+      await prisma.reminder.update({
+        where: { id: reminder.id },
+        data: { status: ReminderStatus.CANCELLED },
+      });
+      stale++;
       continue;
     }
 
@@ -101,5 +120,6 @@ export async function GET(req: Request) {
     processed: due.length,
     sent,
     failed,
+    stale,
   });
 }

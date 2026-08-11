@@ -26,15 +26,25 @@ const URGENCY_COLOR: Record<Urgency, string> = {
   cool: "#5a7d3a",
 };
 
-function countdownPhrase(days: number): string {
+export function countdownPhrase(days: number): string {
   if (days < 0) return `overdue by ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"}`;
   if (days === 0) return "due today";
   if (days === 1) return "due tomorrow";
   return `due in ${days} days`;
 }
 
-function subjectLine(title: string, days: number): string {
-  if (days <= 0) return `⏰ ${title} — due today`;
+/**
+ * Subject line. Must agree with countdownPhrase() — the body is rendered from
+ * that, and a subject reading "due today" above a body reading "overdue by 11
+ * days" is worse than either alone.
+ *
+ * The dispatcher cancels overdue reminders before they reach here
+ * (isReminderStale), so the negative branch should be unreachable in practice —
+ * it exists so that if one ever does slip through, it tells the truth.
+ */
+export function subjectLine(title: string, days: number): string {
+  if (days < 0) return `⏰ ${title} — ${countdownPhrase(days)}`;
+  if (days === 0) return `⏰ ${title} — due today`;
   if (days === 1) return `⏰ ${title} — due tomorrow`;
   return `⏰ ${title} — ${days} days left`;
 }
