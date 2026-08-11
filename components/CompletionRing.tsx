@@ -12,6 +12,19 @@ interface CompletionRingProps {
   caption?: string;
 }
 
+// Type scales with the ring instead of being fixed: the same component renders
+// at 132px (detail hero), 68px (home rows) and 44px (pipeline cards), and a
+// fixed 30px numeral overflowed the 34px inner circle of the smallest one.
+// 0.23 keeps the 132px hero at its original ~30px.
+const NUMERAL_RATIO = 0.23;
+const PERCENT_RATIO = 0.66; // the "%" glyph, relative to the numeral
+const CAPTION_RATIO = 0.076;
+
+// Digits have no descender, but the line box reserves space for one, so a
+// flex-centered numeral reads as sitting slightly high. Nudging down by a
+// fraction of an em (not px) keeps the correction proportional at every size.
+const OPTICAL_NUDGE_EM = 0.025;
+
 export function CompletionRing({
   percent,
   size = 132,
@@ -22,6 +35,9 @@ export function CompletionRing({
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const dash = (clamped / 100) * circumference;
+
+  const numeralSize = Math.round(size * NUMERAL_RATIO);
+  const captionSize = Math.max(9, Math.round(size * CAPTION_RATIO));
 
   return (
     <div
@@ -51,15 +67,37 @@ export function CompletionRing({
           className="stroke-lime transition-[stroke-dashoffset] duration-500 ease-out"
         />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-serif text-3xl leading-none tabular-nums">
+      {/* The numeral is centered on the ring's true center and stays there
+          whether or not a caption exists — an always-rendered caption span
+          (even an empty one) used to occupy a line box and shove the numeral
+          visibly above center on every captionless ring. */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span
+          className="font-serif leading-none tabular-nums"
+          style={{
+            fontSize: numeralSize,
+            transform: `translateY(${OPTICAL_NUDGE_EM}em)`,
+          }}
+        >
           {clamped}
-          <span className="text-xl">%</span>
-        </span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-          {caption}
+          <span style={{ fontSize: `${PERCENT_RATIO}em` }}>%</span>
         </span>
       </div>
+      {caption ? (
+        // Positioned below the numeral rather than stacked with it, so adding a
+        // caption never re-centers the number.
+        <div
+          className="absolute inset-x-0 flex justify-center"
+          style={{ top: `${50 + NUMERAL_RATIO * 55}%` }}
+        >
+          <span
+            className="font-mono uppercase tracking-widest text-muted-ink"
+            style={{ fontSize: captionSize }}
+          >
+            {caption}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
