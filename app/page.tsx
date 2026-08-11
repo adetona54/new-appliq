@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { getCurrentUser } from "@/lib/current-user";
+import { requireOnboardedUser } from "@/lib/current-user";
 import { computeCompletion } from "@/lib/completion";
 import { formatType, formatDate, displayName } from "@/lib/format";
 import { CompletionRing } from "@/components/CompletionRing";
@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 // the checklist is the first thing a user experiences (CLAUDE.md §1/§4
 // "document-first"), not a buried field.
 export default async function HomePage() {
-  const user = await getCurrentUser();
+  const user = await requireOnboardedUser();
   const opportunities = await prisma.opportunity.findMany({
     where: { userId: user.id },
     include: { requiredMaterials: { select: { status: true } } },

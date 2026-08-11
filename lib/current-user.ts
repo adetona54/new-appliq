@@ -27,6 +27,20 @@ export async function getCurrentUser(): Promise<User> {
 }
 
 /**
+ * The signed-in user, guaranteed to have finished (or skipped) onboarding.
+ *
+ * Use on the main app views; the /welcome flow itself must use
+ * getCurrentUser() or this would redirect in a loop. This check lives here
+ * rather than in middleware because `onboardedAt` is a database column and
+ * middleware runs on the Edge runtime, where Prisma cannot run.
+ */
+export async function requireOnboardedUser(): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user.onboardedAt) redirect("/welcome");
+  return user;
+}
+
+/**
  * The signed-in user, or null. For surfaces that must render either way (the
  * auth pages themselves) — everywhere else wants getCurrentUser().
  */
