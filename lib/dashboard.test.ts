@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { buildDashboard, isTerminal, type DashboardOpportunity } from "./dashboard";
+import {
+  buildAttention,
+  buildCalendar,
+  buildDashboard,
+  isTerminal,
+  type DashboardOpportunity,
+} from "./dashboard";
 import type { StageValue } from "./pipeline";
 import type { MaterialStatusValue } from "./completion";
 
@@ -8,7 +14,9 @@ const NOW = new Date("2026-08-11T09:00:00Z");
 function daysFrom(days: number): Date {
   const d = new Date(NOW);
   d.setUTCDate(d.getUTCDate() + days);
-  d.setUTCHours(23, 0, 0, 0);
+  // Mid-day UTC keeps the date stable in the local timezone buildCalendar
+  // reads with — 23:00 UTC would roll into the next day at UTC+1.
+  d.setUTCHours(10, 0, 0, 0);
   return d;
 }
 
@@ -35,6 +43,21 @@ describe("isTerminal", () => {
     expect(isTerminal("SAVED")).toBe(false);
     expect(isTerminal("APPLIED")).toBe(false);
     expect(isTerminal("INTERVIEW")).toBe(false);
+  });
+});
+
+describe("DashboardSummary.active", () => {
+  it("lists every active entry soonest-deadline first, undated last", () => {
+    const d = buildDashboard(
+      [
+        opp({ deadline: daysFrom(20), materials: ["READY"] }),
+        opp({ deadline: daysFrom(3), materials: ["MISSING"] }),
+        opp({ deadline: null, materials: ["READY", "READY"] }),
+        opp({ deadline: daysFrom(-2), stage: "REJECTED" as StageValue }), // terminal, excluded
+      ],
+      NOW,
+    );
+    expect(d.active.map((e) => e.daysLeft)).toEqual([3, 20, null]);
   });
 });
 
@@ -136,5 +159,81 @@ describe("buildDashboard", () => {
     );
     expect(d.upcoming).toEqual([]); // undated
     expect(d.averageReadiness).toBe(50); // 2 of 4 READY
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Dashboard-redesign helpers
+// ---------------------------------------------------------------------------
+
+describe("buildCalendar", () => {
+  it("lays out the current month Sunday-first with leading padding", () => {
+    // 2026-08-01 is a Saturday → 6 padding cells before day 1.
+    const cal = buildCalendar([], new Date("2026-08-11T09:00:00Z"));
+    expect(cal.monthLabel).toBe("August 2026");
+    expect(cal.cells[0].day).toBeNull();
+    expect(cal.cells.filter((c) => c.day === null).length).toBe(6);
+    expect(cal.cells.find((c) => c.day === 1)).toBeDefined();
+    expect(cal.cells.find((c) => c.day === 31)).toBeDefined();
+    // Aug 2026 has 31 days: 6 + 31 = 37 cells.
+    expect(cal.cells.length).toBe(37);
+  });
+
+  it("marks today and urgency dots, hottest wins on shared days", () => {
+    const cal = buildCalendar(
+      [
+        daysFrom(2),   // Aug 13 → hot
+        daysFrom(10),  // Aug 21 → warm
+        daysFrom(2),   // same day again, warm — hot must win
+        daysFrom(40),  // September — out of month, ignored
+        daysFrom(-3),  // past — ignored (attention list's job)
+        null,
+      ],
+      NOW,
+    );
+    const today = cal.cells.find((c) => c.today);
+    expect(today?.day).toBe(11);
+    expect(cal.cells.find((c) => c.day === 13)?.urgency).toBe("hot");
+    expect(cal.cells.find((c) => c.day === 21)?.urgency).toBe("warm");
+    expect(cal.cells.find((c) => c.day === 8)?.urgency).toBeNull();
+    // No September or past-date dots leaked in.
+    expect(cal.cells.filter((c) => c.urgency).length).toBe(2);
+  });
+});
+
+describe("buildAttention", () => {
+  const src = (id: string, org: string, mats: [string, MaterialStatusValue][]) => ({
+    id,
+    organization: org,
+    materials: mats.map(([label, status], i) => ({ id: `${id}-m${i}`, label, status })),
+  });
+
+  it("groups shared documents across applications into 'shared across N'", () => {
+    const rows = buildAttention([
+      src("a", "Chevening", [
+        ["CV / résumé", "MISSING"],
+        ["Personal statement", "IN_PROGRESS"],
+      ]),
+      src("b", "MEST", [["CV / résumé", "MISSING"]]),
+    ]);
+    const cv = rows.find((r) => r.label === "CV / résumé");
+    expect(cv?.sharedAcross).toBe(2);
+    expect(cv?.status).toBe("MISSING");
+    const ps = rows.find((r) => r.label === "Personal statement");
+    expect(ps?.sharedAcross).toBeNull();
+    expect(ps?.status).toBe("IN_PROGRESS");
+  });
+
+  it("sorts missing before in-progress and caps the list", () => {
+    const many = Array.from({ length: 9 }, (_, i) =>
+      src(`s${i}`, `Org ${i}`, [[`Doc ${i}`, i % 2 ? "MISSING" : "IN_PROGRESS"]]),
+    );
+    const rows = buildAttention(many, 4);
+    expect(rows.length).toBe(4);
+    expect(rows[0].status).toBe("MISSING");
+  });
+
+  it("skips ready documents entirely", () => {
+    expect(buildAttention([src("a", "Org", [["Transcript", "READY"]])])).toEqual([]);
   });
 });

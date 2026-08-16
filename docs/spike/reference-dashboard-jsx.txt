@@ -1,0 +1,252 @@
+/* global React, ReactDOM */
+const { useState: useDashState } = React;
+
+const APPS = [
+  { id: 1, org: 'Y Combinator', title: 'Winter batch — founder track', deadline: '3 days', urgency: 'hot', pct: 67,
+    docs: [
+      { name: 'Founder video', status: 'ready' },
+      { name: 'Pitch deck', status: 'ready' },
+      { name: 'Company overview', status: 'progress' },
+      { name: 'Cap table', status: 'missing' },
+    ] },
+  { id: 2, org: 'Chevening', title: 'UK Government Scholarship', deadline: '6 days', urgency: 'warm', pct: 40,
+    docs: [
+      { name: 'Personal statement', status: 'progress' },
+      { name: 'Reference — Dr. Adeyemi', status: 'missing' },
+      { name: 'Reference — Prof. Mwangi', status: 'missing' },
+      { name: 'Academic transcript', status: 'ready' },
+      { name: 'English test score', status: 'ready' },
+    ] },
+  { id: 3, org: 'Mastercard Foundation', title: 'Scholars Program — Edinburgh', deadline: '11 days', urgency: 'warm', pct: 83,
+    docs: [
+      { name: 'Personal statement', status: 'ready' },
+      { name: 'Academic transcript', status: 'ready' },
+      { name: 'Recommendation — Prof. Mwangi', status: 'progress' },
+      { name: 'Recommendation — Dr. Adeyemi', status: 'missing' },
+      { name: 'Proof of citizenship', status: 'ready' },
+      { name: 'CV / Résumé', status: 'ready' },
+    ] },
+  { id: 4, org: 'MEST Africa', title: 'Software Entrepreneurship Fellowship', deadline: '19 days', urgency: 'cool', pct: 20,
+    docs: [
+      { name: 'Application form', status: 'progress' },
+      { name: 'Business idea brief', status: 'missing' },
+      { name: 'CV / Résumé', status: 'ready' },
+    ] },
+  { id: 5, org: 'Schwarzman Scholars', title: 'Tsinghua — final round', deadline: '3 weeks', urgency: 'cool', pct: 95,
+    docs: [
+      { name: 'Video interview', status: 'ready' },
+      { name: 'Reference letters', status: 'ready' },
+      { name: 'Health form', status: 'progress' },
+    ] },
+];
+
+function Sidebar({ open, onClose }) {
+  const items = [
+    { ic: '◧', label: 'Dashboard', active: true },
+    { ic: '⌕', label: 'Opportunities' },
+    { ic: '☐', label: 'Documents' },
+    { ic: '▦', label: 'Calendar' },
+    { ic: '☺', label: 'Profile' },
+  ];
+  return (
+    <>
+      {open && <div className="sidebar-overlay" onClick={onClose}></div>}
+      <aside className={"app-sidebar" + (open ? ' open' : '')}>
+        <button className="sidebar-close" onClick={onClose}>✕</button>
+        <a href="Appliq Landing.html" className="app-logo">
+          <span className="logo-mark">A</span>
+          <span>appliq</span>
+        </a>
+        <nav className="app-nav">
+          {items.map((it, i) => (
+            <a key={i} href="#" className={it.active ? 'active' : ''} onClick={onClose}>
+              <span className="ic">{it.ic}</span>{it.label}
+            </a>
+          ))}
+        </nav>
+        <div className="app-side-foot">
+          <div className="app-avatar">A</div>
+          <div className="who">
+            <div className="name">Amina Okafor</div>
+            <div className="role">Beta member</div>
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+function Topbar({ onMenu }) {
+  return (
+    <div className="app-topbar">
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
+        <button className="sidebar-toggle" onClick={onMenu} aria-label="Menu">
+          <span className="burger-icon"><span></span><span></span><span></span></span>
+        </button>
+        <div className="app-greet">
+          Good morning, Amina
+          <span className="sub">5 active applications · 3 need attention this week</span>
+        </div>
+      </div>
+      <div className="app-topbar-right">
+        <div className="app-search">
+          <span style={{ opacity: 0.5 }}>⌕</span>
+          <input placeholder="Search opportunities, documents…" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatsRow() {
+  return (
+    <div className="stats-row">
+      <div className="dash-card lime">
+        <div className="dash-num">3</div>
+        <div className="dash-lbl">Deadlines this week</div>
+      </div>
+      <div className="dash-card lilac">
+        <div className="dash-num">12<span>/18</span></div>
+        <div className="dash-lbl">Documents ready</div>
+      </div>
+      <div className="dash-card paper">
+        <div className="dash-num">68<span>%</span></div>
+        <div className="dash-lbl">Avg. readiness</div>
+      </div>
+    </div>
+  );
+}
+
+function Spotlight({ app }) {
+  return (
+    <div className="spot-card">
+      <div className="spot-tag">✦ Most urgent</div>
+      <div className="spot-title">{app.org} — {app.title}</div>
+      <div className="spot-meta">Due in {app.deadline} · {app.docs.filter(d => d.status === 'ready').length} of {app.docs.length} documents ready</div>
+      <div className="spot-bar">
+        {app.docs.map((d, i) => <div key={i} className={d.status === 'ready' ? 'on' : ''}></div>)}
+      </div>
+      <div className="spot-actions">
+        <a className="btn lime">Open checklist →</a>
+        <a className="btn ghost" style={{ borderColor: 'rgba(244,239,230,.4)', color: 'var(--paper)' }}>View application</a>
+      </div>
+    </div>
+  );
+}
+
+function AppRow({ app, open, onToggle }) {
+  const ready = app.docs.filter(d => d.status === 'ready').length;
+  return (
+    <div className={"approw" + (open ? ' open' : '')} onClick={onToggle}>
+      <div className="approw-top">
+        <div>
+          <div className="approw-org">{app.org}</div>
+          <div className="approw-title">{app.title}</div>
+        </div>
+        <span className={"urg-pill " + app.urgency}>{app.deadline}</span>
+        <div className="approw-bar"><span style={{ width: app.pct + '%' }}></span></div>
+        <span className="approw-pct">{app.pct}%</span>
+        <span className="approw-caret">▸</span>
+      </div>
+      <div className="approw-detail">
+        {app.docs.map((d, i) => (
+          <div key={i} className={"mini-row " + d.status}>
+            <span className={"mini-box " + d.status}>{d.status === 'ready' ? '✓' : d.status === 'progress' ? '◐' : '·'}</span>
+            <span>{d.name}</span>
+            <span className={"check-pill " + d.status} style={{ fontSize: 9 }}>
+              {d.status === 'ready' ? 'Ready' : d.status === 'progress' ? 'In progress' : 'Missing'}
+            </span>
+          </div>
+        ))}
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginTop: 6, textTransform: 'uppercase', letterSpacing: '.05em' }}>{ready} of {app.docs.length} ready</div>
+      </div>
+    </div>
+  );
+}
+
+function ApplicationsList() {
+  const [openId, setOpenId] = useDashState(1);
+  return (
+    <div className="app-list">
+      <div className="app-list-head">
+        <span>Applications · {APPS.length} active</span>
+        <span>sorted by deadline</span>
+      </div>
+      {APPS.map(app => (
+        <AppRow key={app.id} app={app} open={openId === app.id} onToggle={() => setOpenId(openId === app.id ? null : app.id)} />
+      ))}
+    </div>
+  );
+}
+
+function MiniCalendar() {
+  const days = [];
+  for (let i = 1; i <= 4; i++) days.push({ n: i, muted: true });
+  for (let i = 1; i <= 31; i++) {
+    let ev = null;
+    if (i === 14) ev = 'hot';
+    if (i === 17) ev = 'warm';
+    if (i === 22) ev = 'warm';
+    days.push({ n: i, today: i === 11, ev });
+  }
+  return (
+    <div className="side-widget">
+      <div className="side-widget-h"><span>August 2026</span><span>↗</span></div>
+      <div className="cal-grid">
+        {['S','M','T','W','T','F','S'].map((d, i) => <div key={i} className="dow">{d}</div>)}
+        {days.map((d, i) => (
+          <div key={i} className={"cal-cell" + (d.muted ? ' muted' : '') + (d.today ? ' today' : '')}>
+            {d.n}
+            {d.ev && <span className={"dotEv " + d.ev}></span>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DocVault() {
+  const rows = [
+    { name: 'Recommendation — Dr. Adeyemi', org: 'Mastercard Foundation', status: 'missing' },
+    { name: 'Reference letters', org: 'Chevening', status: 'missing' },
+    { name: 'Cap table', org: 'Y Combinator', status: 'missing' },
+    { name: 'CV / Résumé', org: 'shared across 3', status: 'ready' },
+  ];
+  return (
+    <div className="side-widget">
+      <div className="side-widget-h"><span>Needs attention</span><span>4</span></div>
+      {rows.map((r, i) => (
+        <div key={i} className="vault-row">
+          <span className={"mini-box " + r.status}>{r.status === 'ready' ? '✓' : '·'}</span>
+          <span className="vname">{r.name}<br /><span className="vorg">{r.org}</span></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DashboardApp() {
+  const [sidebarOpen, setSidebarOpen] = useDashState(false);
+  const spotlightApp = APPS[0];
+  return (
+    <div className="app-shell">
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <main className="app-main">
+        <Topbar onMenu={() => setSidebarOpen(true)} />
+        <StatsRow />
+        <div className="dash-layout">
+          <div>
+            <Spotlight app={spotlightApp} />
+            <ApplicationsList />
+          </div>
+          <div>
+            <MiniCalendar />
+            <DocVault />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<DashboardApp />);

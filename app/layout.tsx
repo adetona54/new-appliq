@@ -1,27 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
 // Brand typography (CLAUDE.md §4). next/font self-hosts these — no runtime
 // request to Google Fonts, which matters on the inconsistent connections our
 // students are on. Each exposes a CSS var consumed by tailwind.config.ts.
-const geist = Geist({
+// Direction (dashboard-redesign pass, PM-approved): warmer and more confident
+// than the original Geist/Instrument Serif/JetBrains Mono trio — Fraunces
+// carries the editorial voice (and the italic-emphasis device), Manrope the
+// UI, IBM Plex Mono the data labels.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
   style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-sans-ui",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-mono-label",
   display: "swap",
 });
 
@@ -48,7 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${manrope.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen bg-paper text-ink">{children}</body>
     </html>

@@ -39,3 +39,18 @@ export function formatDate(date: Date | string | null | undefined): string {
     year: "numeric",
   });
 }
+
+/**
+ * Days-left → dashboard-row phrasing: "today", "tomorrow", "3 days",
+ * "2 weeks", "4d overdue". Calendar days (same floor as lib/urgency's
+ * daysUntil) so the wording always agrees with the urgency colours.
+ */
+export function formatDaysLeft(daysLeft: number | null): string {
+  if (daysLeft === null) return "no date";
+  if (daysLeft < 0) return `${Math.abs(daysLeft)}d overdue`;
+  if (daysLeft === 0) return "today";
+  if (daysLeft === 1) return "tomorrow";
+  if (daysLeft <= 13) return `${daysLeft} days`;
+  const weeks = Math.round(daysLeft / 7);
+  return `${weeks} week${weeks === 1 ? "" : "s"}`;
+}

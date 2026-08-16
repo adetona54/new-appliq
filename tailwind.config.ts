@@ -29,10 +29,12 @@ const config: Config = {
       fontFamily: {
         // Fonts are loaded via next/font in app/layout.tsx, which sets these CSS
         // variables. next/font self-hosts them — important for the inconsistent-
-        // connection constraint (CLAUDE.md §1).
-        sans: ["var(--font-geist)", "sans-serif"],
-        serif: ["var(--font-instrument-serif)", "serif"], // display headlines, italic emphasis words
-        mono: ["var(--font-jetbrains-mono)", "monospace"], // labels, tags, timestamps, section eyebrows
+        // connection constraint (CLAUDE.md §1). Fraunces/Manrope/IBM Plex Mono
+        // replaced the original trio in the dashboard-redesign pass (PM call:
+        // warmer, more confident, more character in the numerals).
+        sans: ["var(--font-sans-ui)", "sans-serif"],
+        serif: ["var(--font-display)", "serif"], // display headlines, italic emphasis words
+        mono: ["var(--font-mono-label)", "monospace"], // labels, tags, timestamps, section eyebrows
       },
     },
   },

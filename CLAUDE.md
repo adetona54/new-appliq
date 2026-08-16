@@ -70,9 +70,14 @@ The product should feel like **an editorial, warm, high-stakes-aware companion**
 | Muted ink | `#6B655A` | Secondary text, captions, metadata on paper background |
 
 ### Typography
-- **Geist** — primary sans-serif, used for body copy, UI labels, and structural text.
-- **Instrument Serif** — display typeface for headlines, used with italic spans for emphasis words within a headline (e.g. "won" and "documents" set in italic serif inside an otherwise sans headline). This italic-word-within-headline pattern is a recurring brand device — reuse it rather than inventing new emphasis treatments.
-- **JetBrains Mono** — for labels, tags, timestamps, section eyebrows, and small data (e.g. "SCHOLARSHIP · MASTERCARD FOUNDATION"), typically uppercase with letter-spacing. This is what gives the product its "structured/data-aware" feel against the warm editorial background.
+> **Changed in the dashboard-redesign pass (PM call: "don't like the fonts, more color").** The original Geist + Instrument Serif + JetBrains Mono trio is retired. Fraunces' numerals also carry the stat cards.
+
+- **Manrope** — primary sans-serif, used for body copy, UI labels, and structural text.
+- **Fraunces** — display typeface for headlines and key numerals, used with italic spans for emphasis words within a headline (e.g. the greeting's name set in italic serif inside an otherwise sans context). This italic-word-within-headline pattern is a recurring brand device — reuse it rather than inventing new emphasis treatments.
+- **IBM Plex Mono** — for labels, tags, timestamps, section eyebrows, and small data (e.g. "SCHOLARSHIP · MASTERCARD FOUNDATION"), typically uppercase with letter-spacing.
+
+### Color usage (poster language)
+> Also from the redesign pass: the accents stopped whispering. Where earlier screens tinted at 20–50% opacity, the current language is **filled accents with 1.5px ink borders** — solid coral/butter/lilac urgency pills, lime/lilac/butter stat cards, ink-dark spotlight blocks, hover states that lift (`translate −2px` + hard offset shadow `4px 4px 0 ink`). Keep opacity tints for large surfaces only; anything that signals (badges, pills, segments, dots) is filled and bordered. `UrgencyBadge` is the shared implementation — don't restyle urgency per screen.
 
 ### Tone/mood keywords
 Editorial · High-stakes-aware · Document-obsessed · Pan-African · Quietly competent · Direct, a little wry

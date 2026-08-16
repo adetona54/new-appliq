@@ -2,11 +2,13 @@ import { getUrgency, daysUntil, type Urgency } from "@/lib/urgency";
 
 // Pillar 4 urgency, made legible at a glance. Consistent treatment everywhere
 // (CLAUDE.md §4 "urgency is honest, not decorative") — hot=coral, warm=butter,
-// cool=sky — all derived from the shared getUrgency() thresholds.
+// cool=lilac — all derived from the shared getUrgency() thresholds.
+// Filled with an ink border (poster language) since the dashboard redesign:
+// at 20–50% tints these read as decoration, not signal.
 const URGENCY_STYLE: Record<Urgency, string> = {
-  hot: "bg-coral/20 text-ink",
-  warm: "bg-butter/50 text-ink",
-  cool: "bg-sky/30 text-ink",
+  hot: "bg-coral text-paper",
+  warm: "bg-butter text-ink",
+  cool: "bg-lilac text-ink",
 };
 
 function label(deadline: Date, now: Date): string {
@@ -24,7 +26,7 @@ export function UrgencyBadge({
 }) {
   if (!deadline) {
     return (
-      <span className="inline-flex items-center rounded-full bg-ink/5 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-ink">
+      <span className="inline-flex items-center rounded-full border border-ink/15 bg-ink/5 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-ink">
         No deadline
       </span>
     );
@@ -37,7 +39,7 @@ export function UrgencyBadge({
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${URGENCY_STYLE[urgency]}`}
+      className={`inline-flex items-center rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide ${URGENCY_STYLE[urgency]}`}
     >
       {label(date, now)}
     </span>

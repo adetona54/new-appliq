@@ -1,40 +1,31 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { requireOnboardedUser } from "@/lib/current-user";
-import { buildDashboard } from "@/lib/dashboard";
-import { displayName, formatDate } from "@/lib/format";
-import { CompletionRing } from "@/components/CompletionRing";
-import { UrgencyBadge } from "@/components/UrgencyBadge";
-import { StagePill, type StageValue } from "@/components/StagePill";
+import { buildAttention, buildCalendar, buildDashboard } from "@/lib/dashboard";
+import { displayName } from "@/lib/format";
 import { ViewNav } from "@/components/ViewNav";
 import { BottomNav } from "@/components/BottomNav";
 import { SignOutButton } from "@/components/SignOutButton";
+import { StatCards } from "@/components/dash/StatCards";
+import { Spotlight, type SpotlightApp } from "@/components/dash/Spotlight";
+import { ApplicationsList, type ListApp } from "@/components/dash/ApplicationsList";
+import { MiniCalendar } from "@/components/dash/MiniCalendar";
+import { NeedsAttention } from "@/components/dash/NeedsAttention";
 
 export const dynamic = "force-dynamic";
 
-// Pillar 5 — Progress Dashboard. Every number comes from lib/dashboard, which
-// is itself built on the Pillar 1 completion math and Pillar 4 urgency
-// thresholds, so nothing here can drift from the list or the board.
+// Pillar 5 — Progress Dashboard, redesigned (docs/spike/reference-dashboard-*).
+// The contract (PM): confident, professional, everything about how the
+// applications are performing in one glance, mobile-first. Composition:
+// greeting + status line → three accent stat cards → the ink "most urgent"
+// spotlight → applications whose checklists expand in place → deadline
+// calendar + cross-application "needs attention" list. Every number still
+// flows through lib/dashboard, downstream of Pillars 1–4.
 
-function Stat({
-  value,
-  label,
-  tone = "ink",
-}: {
-  value: string | number;
-  label: string;
-  tone?: "ink" | "coral" | "lime";
-}) {
-  const valueTone =
-    tone === "coral" ? "text-coral" : tone === "lime" ? "text-ink" : "text-ink";
-  return (
-    <div className="rounded-2xl border border-ink/10 bg-white/40 p-5">
-      <p className={`font-serif text-4xl tabular-nums ${valueTone}`}>{value}</p>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-        {label}
-      </p>
-    </div>
-  );
+function greeting(hour: number): string {
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
 }
 
 export default async function DashboardPage() {
@@ -46,152 +37,138 @@ export default async function DashboardPage() {
       id: true,
       title: true,
       organization: true,
+      applicationUrl: true,
       deadline: true,
       stage: true,
-      requiredMaterials: { select: { status: true } },
+      requiredMaterials: { select: { id: true, label: true, status: true } },
     },
   });
 
-  const d = buildDashboard(opportunities);
+  const now = new Date();
+  const d = buildDashboard(opportunities, now);
+
+  const spotlightApp: SpotlightApp | null = d.mostUrgent
+    ? (() => {
+        const src = opportunities.find((o) => o.id === d.mostUrgent!.id)!;
+        return {
+          id: src.id,
+          title: src.title,
+          organization: src.organization,
+          applicationUrl: src.applicationUrl,
+          daysLeft: d.mostUrgent!.daysLeft,
+          ready: d.mostUrgent!.ready,
+          total: d.mostUrgent!.total,
+          materials: src.requiredMaterials,
+        };
+      })()
+    : null;
+
+  const listApps: ListApp[] = d.active.map((e) => {
+    const src = opportunities.find((o) => o.id === e.id)!;
+    return {
+      id: e.id,
+      title: e.title,
+      organization: e.organization,
+      deadlineIso: e.deadline ? e.deadline.toISOString() : null,
+      percent: e.percent,
+      ready: e.ready,
+      total: e.total,
+      materials: src.requiredMaterials,
+    };
+  });
+
+  const calendar = buildCalendar(
+    d.active.map((e) => e.deadline),
+    now,
+  );
+
+  const attention = buildAttention(
+    d.active.map((e) => ({
+      id: e.id,
+      organization: e.organization,
+      materials: opportunities.find((o) => o.id === e.id)!.requiredMaterials,
+    })),
+  );
+
+  const monthLabel = now.toLocaleDateString("en-GB", { month: "long" });
+  const empty = d.activeCount === 0 && d.documentsTotal === 0;
 
   return (
-    <main className="mx-auto max-w-4xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
+    <main className="mx-auto max-w-6xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-            {displayName(user)}&rsquo;s dashboard
+            Dashboard · {monthLabel}
           </p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
-            Where things <em>actually</em> stand.
+          <h1 className="mt-2 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+            {greeting(now.getHours())},{" "}
+            <em>{displayName(user)}</em>.
           </h1>
+          <p className="mt-2.5 text-sm text-muted-ink">
+            {d.activeCount} active{" "}
+            {d.activeCount === 1 ? "application" : "applications"}
+            {d.overdue > 0 ? (
+              <>
+                {" "}
+                ·{" "}
+                <span className="font-medium text-coral">
+                  {d.overdue} overdue
+                </span>
+              </>
+            ) : null}
+            {d.dueThisWeek > 0 && <> · {d.dueThisWeek} due this week</>}
+          </p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <SignOutButton />
           <ViewNav active="dashboard" />
+          <Link
+            href="/opportunities/new"
+            className="min-h-11 rounded-md border-[1.5px] border-ink bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wide text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none sm:py-2.5"
+          >
+            New
+          </Link>
         </div>
       </header>
 
-      {d.activeCount === 0 && d.documentsTotal === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-ink/20 p-10 text-center">
+      {empty ? (
+        <div className="mt-10 rounded-3xl border-[1.5px] border-dashed border-ink/25 p-10 text-center">
           <p className="font-serif text-2xl">Nothing to report yet.</p>
           <p className="mt-2 text-sm text-muted-ink">
             Add an opportunity and its documents — this page fills in as you go.
           </p>
-            <Link
-              href="/opportunities/new"
-              className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
-            >
-              Add an opportunity
-            </Link>
+          <Link
+            href="/opportunities/new"
+            className="mt-6 inline-block min-h-11 rounded-full border-[1.5px] border-ink bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none sm:py-2.5"
+          >
+            Add an opportunity
+          </Link>
         </div>
       ) : (
         <>
-          <section className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat value={d.dueThisWeek} label="Due this week" />
-            <Stat
-              value={d.overdue}
-              label="Overdue"
-              tone={d.overdue > 0 ? "coral" : "ink"}
+          <div className="mt-8">
+            <StatCards
+              dueThisWeek={d.dueThisWeek}
+              overdue={d.overdue}
+              documentsReady={d.documentsReady}
+              documentsTotal={d.documentsTotal}
+              averageReadiness={d.averageReadiness}
             />
-            <Stat
-              value={`${d.documentsReady}/${d.documentsTotal}`}
-              label="Documents ready"
-            />
-            <Stat value={d.activeCount} label="Still in flight" />
-          </section>
+          </div>
 
-          <section className="mt-3 grid gap-3 sm:grid-cols-[auto_1fr]">
-            <div className="flex items-center gap-5 rounded-2xl border border-ink/10 bg-white/40 p-6">
-              <CompletionRing percent={d.averageReadiness} size={112} strokeWidth={10} />
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-                  Average readiness
-                </p>
-                <p className="mt-1 font-serif text-xl">
-                  across {d.activeCount}{" "}
-                  {d.activeCount === 1 ? "application" : "applications"}
-                </p>
-                {d.offers > 0 && (
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-wide text-muted-ink">
-                    {d.offers} {d.offers === 1 ? "offer" : "offers"} so far
-                  </p>
-                )}
-              </div>
+          <div className="mt-5 grid items-start gap-5 sm:grid-cols-[1fr_340px]">
+            <div className="flex flex-col gap-5">
+              {spotlightApp && <Spotlight app={spotlightApp} />}
+              <ApplicationsList
+                apps={listApps}
+                defaultOpenId={d.mostUrgent?.id}
+              />
             </div>
-
-            {d.mostUrgent ? (
-              <Link
-                href={`/opportunities/${d.mostUrgent.id}`}
-                className="rounded-2xl border border-ink/10 bg-white/40 p-6 transition-colors hover:border-ink/25"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-                  Needs you first
-                </p>
-                <p className="mt-2 font-serif text-2xl leading-snug">
-                  {d.mostUrgent.title}
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <UrgencyBadge deadline={d.mostUrgent.deadline} />
-                  <StagePill stage={d.mostUrgent.stage as StageValue} />
-                  <span className="font-mono text-xs text-muted-ink">
-                    {d.mostUrgent.ready}/{d.mostUrgent.total} ready
-                  </span>
-                </div>
-              </Link>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-ink/20 p-6">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-                  Needs you first
-                </p>
-                <p className="mt-2 font-serif text-xl text-muted-ink">
-                  Nothing with a deadline yet — add one and it shows up here.
-                </p>
-              </div>
-            )}
-          </section>
-
-          <section className="mt-10">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-              Upcoming
-            </h2>
-            {d.upcoming.length === 0 ? (
-              <p className="mt-3 text-sm text-muted-ink">
-                No dated applications in flight.
-              </p>
-            ) : (
-              <ul className="mt-3 space-y-2">
-                {d.upcoming.map((e) => (
-                  <li key={e.id}>
-                    <Link
-                      href={`/opportunities/${e.id}`}
-                      className="flex items-center gap-4 rounded-xl border border-ink/10 bg-white/40 px-4 py-3 transition-colors hover:border-ink/25"
-                    >
-                      <CompletionRing
-                        percent={e.percent}
-                        size={44}
-                        strokeWidth={5}
-                        caption=""
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 font-serif text-lg leading-snug">
-                          {e.title}
-                        </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-2">
-                          <UrgencyBadge deadline={e.deadline} />
-                          <span className="font-mono text-xs text-muted-ink">
-                            {formatDate(e.deadline)}
-                          </span>
-                        </div>
-                      </div>
-                      <span className="shrink-0 font-mono text-xs text-muted-ink">
-                        {e.ready}/{e.total}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+            <div className="flex flex-col gap-5">
+              <MiniCalendar month={calendar} />
+              <NeedsAttention rows={attention} />
+            </div>
+          </div>
         </>
       )}
 
