@@ -37,6 +37,9 @@ export function AuthForm({
     <div className="mt-8">
       {googleEnabled && (
         <>
+          {/* Full-page navigation on purpose: this is the NextAuth handler,
+              not a page — client-side routing would break the OAuth redirect. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/api/auth/signin/google"
             className="flex w-full items-center justify-center rounded-md border border-ink/15 bg-white/60 px-5 py-3 font-mono text-xs uppercase tracking-wide transition-colors hover:border-ink/35"

@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html xml:lang="en-gb" lang="en-gb" >
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0'>
+    <meta property="og:image" content="https://foreign.fulbrightonline.org/images/home_sliders/slide-04.jpg"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+	<meta name="author" content="Super User">
+	<meta name="description" content="The Fulbright Foreign Student Program provides grants for graduate students, young professionals and artists from abroad to conduct research and study in the Un">
+	<meta name="generator" content="Joomla! - Open Source Content Management">
+	<title>Foreign Fulbright Program - New Apply Page</title>
+	<link href="/favicon.ico" rel="icon" type="image/vnd.microsoft.icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css?6860fc" rel="stylesheet" version="auto">
+	<link href="/media/vendor/joomla-custom-elements/css/joomla-alert.min.css?0.4.1" rel="stylesheet">
+	<link href="https://foreign.fulbrightonline.org/modules/mod_country_info/css/mod_country_info.css?v=1786896351" rel="stylesheet">
+	<link href="/templates/foreign/css/fontawesome/css/all.min.css" rel="stylesheet">
+	<link href="/templates/foreign/css/_template.css?6860fc" rel="stylesheet">
+	<style>    /*
+    * bootstrap-v4-compat.css — add this AFTER Bootstrap 5.3 CSS
+    * Purpose: keep your existing v4 markup working by aliasing
+    * common v4 classes to their v5 equivalents (logical properties).
+    *
+    * Scope: utilities + a few components most sites rely on.
+    * Note: This is a pragmatic shim; aim to remove over time.
+    */
+
+
+    /* --- Spacing (m*/p*) left/right → start/end ------------------------------ */
+    /* margin */
+    [class*=" ml-"], .ml-0{margin-left:0!important} .ml-1{margin-left:.25rem!important} .ml-2{margin-left:.5rem!important} .ml-3{margin-left:1rem!important} .ml-4{margin-left:1.5rem!important} .ml-5{margin-left:3rem!important}
+    [class*=" mr-"], .mr-0{margin-right:0!important} .mr-1{margin-right:.25rem!important} .mr-2{margin-right:.5rem!important} .mr-3{margin-right:1rem!important} .mr-4{margin-right:1.5rem!important} .mr-5{margin-right:3rem!important}
+    /* use logical aliases too */
+    .ms-0{margin-inline-start:0!important}.ms-1{margin-inline-start:.25rem!important}.ms-2{margin-inline-start:.5rem!important}.ms-3{margin-inline-start:1rem!important}.ms-4{margin-inline-start:1.5rem!important}.ms-5{margin-inline-start:3rem!important}
+    .me-0{margin-inline-end:0!important}.me-1{margin-inline-end:.25rem!important}.me-2{margin-inline-end:.5rem!important}.me-3{margin-inline-end:1rem!important}.me-4{margin-inline-end:1.5rem!important}.me-5{margin-inline-end:3rem!important}
+
+
+    /* padding */
+    .pl-0{padding-left:0!important}.pl-1{padding-left:.25rem!important}.pl-2{padding-left:.5rem!important}.pl-3{padding-left:1rem!important}.pl-4{padding-left:1.5rem!important}.pl-5{padding-left:3rem!important}
+    .pr-0{padding-right:0!important}.pr-1{padding-right:.25rem!important}.pr-2{padding-right:.5rem!important}.pr-3{padding-right:1rem!important}.pr-4{padding-right:1.5rem!important}.pr-5{padding-right:3rem!important}
+
+
+    /* --- Text alignment ------------------------------------------------------- */
+    .text-left{ text-align:start!important; }
+    .text-right{ text-align:end!important; }
+
+
+    /* --- Floats --------------------------------------------------------------- */
+    .float-left{ float:inline-start!important; }
+    .float-right{ float:inline-end!important; }
+
+
+    /* --- Borders & rounding --------------------------------------------------- */
+    .border-left{ border-left:var(--bs-border-width) solid var(--bs-border-color)!important; }
+    .border-right{ border-right:var(--bs-border-width) solid var(--bs-border-color)!important; }
+    .rounded-left{ border-top-left-radius:var(--bs-border-radius)!important; border-bottom-left-radius:var(--bs-border-radius)!important; }
+    .rounded-right{ border-top-right-radius:var(--bs-border-radius)!important; border-bottom-right-radius:var(--bs-border-radius)!important; }
+
+
+    /* --- Dropdown alignment (v4 → v5) ---------------------------------------- */
+    .dropdown-menu-right{ --bs-position: end; right:0; left:auto; }
+
+
+    /* --- Navbar quick fix (common) ------------------------------------------- */
+    .ml-auto{ margin-left:auto!important; }
+    .mr-auto{ margin-right:auto!important; }
+
+
+    /* --- Typography ----------------------------------------------------------- */
+    .text-monospace{ font-family: var(--bs-font-monospace)!important; }
+
+
+    /* --- Forms (light shim) --------------------------------------------------- */
+    /* Map common v4 custom-* to v5 equivalents visually. */
+    .custom-select{ display:block; width:100%; padding:.375rem 2.25rem .375rem .75rem; -moz-padding-start:calc(.75rem - 3px); font-size:1rem; line-height:1.5; color:var(--bs-body-color); background-color:var(--bs-body-bg); border:var(--bs-border-width) solid var(--bs-border-color); border-radius:var(--bs-border-radius); appearance:none; background-image:var(--bs-form-select-bg-img); background-repeat:no-repeat; background-position:right .75rem center; background-size:16px 12px; }
+    .custom-control-label{ margin-bottom:0; }
+    .form-group{ margin-bottom:1rem; }
+    .form-inline>*{ margin:.25rem .5rem .25rem 0; }
+    .input-group-append .btn, .input-group-prepend .btn, .input-group-append .input-group-text, .input-group-prepend .input-group-text{ border-radius:var(--bs-border-radius); }
+
+
+    /* File & range controls */
+    .form-control-file{ display:block; width:100%; }
+    .form-control-range{ width:100%; }
+
+
+    /* --- Media object (deprecated) — keep minimal spacing -------------------- */
+    .media{ display:flex; align-items:flex-start; }
+    .media-body{ flex:1; }
+
+
+    /* --- Badges (v4 had .badge-pill) ----------------------------------------- */
+    .badge-pill{ border-radius:10rem; }
+
+
+    /* --- Close button (v4 .close) -------------------------------------------- */
+    .close{ padding:0; background-color:transparent; border:0; -webkit-appearance:none; appearance:none; font-size:1.5rem; line-height:1; opacity:.5; }
+    .close:hover{ opacity:.75; }
+
+
+    /* --- Cards minor parity --------------------------------------------------- */
+    .card-deck, .card-columns{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
+    .tabItem .eventItem tr{
+        border-color: transparent!important;
+    }
+    .tabItem .eventItem tr td{
+        background-color: transparent!important;
+    }</style>
+	<style>    ._ft-menu .navbar a{
+        text-decoration:none!important;
+    }
+    body._ft ._ft-content ._ft-menu .navbar #navbar-main-menu ul li:hover ul{
+        margin: 0 0 0 -22px!important;
+    }
+    body._ft ._ft-content ._ft-menu .navbar #navbar-main-menu ul li:hover ul li:hover ul {
+        display: block;
+        margin-left: calc(100% - 22px) !important;
+        margin-top: -20px !important;
+        top: 0px;
+    }
+    body._ft ._ft-content ._ft-menu ._btn-search{
+        top: 10px!important;
+        right: 0px!important;
+        margin-right: 0px!important;
+    }
+    body._ft ._ft-content ._ft-menu ._ft-search-box{
+        top: 6px;
+        margin-right: 42px;
+    }
+    body._ft ._ft-content ._ft-menu ._ft-search-box ._btn-search {
+        margin-right: -42px !important;
+        top: 0px !important;
+    }</style>
+<script type="application/json" class="joomla-script-options new">{"joomla.jtext":{"ERROR":"Error","MESSAGE":"Message","NOTICE":"Notice","WARNING":"Warning","JCLOSE":"Close","JOK":"OK","JOPEN":"Open"},"system.paths":{"root":"","rootFull":"https:\/\/foreign.fulbrightonline.org\/","base":"","baseFull":"https:\/\/foreign.fulbrightonline.org\/"},"csrf.token":"853723544d051e152617ced8747781eb"}</script>
+	<script src="/media/system/js/core.min.js?a3d8f8"></script>
+	<script src="/media/system/js/messages.min.js?9a4811" type="module"></script>
+	<script>                document.addEventListener("DOMContentLoaded", () => {
+                    let siteImages = [];
+                    let siteTagImages = [];
+                    [].slice.call(document.querySelectorAll('img')).map((img) => {
+                        siteImages.push(img.getAttribute('src'));
+                        siteTagImages.push(img)
+                    })
+                    let jsonURL = "/image_upload.php?_action=_getSiteImages"
+                    let data = {"images" : siteImages}
+                    getJSON(jsonURL, (err, data) => {
+                      if (err !== null) {
+                        alert('Something went wrong: ' + err)
+                      } else {
+                          let images = data.data
+                          siteTagImages.map((imgTag)=>{
+                              if(images[imgTag.getAttribute('src')]){
+                                  let fileImg = images[imgTag.getAttribute('src')]
+                                  imgTag.setAttribute('title', fileImg.file_title)
+                                  imgTag.setAttribute('alt', fileImg.file_alt_desc)
+                              }
+                          })
+                      }
+                    }, "POST", data)
+                })
+                
+             var getJSON = function(url, callback, type = "GET", data = {}) {
+                let formData = new FormData()
+                if(data){
+                    Object.keys(data).map((key) => {
+                        formData.append(key, data[key])
+                    })
+                }
+                var xhr = new XMLHttpRequest()
+                xhr.open(type, url, true)
+                xhr.responseType = 'json'
+                xhr.onload = function() {
+                  var status = xhr.status
+                  if (status === 200) {
+                    callback(null, xhr.response)
+                  } else {
+                    callback(status, xhr.response);
+                  }
+                };
+                xhr.send(formData);
+            };</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://foreign.fulbrightonline.org/#/schema/Organization/base","name":"Foreign Fulbright Program","url":"https://foreign.fulbrightonline.org/"},{"@type":"WebSite","@id":"https://foreign.fulbrightonline.org/#/schema/WebSite/base","url":"https://foreign.fulbrightonline.org/","name":"Foreign Fulbright Program","publisher":{"@id":"https://foreign.fulbrightonline.org/#/schema/Organization/base"}},{"@type":"WebPage","@id":"https://foreign.fulbrightonline.org/#/schema/WebPage/base","url":"https://foreign.fulbrightonline.org/apply","name":"Foreign Fulbright Program - New Apply Page","description":"The Fulbright Foreign Student Program provides grants for graduate students, young professionals and artists from abroad to conduct research and study in the Un","isPartOf":{"@id":"https://foreign.fulbrightonline.org/#/schema/WebSite/base"},"about":{"@id":"https://foreign.fulbrightonline.org/#/schema/Organization/base"},"inLanguage":"en-GB"},{"@type":"Article","@id":"https://foreign.fulbrightonline.org/#/schema/com_content/article/517","name":"New Apply Page","headline":"New Apply Page","inLanguage":"en-GB","isPartOf":{"@id":"https://foreign.fulbrightonline.org/#/schema/WebPage/base"}}]}</script>
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-45234982-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-45234982-1');
+		let currentTime = "1786896351";
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MGRQEPM7M9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-MGRQEPM7M9');
+    </script>
+</head>
+
+<body class="_ft">
+<header class="pt-2 pb-3">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 d-flex align-items-center">
+                <a href="/"><img src="/templates/foreign/images/Fulbright_FFSP_RGB_White.png" class="brand img-fluid" alt="Foreign Fulbright Online Logo"></a>
+            </div>
+            <div class="d-none d-lg-block col-lg-6">
+                <div class="_ft-header-right float-right">
+                    <div class="_ft-iam pt-3">
+                        <div class="">
+                            <div class="input-group input-group-sm mb-3 border-0 w-100">
+                                                                    <span class="input-group-text bg-info text-white border-0 rounded-start-1" for="openIam" style="background-color: #003da5!important;">I am:</span>
+                                    <select class="form-select custom-select rounded-end-1 border-0" id="openIam">
+                                        <option value="">Choose...</option>
+                                        <option value="1">Non-U.S. Student</option>
+                                        <option value="2">Current U.S. Student</option>
+                                        <option value="3">U.S. Citizen but not a student</option>
+                                        <option value="4">U.S. Professor</option>
+                                        <option value="5">Non-U.S. Professor</option>
+                                    </select>
+                                                                <div class="_ft-iam-results">
+                                    <div class="_ft-iam-results-item" id="result-1">
+                                        <h3>Non-U.S. Student</h3>
+                                        <div>
+                                            If you are a non-U.S. citizen looking to applying for a Fulbright grant to study in the United States you will apply to the <a href="/applicants" target="_blank">Fulbright Commissions/Foundations or U.S. Embassy</a> in your home country.
+                                        </div>
+                                    </div>
+                                    <div class="_ft-iam-results-item" id="result-2">
+                                        <h3>Current U.S. Student</h3>
+                                        <div>
+                                            If you are a U.S. citizen currently enrolled in an undergraduate or graduate degree program, please visit our <a href="https://us.fulbrightonline.org/" target="_blank">Fulbright U.S. Student Program</a> site.
+                                        </div>
+                                    </div>
+                                    <div class="_ft-iam-results-item" id="result-3">
+                                        <h3>U.S. Citizen but not a Student</h3>
+                                        <div>
+                                            If you are a U.S. citizen, hold a bachelor’s degree, and do not have a PhD degree then you could be eligible for certain awards within the Fulbright U.S. Student Program. Please
+                                            <a href="https://us.fulbrightonline.org/countries" target="_blank">review the program summary</a> for the country where you would like to apply.
+                                        </div>
+                                    </div>
+                                    <div class="_ft-iam-results-item" id="result-4">
+                                        <h3>U.S. Professor</h3>
+                                        <div>
+                                        If you are a U.S. citizen and a professor at a U.S. institution and are interested in applying for a Fulbright Scholar Award you will need to apply through <a href="https://fulbrightscholars.org" target="_blank">fulbrightscholars.org</a>.
+                                        </div>
+                                    </div>
+                                    <div class="_ft-iam-results-item" id="result-5">
+                                        <h3>Non-U.S. Professor</h3>
+                                        <div>
+                                        If you are a non-U.S. citizen and a professor interested in applying for a Fulbright Scholar Award in the United States you need to apply through the Fulbright Commission or U.S. Embassy in your home country. Find out more information on the <a href="https://fulbrightscholars.org/non-us-scholars/fulbright-visiting-scholar-program" target="_blank">Fulbright Visiting Scholar Program</a>.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_ft-contacts w-100 d-block clearfix">
+                        <div class="_ft-social-media pt-1 float-left text-end">
+                            <a href="https://www.facebook.com/fulbright" target="_blank" aria-label="Fulbright Facebook Social Media Link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.linkedin.com/company/the-fulbright-program/" target="_blank" aria-label="Fulbright Linkedin Social Media Link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://twitter.com/FulbrightPrgrm" target="_blank" aria-label="Fulbright X Social Media Link">
+                                <svg style="
+    vertical-align: top;
+    margin-top: 6px;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16">
+                                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
+                                </svg>
+
+                            </a>
+                            <a href="https://www.instagram.com/the_fulbright_program/" target="_blank" aria-label="Fulbright Instagram Social Media Link"><i class="fab fa-instagram-square"></i></a>
+                        </div>
+                        <div class="_ft-contact-information pt-1 float-right">
+                            <a href="https://fulbrightprogram.org/" target="_blank" aria-label="Fulbright Program site link"><i class="fas fa-globe me-1"></i></a>
+                            <a href="/contact-us"><i class="fas fa-mobile-alt me-1"></i><span>Contact Us</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<div class="_ft-content pt-1">
+    <div class="container">
+        <div class="_ft-menu">
+            <div class="row">
+                <nav class="navbar navbar-expand-lg pt-3 pb-5 pb-lg-2">
+                    <div class="collapse navbar-collapse pb-5 pb-lg-0" id="navbar-main-menu">
+                                                    <!-- <ul class="navbar-nav menu mod-list">
+    <li class="nav-item item-101 deeper parent"><a href="/about" >About</a><ul class="dropdown-menu"><li class="nav-item item-145"><a href="/about/history" >History</a></li><li class="nav-item item-393"><a href="/about/foreign-student-program" >Foreign Student Program</a></li><li class="nav-item item-563"><a href="/about/flta-program" >FLTA Program</a></li><li class="nav-item item-395"><a href="/about/partner-agencies" >Partner Agencies</a></li><li class="nav-item item-812"><a href="http://blog.fulbrightonline.org/" onclick="window.open(this.href, 'targetWindow', 'toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,'); return false;">Fulbrighter Blog</a></li><li class="nav-item item-813"><a href="/about/contact-us" >Contact Us</a></li></ul></li><li class="nav-item item-162 current active"><a href="/apply" aria-current="page">Apply</a></li><li class="nav-item item-561 deeper parent"><a href="/host-institutions" >Host Institutions</a><ul class="dropdown-menu"><li class="nav-item item-664 deeper parent"><a href="/host-institutions/foreign-student-program" >Foreign Student Program</a><ul class="dropdown-menu"><li class="nav-item item-815"><a href="/host-institutions/foreign-student-program/visiting-student-researchers" >Visiting Student Researchers</a></li><li class="nav-item item-1007 deeper parent"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information" >Degree Seeking Student Placement Information</a><ul class="dropdown-menu"><li class="nav-item item-1009"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information/foreign-fulbright-student-information-resources" >Foreign Fulbright Student Information &amp; Resources</a></li><li class="nav-item item-1010"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information/placement-timeline" >Placement Timeline</a></li></ul></li><li class="nav-item item-1008"><a href="/host-institutions/foreign-student-program/fulbright-program-placement-facts" >Fulbright Program &amp; Placement Facts</a></li></ul></li><li class="nav-item item-823 deeper parent"><a href="/host-institutions/flta-program" >FLTA Program</a><ul class="dropdown-menu"><li class="nav-item item-601"><a href="/host-institutions/flta-program/flta-thinking-of-applying" >FLTA - Thinking of Applying</a></li><li class="nav-item item-781"><a href="/host-institutions/flta-program/flta-pre-arrival-information" >FLTA - Pre-Arrival Information</a></li><li class="nav-item item-782 deeper parent"><a href="/host-institutions/flta-program/flta-during-the-program" >FLTA - During the Program</a><ul class="dropdown-menu"><li class="nav-item item-783"><a href="/host-institutions/flta-program/flta-during-the-program/flta-best-practices" >FLTA - Best Practices</a></li><li class="nav-item item-785"><a href="/host-institutions/flta-program/flta-during-the-program/flta-policies-procedures" >FLTA - Policies &amp; Procedures</a></li><li class="nav-item item-786"><a href="/host-institutions/flta-program/flta-during-the-program/flta-help-your-flta-navigate-common-issues" >FLTA - Help Your FLTA Navigate Common Issues</a></li><li class="nav-item item-784"><a href="/host-institutions/flta-program/flta-during-the-program/flta-working-with-the-iie-advisor" >FLTA - Working with the IIE Advisor</a></li><li class="nav-item item-787"><a href="/host-institutions/flta-program/flta-during-the-program/flta-resources" >FLTA - Resources</a></li></ul></li><li class="nav-item item-970"><a href="/host-institutions/flta-program/flta-host-webinars" >FLTA - Webinars</a></li></ul></li></ul></li><li class="nav-item item-721"><a href="/candidates?view=candidates" >Candidates</a></li><li class="nav-item item-201"><a href="/current-fulbrighters?view=welcome" >Current Fulbrighters</a></li><li class="nav-item item-396"><a href="/commissions-posts?view=commissions" >Commissions &amp; Posts</a></li><li class="nav-item item-637"><a href="/eca?view=eca" >ECA</a></li><li class="nav-item item-207 deeper parent"><a href="/alumni" >Alumni</a><ul class="dropdown-menu"><li class="nav-item item-825"><a href="/alumni/grantee-directory?view=granteedirectory" >Grantee Directory</a></li></ul></li></ul> -->
+                                                            <ul class="navbar-nav menu mod-list">
+    <li class="nav-item item-101 deeper parent"><a href="/about" >About</a><ul class="dropdown-menu"><li class="nav-item item-145"><a href="/about/history" >History</a></li><li class="nav-item item-393"><a href="/about/foreign-student-program" >Foreign Student Program</a></li><li class="nav-item item-563"><a href="/about/flta-program" >FLTA Program</a></li><li class="nav-item item-395"><a href="/about/partner-agencies" >Partner Agencies</a></li><li class="nav-item item-812"><a href="http://blog.fulbrightonline.org/" onclick="window.open(this.href, 'targetWindow', 'toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,'); return false;">Fulbrighter Blog</a></li><li class="nav-item item-813"><a href="/about/contact-us" >Contact Us</a></li></ul></li><li class="nav-item item-162 current active"><a href="/apply" aria-current="page">Apply</a></li><li class="nav-item item-561 deeper parent"><a href="/host-institutions" >Host Institutions</a><ul class="dropdown-menu"><li class="nav-item item-664 deeper parent"><a href="/host-institutions/foreign-student-program" >Foreign Student Program</a><ul class="dropdown-menu"><li class="nav-item item-815"><a href="/host-institutions/foreign-student-program/visiting-student-researchers" >Visiting Student Researchers</a></li><li class="nav-item item-1007 deeper parent"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information" >Degree Seeking Student Placement Information</a><ul class="dropdown-menu"><li class="nav-item item-1009"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information/foreign-fulbright-student-information-resources" >Foreign Fulbright Student Information &amp; Resources</a></li><li class="nav-item item-1010"><a href="/host-institutions/foreign-student-program/degree-seeking-student-placement-information/placement-timeline" >Placement Timeline</a></li></ul></li><li class="nav-item item-1008"><a href="/host-institutions/foreign-student-program/fulbright-program-placement-facts" >Fulbright Program &amp; Placement Facts</a></li></ul></li><li class="nav-item item-823 deeper parent"><a href="/host-institutions/flta-program" >FLTA Program</a><ul class="dropdown-menu"><li class="nav-item item-601"><a href="/host-institutions/flta-program/flta-thinking-of-applying" >FLTA - Thinking of Applying</a></li><li class="nav-item item-781"><a href="/host-institutions/flta-program/flta-pre-arrival-information" >FLTA - Pre-Arrival Information</a></li><li class="nav-item item-782 deeper parent"><a href="/host-institutions/flta-program/flta-during-the-program" >FLTA - During the Program</a><ul class="dropdown-menu"><li class="nav-item item-783"><a href="/host-institutions/flta-program/flta-during-the-program/flta-best-practices" >FLTA - Best Practices</a></li><li class="nav-item item-785"><a href="/host-institutions/flta-program/flta-during-the-program/flta-policies-procedures" >FLTA - Policies &amp; Procedures</a></li><li class="nav-item item-786"><a href="/host-institutions/flta-program/flta-during-the-program/flta-help-your-flta-navigate-common-issues" >FLTA - Help Your FLTA Navigate Common Issues</a></li><li class="nav-item item-784"><a href="/host-institutions/flta-program/flta-during-the-program/flta-working-with-the-iie-advisor" >FLTA - Working with the IIE Advisor</a></li><li class="nav-item item-787"><a href="/host-institutions/flta-program/flta-during-the-program/flta-resources" >FLTA - Resources</a></li></ul></li><li class="nav-item item-970"><a href="/host-institutions/flta-program/flta-host-webinars" >FLTA - Webinars</a></li></ul></li></ul></li><li class="nav-item item-721"><a href="/candidates?view=candidates" >Candidates</a></li><li class="nav-item item-201"><a href="/current-fulbrighters?view=welcome" >Current Fulbrighters</a></li><li class="nav-item item-396"><a href="/commissions-posts?view=commissions" >Commissions &amp; Posts</a></li><li class="nav-item item-637"><a href="/eca?view=eca" >ECA</a></li><li class="nav-item item-207 deeper parent"><a href="/alumni" >Alumni</a><ul class="dropdown-menu"><li class="nav-item item-825"><a href="/alumni/grantee-directory?view=granteedirectory" >Grantee Directory</a></li></ul></li></ul>
+                                                                            <form class="form-inline my-2 my-lg-0 ml-0 _ft-search" action="/search">
+                            <a class="btn _btn-search my-2 my-sm-0 rounded-0 short-search-button" href="javascript:;">
+                                <img src="/templates/foreign/images/_search-icon.png" class="img-fluid" alt="Search Icon">
+                            </a>
+                            <div class="_ft-search-box">
+                                <div class="input-group">
+                                    <input type="text" name="q" class="form-control _ft-search-box-value" placeholder="Search" aria-label="Search">
+                                    <div class="input-group-append">
+                                        <button class="btn _btn-search my-2 my-sm-0 rounded-0 full-search-button" arial-label="Search Button" type="button"><img src="/templates/foreign/images/_search-icon.png" class="img-fluid" alt="Search Icon"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </nav>
+                <a class="nav-toggle d-block d-lg-none">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <div class="_ft-page" id="_ft-page">
+        <div class="container"><div id="system-message-container" aria-live="polite"></div>
+</div>
+        <h1 class="d-none">Foreign Fulbright Program - New Apply Page</h1>
+                    <div class="_ft-interior-page">
+                <div class="container">
+                    <div class="row pt-5">
+                        <div class="col-12">
+                            
+                        </div>
+                                                                                                <div class="col-12 pb-5 _ft-page-content" id="_ft-page-content">
+                            <div id="system-message-container" aria-live="polite"></div>
+
+
+                                                            <div class="com-content-article item-page">
+    <meta itemprop="inLanguage" content="en-GB">
+    
+    
+        
+        
+    
+    
+        
+                                                <div class="com-content-article__body">
+        <h1>How to Apply</h1>
+<p>The <strong>Fulbright Program for Foreign Students</strong> and <strong>Foreign Language Teaching Assistants</strong> (FLTAs) application and selection process is administered by binational Fulbright Commissions/Foundations or U.S. Embassies. All Foreign Student and FLTA Program applications are processed by these offices.&nbsp;</p>
+<accordion><accordion_item><accordion_item_title>Fulbright Foreign Student Program Benefits and Eligibility</accordion_item_title><accordion_item_desc><accordion_item_desc>
+<p>The Fulbright Foreign Student Program awards approximately 4,000 grants annually to foreign students to study for a Master&rsquo;s or Doctorate degree and conduct research on campuses across the United States.&nbsp;</p>
+</accordion_item_desc><accordion_item_desc>
+<h4>Award Benefits Include:</h4>
+<ul>
+<li>J-1 visa sponsorship&nbsp;</li>
+<li>Funding support</li>
+<li>Health benefit plan</li>
+<li>Enrichment activities</li>
+</ul>
+<h4>Eligibility Requirements:</h4>
+<ul>
+<li>Reside in the country of nomination at the time of application.&nbsp;</li>
+<li>At the time of program start date, possess the equivalent of a U.S. bachelor&rsquo;s degree with a good academic record.&nbsp;</li>
+<li>Are fluent in English, as demonstrated by a recommended recent score of no less than 550 (Paper Based TOEFL), 79-80 (Internet Based TOEFL - IBT), or 6.5(Overall Score International English Language Testing System - IELTS); test scores can be submitted to IIE by indicating the institutional code 2326 on the day of the test .</li>
+<li>Do <strong>not</strong> hold U.S. citizenship; dual citizens are not eligible for the program participation.</li>
+<li>Additional eligibility requirements differ by country of citizenship. Please use the drop-down menu below to find information about the Fulbright Program in your home country, including eligibility requirements and application guidelines.&nbsp;</li>
+</ul>
+<p><strong>Placement types for the Fulbright Foreign Student Program</strong></p>
+<p>Program eligibility, U.S. university admission &amp; placement, and selection procedures vary widely by country. You may find information about the Fulbright Program in your home country, including eligibility requirements and application guidelines by finding your country in the drop-down below.</p>
+<p>Please discuss the U.S. university admission and placement approach with the Fulbright office in your home country.</p>
+<p>In the United States, the <a title="Institute of International Education (IIE)" href="https://www.iie.org/" target="_blank" rel="noopener">Institute of International Education (IIE)</a> as well as <a title="AMIDEAST" href="https://www.amideast.org/" target="_blank" rel="noopener">AMIDEAST</a> administer the Fulbright Foreign Student Program on behalf of the U.S. Department of State.&nbsp;</p>
+<p>IIE administers the Foreign Fulbright Program for Africa, Eurasia, Europe, East Asia and Pacific, South and Central Asia, part of the Middle East, and the Western Hemisphere. IIE is the longest running administrative agency and has been administering the program since its inception in 1946. AMIDEAST administers the Fulbright Foreign Student Program for most of the Middle East and North Africa.</p>
+<p>There are two placement models for IIE&rsquo;s Fulbright Foreign Student Program: IIE-Placement &amp; Self-Placement.</p>
+<p><strong>IIE-Placement</strong></p>
+<p>IIE Placement:&nbsp; IIE&rsquo;s Placement service works to secure degree and non-degree opportunities on behalf of Fulbright candidates. Candidates are required to submit their Fulbright application and provide all supporting documents to their respective Fulbright office per established country/award deadlines. The Placement Team will use the information shared in their Fulbright application to apply to institutions on behalf of each candidate.&nbsp; The Placement Team will manage admission decisions and negotiate funding.&nbsp; The Placement Team will accept and decline on behalf of candidates once a final placement decision is made.&nbsp; The Placement Team is the first point of contact to U.S.&nbsp;institutions during this process and candidates are only in touch directly with U.S. institutions on an as needed basis.</p>
+<p><strong>Self-Placement</strong></p>
+<p>Candidates apply to universities directly and manage their applications with universities directly. Candidates are responsible to submit materials and test scores per each university deadline and application requirements including any associated fees or deposits. IIE is not involved in the application process for self-placed candidates. Candidates secure their own admission, possible university funding and tuition awards independently.</p>
+<p><em><strong>Note: </strong>Students cannot apply for programs with clinical requirements such as dentistry, medicine, pharmacy, nursing. Please note that fields of study such as public health and nursing administration are permitted.&nbsp;</em></p>
+</accordion_item_desc></accordion_item_desc></accordion_item>&nbsp;<accordion_item><accordion_item_title>Fulbright Foreign Language Teaching Assistant (FLTA) Program Eligibility</accordion_item_title><accordion_item_desc>
+<p>All Fulbright Foreign Language Teaching Assistant (FLTA) program applicants must be nominated by a U.S. Embassy or a Fulbright Commission; independent applicants do not qualify.</p>
+<p>You are eligible to participate in the Fulbright FLTA program if you:</p>
+<ul>
+<li>Reside in the country of nomination at the time of application&nbsp;</li>
+<li>Possess the equivalent of a U.S. bachelor&rsquo;s degree with a good academic record; Master's degrees are highly desirable at many institutions.&nbsp;</li>
+<li>Are an early career teacher of English or training to become a teacher of English, or are an early career educator in a related field; prior teaching experience is preferred.&nbsp;</li>
+<li>Have a sincere interest in teaching your native language and culture to students in the U.S.</li>
+<li>Are fluent in English, as demonstrated by a recent score of no less than 550 (Paper Based TOEFL), 79-80 (Internet Based TOEFL - IBT), or 6.0 (Overall Score International English Language Testing System - IELTS); test scores can be submitted to IIE by indicating the institutional code 2326 on the day of the test .</li>
+<li>Are able to work creatively and be self-reliant while being willing to work cooperatively as part of a team with faculty, staff, and students</li>
+<li>Are flexible and have a willingness to learn&nbsp;</li>
+<li>Are adaptable to living in rural or urban areas&nbsp;</li>
+<li>Clearly demonstrate maturity, dependability, integrity, and professionalism</li>
+<li>Do <strong>not</strong> hold U.S. citizenship; dual citizens are not eligible for the program participation&nbsp;</li>
+</ul>
+<p>Program eligibility and selection procedures vary widely by country. Please use the drop-down menu below to find information about the Fulbright FLTA Program in your home country, including eligibility requirements and application guidelines.&nbsp;</p>
+</accordion_item_desc></accordion_item>&nbsp;<accordion_item><accordion_item_title>Other Fulbright Opportunities</accordion_item_title><accordion_item_desc>
+<p>If you are not eligible to apply to the Fulbright Foreign Student Program, please find other Fulbright opportunities below:&nbsp;</p>
+<ul>
+<li><strong>For U.S. students</strong> looking to apply to the Fulbright Program, please visit the <a href="https://us.fulbrightonline.org/#&amp;panel1-2">Fulbright U.S. Student Program website.</a>&nbsp;</li>
+<li><strong>For U.S. and foreign faculty and professionals</strong> looking to apply to the Fulbright Program, please visit the <a href="https://fulbrightscholars.org/">Fulbright Scholar Program website.</a>&nbsp;</li>
+</ul>
+</accordion_item_desc></accordion_item>&nbsp;</accordion>
+<p>&nbsp;</p>
+<hr />
+<h2>Country/Area</h2>
+<p><style>
+    .color-blue{
+        color: #003ca4!important; 
+    }
+</style>
+<div class="_ci-module">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <select name="country" id="_ci-country-dropdown" onchange="loadCountry()" class="form-control">
+                <option value="">-- select country --</option>
+                                    <option value="afghanistan" >Afghanistan</option>
+                                    <option value="albania" >Albania</option>
+                                    <option value="algeria" >Algeria *</option>
+                                    <option value="andorra" >Andorra</option>
+                                    <option value="angola" >Angola</option>
+                                    <option value="antigua-and-barbuda" >Antigua and Barbuda</option>
+                                    <option value="argentina" >Argentina *</option>
+                                    <option value="armenia" >Armenia</option>
+                                    <option value="australia" >Australia</option>
+                                    <option value="austria" >Austria *</option>
+                                    <option value="azerbaijan" >Azerbaijan</option>
+                                    <option value="bahamas" >Bahamas</option>
+                                    <option value="bahrain" >Bahrain *</option>
+                                    <option value="bangladesh" >Bangladesh</option>
+                                    <option value="barbados" >Barbados</option>
+                                    <option value="belarus" >Belarus</option>
+                                    <option value="belgium" >Belgium *</option>
+                                    <option value="benin" >Benin</option>
+                                    <option value="bhutan" >Bhutan</option>
+                                    <option value="bolivia" >Bolivia *</option>
+                                    <option value="bosnia-and-herzegovina" >Bosnia & Herzegovina</option>
+                                    <option value="botswana" >Botswana</option>
+                                    <option value="brazil" >Brazil *</option>
+                                    <option value="brunei" >Brunei</option>
+                                    <option value="bulgaria" >Bulgaria</option>
+                                    <option value="burkina-faso" >Burkina Faso</option>
+                                    <option value="burma-myanmar" >Burma (Myanmar) *</option>
+                                    <option value="cambodia" >Cambodia</option>
+                                    <option value="cameroon" >Cameroon</option>
+                                    <option value="canada" >Canada *</option>
+                                    <option value="chad" >Chad</option>
+                                    <option value="chile" >Chile</option>
+                                    <option value="colombia" >Colombia *</option>
+                                    <option value="comoros" >Comoros</option>
+                                    <option value="congo-brazzaville" >Congo (Brazzaville)</option>
+                                    <option value="congo-drc-kinshasa" >Congo (DRC-Kinshasa)</option>
+                                    <option value="costa-rica" >Costa Rica</option>
+                                    <option value="cote-d'ivoire" >Cote d'Ivoire</option>
+                                    <option value="croatia" >Croatia</option>
+                                    <option value="cyprus" >Cyprus</option>
+                                    <option value="czech-republic" >Czech Republic</option>
+                                    <option value="denmark" >Denmark</option>
+                                    <option value="dominica" >Dominica</option>
+                                    <option value="dominican-republic" >Dominican Republic</option>
+                                    <option value="ecuador" >Ecuador *</option>
+                                    <option value="egypt" >Egypt *</option>
+                                    <option value="el-salvador" >El Salvador</option>
+                                    <option value="estonia" >Estonia</option>
+                                    <option value="eswatini" >Eswatini</option>
+                                    <option value="fiji" >Fiji</option>
+                                    <option value="finland" >Finland *</option>
+                                    <option value="france" >France *</option>
+                                    <option value="georgia" >Georgia</option>
+                                    <option value="germany" >Germany *</option>
+                                    <option value="ghana" >Ghana</option>
+                                    <option value="greece" >Greece</option>
+                                    <option value="grenada" >Grenada</option>
+                                    <option value="guatemala" >Guatemala</option>
+                                    <option value="guinea" >Guinea</option>
+                                    <option value="guyana" >Guyana</option>
+                                    <option value="haiti" >Haiti</option>
+                                    <option value="honduras" >Honduras</option>
+                                    <option value="hungary" >Hungary</option>
+                                    <option value="iceland" >Iceland</option>
+                                    <option value="india" >India *</option>
+                                    <option value="indonesia" >Indonesia *</option>
+                                    <option value="iraq" >Iraq *</option>
+                                    <option value="ireland" >Ireland *</option>
+                                    <option value="israel" >Israel *</option>
+                                    <option value="italy" >Italy *</option>
+                                    <option value="jamaica" >Jamaica</option>
+                                    <option value="japan" >Japan *</option>
+                                    <option value="jordan" >Jordan *</option>
+                                    <option value="kazakhstan" >Kazakhstan *</option>
+                                    <option value="kenya" >Kenya *</option>
+                                    <option value="kiribati" >Kiribati</option>
+                                    <option value="kosovo" >Kosovo</option>
+                                    <option value="kuwait" >Kuwait *</option>
+                                    <option value="kyrgyz-republic" >Kyrgyz Republic *</option>
+                                    <option value="laos" >Laos *</option>
+                                    <option value="latvia" >Latvia</option>
+                                    <option value="lebanon" >Lebanon *</option>
+                                    <option value="lesotho" >Lesotho</option>
+                                    <option value="libya" >Libya *</option>
+                                    <option value="lithuania" >Lithuania</option>
+                                    <option value="luxembourg" >Luxembourg</option>
+                                    <option value="madagascar" >Madagascar</option>
+                                    <option value="malawi" >Malawi</option>
+                                    <option value="malaysia" >Malaysia *</option>
+                                    <option value="maldives" >Maldives</option>
+                                    <option value="mali" >Mali</option>
+                                    <option value="mauritania" >Mauritania *</option>
+                                    <option value="mauritius" >Mauritius</option>
+                                    <option value="mexico" >Mexico *</option>
+                                    <option value="moldova" >Moldova</option>
+                                    <option value="mongolia" >Mongolia *</option>
+                                    <option value="montenegro" >Montenegro</option>
+                                    <option value="morocco" >Morocco *</option>
+                                    <option value="mozambique" >Mozambique</option>
+                                    <option value="namibia" >Namibia</option>
+                                    <option value="nauru" >Nauru</option>
+                                    <option value="nepal" >Nepal</option>
+                                    <option value="netherlands" >Netherlands</option>
+                                    <option value="new-zealand" >New Zealand</option>
+                                    <option value="nicaragua" >Nicaragua</option>
+                                    <option value="niger" >Niger</option>
+                                    <option value="nigeria" >Nigeria *</option>
+                                    <option value="north-macedonia" >North Macedonia</option>
+                                    <option value="norway" >Norway</option>
+                                    <option value="oman" >Oman *</option>
+                                    <option value="pakistan" >Pakistan *</option>
+                                    <option value="palestinian-territories" >Palestinian Territories *</option>
+                                    <option value="panama" >Panama</option>
+                                    <option value="papua-new-guinea" >Papua New Guinea</option>
+                                    <option value="paraguay" >Paraguay</option>
+                                    <option value="peru" >Peru *</option>
+                                    <option value="philippines" >Philippines *</option>
+                                    <option value="poland" >Poland</option>
+                                    <option value="portugal" >Portugal *</option>
+                                    <option value="qatar" >Qatar *</option>
+                                    <option value="romania" >Romania</option>
+                                    <option value="rwanda" >Rwanda</option>
+                                    <option value="saint-vincent-and-the-grenadines" >Saint Vincent and the Grenadines</option>
+                                    <option value="samoa" >Samoa</option>
+                                    <option value="saudi-arabia" >Saudi Arabia *</option>
+                                    <option value="senegal" >Senegal *</option>
+                                    <option value="serbia" >Serbia</option>
+                                    <option value="sierra-leone" >Sierra Leone</option>
+                                    <option value="singapore" >Singapore *</option>
+                                    <option value="slovak-republic" >Slovak Republic</option>
+                                    <option value="slovenia" >Slovenia</option>
+                                    <option value="solomon-islands" >Solomon Islands</option>
+                                    <option value="south-africa" >South Africa *</option>
+                                    <option value="south-korea" >South Korea *</option>
+                                    <option value="south-sudan" >South Sudan</option>
+                                    <option value="spain" >Spain *</option>
+                                    <option value="sri-lanka" >Sri Lanka</option>
+                                    <option value="st--kitts-and-nevis" >St. Kitts & Nevis</option>
+                                    <option value="st--lucia" >St. Lucia</option>
+                                    <option value="sudan" >Sudan</option>
+                                    <option value="sweden" >Sweden</option>
+                                    <option value="switzerland" >Switzerland</option>
+                                    <option value="syria" >Syria *</option>
+                                    <option value="taiwan" >Taiwan *</option>
+                                    <option value="tajikistan" >Tajikistan *</option>
+                                    <option value="tanzania" >Tanzania *</option>
+                                    <option value="thailand" >Thailand *</option>
+                                    <option value="timor-leste" >Timor-Leste</option>
+                                    <option value="togo" >Togo</option>
+                                    <option value="tonga" >Tonga</option>
+                                    <option value="trinidad-and-tobago" >Trinidad & Tobago</option>
+                                    <option value="tunisia" >Tunisia *</option>
+                                    <option value="turkey-türkiye" >Turkey (Türkiye) *</option>
+                                    <option value="turkmenistan" >Turkmenistan</option>
+                                    <option value="tuvalu" >Tuvalu</option>
+                                    <option value="uganda" >Uganda</option>
+                                    <option value="ukraine" >Ukraine *</option>
+                                    <option value="united-arab-emirates" >United Arab Emirates *</option>
+                                    <option value="united-kingdom" >United Kingdom</option>
+                                    <option value="uruguay" >Uruguay *</option>
+                                    <option value="uzbekistan" >Uzbekistan</option>
+                                    <option value="vanuatu" >Vanuatu</option>
+                                    <option value="venezuela" >Venezuela</option>
+                                    <option value="vietnam" >Vietnam *</option>
+                                    <option value="yemen" >Yemen *</option>
+                                    <option value="zambia" >Zambia</option>
+                                    <option value="zimbabwe" >Zimbabwe</option>
+                            </select>
+            <small class="text-muted"><strong>*</strong> - Country/Area has FLTA program</small>
+        </div>
+            </div>
+</div>
+
+
+</p>
+<!--<h3>Other Fulbright Opportunities</h3>
+<p>If you are not eligible to apply to the <strong>Fulbright Foreign Student Program</strong>, please find other Fulbright opportunities below:</p>
+<ul type="disc">
+  <li><strong>For U.S. students</strong> looking to apply to the Fulbright Program, please visit the <a href="https://us.fulbrightonline.org/#&amp;panel1-2" title="https://us.fulbrightonline.org/#&amp;panel1-2" target="_blank">Fulbright U.S. Student Program website</a>.</li>
+  <li><strong>For U.S. and foreign faculty and professionals</strong> looking to apply to the Fulbright Program, please visit the <a href="https://www.cies.org/" title="Fulbright Scholar Program website" target="_blank">Fulbright Scholar Program website</a>.</li>
+</ul>
+<br>-->     </div>
+
+        
+                                        </div>
+
+                                                        
+                                                    </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+</div>
+
+
+<footer class="footer-v2" role="contentinfo">
+    <div class="container py-4 py-lg-5">
+        <div class="footer-shell p-4 p-lg-4">
+            <div class="row gy-4 align-items-center">
+
+                <div class="col-xl-5 col-lg-5">
+                    <a href="https://www.state.gov/bureaus-offices/under-secretary-for-public-diplomacy-and-public-affairs/bureau-of-educational-and-cultural-affairs/" target="_blank" arial-label="Link to The Bureau of Educational and Cultural Affairs" class="text-decoration-none">
+                        <div class="d-flex align-items-center gap-3">
+                            <img
+                                src="/templates/foreign/images/us_footer_logo.jpg"
+                                alt="U.S. Department of State"
+                                class="footer-flag img-fluid rounded-2"
+                            >
+
+                            <div>
+                                <p class="footer-brand-text mb-0 text-decoration-none text-white">
+                                    This is a program of the U.S. Department of State<br/>with funding provided by the
+                                    U.S. Government, administered by IIE.
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 text-lg-center">
+                    <a href="https://www.iie.org/" target="_blank" aria-label="Link to IIE site">
+                        <img
+                        src="/templates/foreign/images/iie_logo.png"
+                        alt="IIE The Power of International Education"
+                        class="footer-iie-logo img-fluid"
+                    >
+                    </a>
+                </div>
+
+                <div class="col-xl-4 col-lg-4">
+                    <nav aria-label="Footer navigation">
+                        <div class="footer-link-grid">
+                            <a href="/alumni/grantee-directory" aria-label="Link to Grantee Directory Page">Grantee Directory</a>
+                            <a href="/press-links" aria-label="Link to Press Links Page">Press Links</a>
+                        </div>
+                    </nav>
+
+                    <hr class="footer-divider my-3">
+
+                    <div class="footer-legal small mb-1">
+                        <a href="https://www.iie.org/privacy/iie-privacy-statement/" aria-link="External link to IIE Privacy Policy" target="_blank" alt-de>Privacy Policy</a>
+                        <span class="mx-2" aria-hidden="true">•</span>
+                        <a href="https://www.iie.org/terms-and-conditions/" aria-label="External Link to IIE Terms and Conditions" traget="_blank">Terms and Conditions</a>
+                        <span class="mx-2" aria-hidden="true">•</span>
+                        <a href="/cookie-policy" aria-label="Link to our Cookie Policy">Cookie Policy</a>
+                    </div>
+
+                    <div class="footer-copy small">
+                        © Institute of International Education, Inc.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!---->
+<script src="/templates/foreign/js/jquery-3.6.0.min.js"></script>
+<script src="/templates/foreign/js/jquery-3.5.1.slim.min.js"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+    (function(){
+        // 1) Data attribute migration (data-toggle → data-bs-toggle, etc.)
+        var map = { 'toggle':'bs-toggle', 'target':'bs-target', 'dismiss':'bs-dismiss', 'slide':'bs-slide', 'parent':'bs-parent' };
+        var sels = ['toggle','target','dismiss','slide','parent'].map(function(k){return '[data-'+k+']'}).join(',');
+        document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll(sels).forEach(function(el){
+        Object.keys(map).forEach(function(k){
+        var oldAttr = 'data-'+k, val = el.getAttribute(oldAttr);
+        if(val!==null && !el.hasAttribute('data-'+map[k])){
+        el.setAttribute('data-'+map[k], val);
+        }
+        });
+        });
+        });
+
+
+        // 2) jQuery plugin bridge: $.fn.modal/tooltip/popover/collapse/tab
+        if (window.jQuery) {
+        var $ = window.jQuery;
+        var B = window.bootstrap || {};
+        function bridge(name, Ctor){
+        if(!$.fn[name] && Ctor){
+        $.fn[name] = function(action, opts){
+        return this.each(function(){
+        var inst = Ctor.getOrCreateInstance(this, opts);
+        if(typeof action === 'string' && action){
+        // Map some v4 method names
+        if(name==='modal' && action==='toggle'){ inst.toggle(); }
+        else if(name==='modal' && action==='show'){ inst.show(); }
+        else if(name==='modal' && action==='hide'){ inst.hide(); }
+        else if(name==='collapse' && action==='toggle'){ inst.toggle(); }
+        else if(name==='tooltip' && action==='dispose'){ inst.dispose(); }
+        else if(name==='popover' && action==='dispose'){ inst.dispose(); }
+        else if(name==='tab' && action==='show'){ inst.show(); }
+        }
+        });
+        };
+        }
+        }
+        bridge('modal', B.Modal);
+        bridge('collapse', B.Collapse);
+        bridge('tooltip', B.Tooltip);
+        bridge('popover', B.Popover);
+        bridge('tab', B.Tab);
+        }
+    })();
+</script>
+
+<script src="https://foreign.fulbrightonline.org/modules/mod_country_info/js/mod_country_info.js?v=1786896351" type="text/javascript"></script>
+<script src="/templates/foreign/js/_template_bs5.js?v=1786896351" type="text/javascript"></script>
+<script type="text/javascript"></script>
+
+<!-- OneTrust Cookies Consent Notice start for foreign.fulbrightonline.org -->
+<script src=https://cdn.cookielaw.org/scripttemplates/otSDKStub.js  type="text/javascript" charset="UTF-8" data-domain-script="ac60d261-d191-4645-a5be-a4b1293da7f5" ></script>
+<script type="text/javascript">
+    function OptanonWrapper() { }
+</script>
+<!-- OneTrust Cookies Consent Notice end for foreign.fulbrightonline.org -->
+
+</body>
+</html> 

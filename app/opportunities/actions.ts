@@ -78,6 +78,24 @@ export async function createOpportunity(formData: FormData) {
     },
   });
 
+  // Pillar 6: documents ticked in from "Add by Link" seed the checklist. They
+  // start Missing like any hand-added material — the point is having them on
+  // the list, not pretending they're done.
+  const materials = formData
+    .getAll("material")
+    .map((m) => String(m).trim().slice(0, 80))
+    .filter(Boolean)
+    .slice(0, 15);
+  if (materials.length) {
+    await prisma.requiredMaterial.createMany({
+      data: materials.map((label) => ({
+        opportunityId: opportunity.id,
+        label,
+        status: MaterialStatus.MISSING,
+      })),
+    });
+  }
+
   // Pillar 3: schedule the 7d/3d/morning-of email reminders for this deadline.
   await syncOpportunityReminders(opportunity.id);
 

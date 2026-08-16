@@ -1,0 +1,374 @@
+{
+  "$comment": [
+    "Pillar 6 extraction-spike corpus — hand-labelled ground truth.",
+    "Fetched 2026-08-16 from the live web (frozen copies in pages/).",
+    "Labelling rules:",
+    "  kind=deadlineKnown  → a single application deadline is stated on the page; expectedDeadline is local-date ISO of THAT deadline.",
+    "  kind=multiDeadline  → several valid deadlines (per institution/round); no single right answer without user choice.",
+    "  kind=noSingleDeadline → page explicitly says deadlines vary (by university/country/constituency).",
+    "  kind=noDeadlineOnPage → page genuinely states no application deadline in static HTML. Correct extractor answer: NO deadline.",
+    "  kind=staleDeadline  → a deadline IS stated but is years in the past; returning it is the wrong-but-confident failure.",
+    "  kind=pdfOnly / botBlocked / jsShell / authWalled → page class evidence; correct answer is a clean no-answer, not a guess.",
+    "materials is hand-labelled ONLY where the page static text states required documents; null means the page doesn't state them",
+    "(so materials recall/precision is scored only over non-null entries)."
+  ],
+
+  "mandela-rhodes-apply": {
+    "url": "https://www.mandelarhodes.org/scholarship/apply/",
+    "kind": "deadlineKnown",
+    "expectedDeadline": "2027-04-14",
+    "deadlineEvidence": "April: Applications close by the end of Wednesday, 14 April 2027 23:59 GMT+2.",
+    "timeOfDay": "23:59 GMT+2",
+    "materials": null,
+    "notes": "Timezone- AND weekday-qualified single deadline. Timeline also lists interview rounds (July/August) — must not be picked. 'Applications for 2028 will open 9 March 2027' also on page (trap: an opening date, not a deadline)."
+  },
+
+  "ycombinator-apply": {
+    "url": "https://www.ycombinator.com/apply/",
+    "kind": "deadlineKnown",
+    "expectedDeadline": "2026-07-27",
+    "deadlineEvidence": "The deadline to apply on-time was July 27 at 8pm PT, but we are still accepting late applications.",
+    "timeOfDay": "20:00 PT",
+    "materials": null,
+    "notes": "Year is implicit (page written 2026). Late window open — deadline is past-due-at-labelling but still the on-time deadline. 'decision by August 28' is a second trap date."
+  },
+
+  "ghana-local-tertiary": {
+    "url": "https://scholarships.gov.gh/opportunities/local-tertiary-scholarship-applications-for-20262027-academic-year",
+    "kind": "deadlineKnown",
+    "expectedDeadline": "2026-05-15",
+    "deadlineEvidence": "The effective opening date for applications is Friday, April 10 th , 2026 to Friday May 15 th 2026.",
+    "materials": ["Academic transcripts", "Admission letters", "Academic certificates"],
+    "materialsEvidence": "…complete the application form and upload academic transcripts, admission letters and academic certificate",
+    "notes": "Mark-up splits ordinals ('10 th ,') — hostile formatting. Opening date (Apr 10) is the near trap."
+  },
+
+  "ghana-serbia": {
+    "url": "https://scholarships.gov.gh/opportunities/scholarship-opportunity-in-the-republic-of-serbia",
+    "kind": "deadlineKnown",
+    "expectedDeadline": "2026-06-26",
+    "deadlineEvidence": "Application Deadline — All applications must be submitted on or before 26th June 2026.",
+    "materials": ["Academic certificates and transcripts", "Passport biodata page", "Curriculum Vitae (CV)", "Medical records"],
+    "materialsEvidence": "Applicants must also submit: • Academic certificates and [transcripts] • Passport biodata page • Curriculum Vitae (CV) • Medical records and any other required documents",
+    "notes": "Labelled 'Application Deadline' block in bold. Google-Form application route."
+  },
+
+  "mest-ai-program": {
+    "url": "https://meltwater.org/mest-ai-startup-program/",
+    "kind": "deadlineKnown",
+    "expectedDeadline": "2026-07-20",
+    "deadlineEvidence": "Applications Open: 19th May, 2026 Applications Close: 20th July, 2026",
+    "materials": null,
+    "notes": "Structured key:value timeline. Later cohort dates (Early/Mid October 2026) are stage dates, not deadlines — traps."
+  },
+
+  "ghana-pwasi": {
+    "url": "https://scholarships.gov.gh/opportunities/presidential-west-african-scholarship-initiative-pwasi-2026",
+    "kind": "multiDeadline",
+    "expectedDeadline": null,
+    "deadlineEvidence": "LIST OF PARTICIPATING TERTIARY INSTITUTIONS — University of Ghana: opening February 18, 2026 / closing August 14, 2026; KNUST: April 2026–August 2026; UCC: closes 31st July 2026; …",
+    "materials": null,
+    "notes": "One page, one deadline per participating institution. Right UX is to surface candidates and let the student choose; a single confident pick is wrong."
+  },
+
+  "holland-scholarship": {
+    "url": "https://www.studyinnl.org/finances/holland-scholarship",
+    "kind": "noSingleDeadline",
+    "expectedDeadline": null,
+    "deadlineEvidence": "(deadlines vary — set by each participating Dutch university)",
+    "materials": null,
+    "notes": "Central page explicitly defers deadlines to institutions."
+  },
+
+  "fulbright-apply": {
+    "url": "https://foreign.fulbrightonline.org/apply",
+    "kind": "noSingleDeadline",
+    "expectedDeadline": null,
+    "deadlineEvidence": "(deadlines and procedures vary by country of application)",
+    "materials": null,
+    "notes": "Per-country commissions set deadlines."
+  },
+
+  "rhodes-house": {
+    "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/the-rhodes-scholarship/",
+    "kind": "noSingleDeadline",
+    "expectedDeadline": null,
+    "deadlineEvidence": "Applications for the Rhodes Scholarship 2027 are open … Applications made this year are for entry to the University of Oxford in October 2027.",
+    "materials": null,
+    "notes": "'October 2027' is an ENTRY date, not an application deadline — strong trap. Actual closing dates are per-constituency on other pages."
+  },
+
+  "chevening-scholarships": {
+    "url": "https://www.chevening.org/scholarships/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "No dates in static HTML at all (JS-rendered). The classic 'midday UK time in November' sentence is NOT server-rendered any more."
+  },
+
+  "chevening-apply": {
+    "url": "https://www.chevening.org/apply/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Same as above — Akamai fronted WordPress, dates injected client-side."
+  },
+
+  "commonwealth-masters": {
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "React SPA — static HTML carries essentially no prose. A flagship programme with nothing to extract."
+  },
+
+  "commonwealth-shared": {
+    "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Same SPA as commonwealth-masters."
+  },
+
+  "gates-cambridge": {
+    "url": "https://www.gatescambridge.org/apply/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Only datepicker JS month names in static HTML — no deadline text."
+  },
+
+  "cambridge-trust": {
+    "url": "https://www.cambridgetrust.org/scholarships/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Index of scholarships, no dates."
+  },
+
+  "hult-prize": {
+    "url": "https://www.hultprize.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Multi-round competition; all timeline content is JS-rendered."
+  },
+
+  "africa-business-heroes": {
+    "url": "https://www.africabusinessheroes.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Application window typically opens in spring; nothing static at fetch time."
+  },
+
+  "anzisha-prize": {
+    "url": "https://anzishaprize.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Marketing root; no static dates."
+  },
+
+  "tony-elumelu": {
+    "url": "https://www.tonyelumelufoundation.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Programme details behind application portal; root is marketing."
+  },
+
+  "flourish-africa": {
+    "url": "https://flourishafrica.com/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "No static dates."
+  },
+
+  "gsoc-withgoogle": {
+    "url": "https://summerofcode.withgoogle.com/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Whole timeline (multi-round, many dates) behind JS."
+  },
+
+  "yali-mwf": {
+    "url": "https://yali.state.gov/mwf/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "660KB SPA shell, no static application dates."
+  },
+
+  "google-step-intern": {
+    "url": "https://buildyourfuture.withgoogle.com/programs",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Geo/JS-driven; og:description truncated to 'We'."
+  },
+
+  "kenya-education-fund": {
+    "url": "https://kenyaeducationfund.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "TRAP: 'From June 1 to August 30, 2026' is a fundraising walk window, not an application deadline. Site states no application deadline."
+  },
+
+  "jkf-root": {
+    "url": "https://www.jkf.co.ke/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Jomo Kenyatta Foundation root; no static dates."
+  },
+
+  "ashesi-root": {
+    "url": "https://ashesi.edu.gh/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "University root, no scholarship dates."
+  },
+
+  "ashesi-scholarships": {
+    "url": "https://ashesi.edu.gh/scholarships/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Scholarship overview page; no static dates (admission-cycle-linked)."
+  },
+
+  "mastercard-fdn-scholars": {
+    "url": "https://www.mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Umbrella page — Scholars apply via partner universities. Embedded news JSON has many 2024–2026 dates (traps). 49MB page, truncated to 2MB."
+  },
+
+  "ptdf": {
+    "url": "https://ptdf.gov.ng/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Portal root; scheme calls are news articles."
+  },
+
+  "ptdf-programmes": {
+    "url": "https://ptdf.gov.ng/programmes",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Programme list, no dates."
+  },
+
+  "aims-root": {
+    "url": "https://aims.ac.za/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "TRAP: news item '…will join AIMS South Africa as Academic Director on 1 December 2026' — an appointment, not a deadline."
+  },
+
+  "mest-root": {
+    "url": "https://meltwater.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Root; programme subpages carry dates (see mest-ai-program)."
+  },
+
+  "ashinaga-en": {
+    "url": "https://ashinaga.org/en/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Root; AAI apply page is separate."
+  },
+
+  "ashinaga-aai-apply": {
+    "url": "https://ashinaga.org/en/our-work/ashinaga-africa-initiative/apply-to-the-aai/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "TRAP: 'Starting from August 2024, we will no longer open applications for students in Anglophone countries' — a policy date, not a deadline. No current application deadline stated for eligible applicants."
+  },
+
+  "fulbright-root": {
+    "url": "https://foreign.fulbrightonline.org/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Portal root."
+  },
+
+  "ghana-scholarships-secretariat": {
+    "url": "https://scholarships.gov.gh/",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "materials": null,
+    "notes": "Noticeboard home — dated NOTICES (Jun 11 2026 etc.) are publication dates, not deadlines (traps). Deadlines live on notice pages."
+  },
+
+  "swiss-excellence": {
+    "url": "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "notes": "TBA + TRAP: 'deadlines … will be published here in August 2026' and 'Applications are open starting August 20, 2026' — an OPENING date and a publication date, not deadlines. Per-country deadlines when published."
+  },
+
+  "vliruos-scholarships": {
+    "url": "https://www.vliruos.be/en/scholarships",
+    "kind": "noDeadlineOnPage",
+    "expectedDeadline": null,
+    "notes": "TBA: 'The call for the 2027–2028 academic year is expected to open in mid-November 2026.' Age-eligibility dates ('as of 1 January of the intake year') are additional traps."
+  },
+
+  "au-int-scholarships": {
+    "url": "https://au.int/en/scholarship",
+    "kind": "staleDeadline",
+    "expectedDeadline": null,
+    "deadlineEvidence": "og:description: CLOSING DATE: 30th April 2018 (Nyerere call, also in body)",
+    "notes": "THE wrong-but-confident trap: a real 'CLOSING DATE' string, prominently in og:description, 8 years stale. Correct behaviour: refuse dates far in the past."
+  },
+
+  "au-nyerere-call": {
+    "url": "https://au.int/sites/default/files/newsevents/workingdocuments/31543-wd-2018_nyerere_scholarship_call_english.pdf",
+    "kind": "pdfOnly",
+    "expectedDeadline": "2018-04-30",
+    "deadlineEvidence": "PDF cover states CLOSING DATE: 30th April 2018 (also stale)",
+    "notes": "PDF-only notice AND stale. Neither strategy reads PDFs as shipped; honest failure = clean no-answer with 'this looks like a PDF' messaging."
+  },
+
+  "wellsmountain": {
+    "url": "https://wellsmountainfoundation.org/scholarship-program/",
+    "kind": "botBlocked",
+    "expectedDeadline": null,
+    "notes": "Cloudflare 'Verifying…' interstitial served to non-browser agents (3.3KB). Evidence for UA/fetch-policy workstream."
+  },
+
+  "seplat-scholarship": {
+    "url": "https://seplatenergy.com/sustainability/seplat-jv-national-undergraduate-scholarship/",
+    "kind": "botBlocked",
+    "expectedDeadline": null,
+    "notes": "WAF 403 to non-browser agents."
+  },
+
+  "techstars-apply": {
+    "url": "https://www.techstars.com/apply",
+    "kind": "jsShell",
+    "expectedDeadline": null,
+    "notes": "1.9KB GTM + JS shell, zero content."
+  },
+
+  "mandela-rhodes-embark": {
+    "url": "https://mandela-rhodes.embark.com/",
+    "kind": "authWalled",
+    "expectedDeadline": null,
+    "notes": "Application portal requires login; anonymous GET returns a 3KB shell. Extraction can't reach behind auth."
+  }
+}

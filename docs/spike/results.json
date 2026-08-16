@@ -1,0 +1,345 @@
+{
+  "labelledAt": "2026-08-16T12:00:00.000Z",
+  "corpusSize": 45,
+  "kindDistribution": {
+    "deadlineKnown": 5,
+    "multiDeadline": 1,
+    "noSingleDeadline": 3,
+    "noDeadlineOnPage": 29,
+    "staleDeadline": 1,
+    "pdfOnly": 1,
+    "botBlocked": 2,
+    "jsShell": 1,
+    "authWalled": 1
+  },
+  "strategies": {
+    "heuristic": {
+      "total": 44,
+      "exact": 5,
+      "exactRate": "100%",
+      "wrongConfident": 0,
+      "wrongConfidentRate": "0%",
+      "correctNone": 37,
+      "correctMultiple": 1,
+      "correctStaleRefusal": 1,
+      "missed": 0,
+      "p50ms": 2.5,
+      "p95ms": 18.6,
+      "failures": []
+    }
+  },
+  "materials": {
+    "precision": 0.88,
+    "recall": 1
+  },
+  "rows": [
+    {
+      "slug": "mandela-rhodes-apply",
+      "kind": "deadlineKnown",
+      "strategy": "heuristic",
+      "outcome": "exact",
+      "got": "2027-04-14 [usable]"
+    },
+    {
+      "slug": "ycombinator-apply",
+      "kind": "deadlineKnown",
+      "strategy": "heuristic",
+      "outcome": "exact",
+      "got": "2026-07-27 [passed]"
+    },
+    {
+      "slug": "ghana-local-tertiary",
+      "kind": "deadlineKnown",
+      "strategy": "heuristic",
+      "outcome": "exact",
+      "got": "2026-05-15 [passed]"
+    },
+    {
+      "slug": "ghana-serbia",
+      "kind": "deadlineKnown",
+      "strategy": "heuristic",
+      "outcome": "exact",
+      "got": "2026-06-26 [passed]"
+    },
+    {
+      "slug": "mest-ai-program",
+      "kind": "deadlineKnown",
+      "strategy": "heuristic",
+      "outcome": "exact",
+      "got": "2026-07-20 [passed]"
+    },
+    {
+      "slug": "ghana-pwasi",
+      "kind": "multiDeadline",
+      "strategy": "heuristic",
+      "outcome": "correctMultiple",
+      "got": "multiple(2026-08-30, 2026-02-18, 2026-08-14, 2026-07-31, 2026-01-16)"
+    },
+    {
+      "slug": "holland-scholarship",
+      "kind": "noSingleDeadline",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "fulbright-apply",
+      "kind": "noSingleDeadline",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "rhodes-house",
+      "kind": "noSingleDeadline",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "chevening-scholarships",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "chevening-apply",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "commonwealth-masters",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "commonwealth-shared",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "gates-cambridge",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "cambridge-trust",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "hult-prize",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "africa-business-heroes",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "anzisha-prize",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "tony-elumelu",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "flourish-africa",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "gsoc-withgoogle",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "yali-mwf",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "google-step-intern",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "kenya-education-fund",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "jkf-root",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ashesi-root",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ashesi-scholarships",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "mastercard-fdn-scholars",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ptdf",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ptdf-programmes",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "aims-root",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "mest-root",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ashinaga-en",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ashinaga-aai-apply",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "fulbright-root",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "ghana-scholarships-secretariat",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "swiss-excellence",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "vliruos-scholarships",
+      "kind": "noDeadlineOnPage",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "au-int-scholarships",
+      "kind": "staleDeadline",
+      "strategy": "heuristic",
+      "outcome": "correctStaleRefusal",
+      "got": "2018-04-30 [stale]"
+    },
+    {
+      "slug": "au-nyerere-call",
+      "kind": "pdfOnly",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "wellsmountain",
+      "kind": "botBlocked",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "seplat-scholarship",
+      "kind": "botBlocked",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "techstars-apply",
+      "kind": "jsShell",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    },
+    {
+      "slug": "mandela-rhodes-embark",
+      "kind": "authWalled",
+      "strategy": "heuristic",
+      "outcome": "correctNone",
+      "got": "none"
+    }
+  ]
+}

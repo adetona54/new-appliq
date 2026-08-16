@@ -56,6 +56,42 @@ describe("parseOpportunityHtml", () => {
   });
 });
 
+describe("parseOpportunityHtml — deadline & materials (spike winner)", () => {
+  const NOW = new Date("2026-08-16T12:00:00Z");
+
+  it("carries a found deadline with its evidence sentence", () => {
+    const html = `<title>Mandela Rhodes</title><main>
+      <p>Applications close by the end of Wednesday, 14 April 2027 23:59 GMT+2.</p>
+    </main>`;
+    const out = parseOpportunityHtml(html, URL, NOW);
+    expect(out.deadline).toMatchObject({
+      kind: "single",
+      isoDate: "2027-04-14",
+      status: "usable",
+    });
+    expect(out.deadline?.evidence).toContain("14 April 2027");
+  });
+
+  it("does not invent a deadline when the page states none", () => {
+    const html = `<title>Chevening Scholarships</title>
+      <meta property="og:description" content="UK government scholarships">`;
+    const out = parseOpportunityHtml(html, URL, NOW);
+    expect(out.deadline).toBeUndefined();
+    expect(out.materials).toBeUndefined();
+  });
+
+  it("carries stated materials", () => {
+    const html = `<title>Ghana notice</title><main>
+      <p>All applications must be submitted on or before 26th June 2026.</p>
+      <p>Applicants must also submit: Academic certificates and transcripts. Passport biodata page. Curriculum Vitae (CV).</p>
+    </main>`;
+    const out = parseOpportunityHtml(html, URL, NOW);
+    expect(out.materials).toEqual(
+      expect.arrayContaining(["Academic transcripts", "Passport", "CV"]),
+    );
+  });
+});
+
 describe("guessType", () => {
   it("recognises the common programme words", () => {
     expect(guessType("Chevening Scholarship 2027")).toBe(OpportunityType.SCHOLARSHIP);

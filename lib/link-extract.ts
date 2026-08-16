@@ -1,27 +1,40 @@
 import { OpportunityType } from "@prisma/client";
 import { checkUrlSafe } from "@/lib/link-safety";
+import { htmlToText } from "@/lib/html-text";
+import { extractDeadlineFromText, extractMaterialsFromText, type DeadlineExtraction } from "@/lib/deadline-heuristics";
+import { anchorLlmResult, llmConfigFromEnv, llmExtract } from "@/lib/llm-extract";
 
-// Pillar 6 (Add by Link) — FIRST SLICE ONLY.
+// Pillar 6 (Add by Link).
 //
-// CLAUDE.md §9.6 lists the extraction strategy (rules-based per programme vs
-// LLM-based vs hybrid) as an open question needing a technical spike, and §9
-// says not to resolve those in code. So this deliberately implements only the
-// part every candidate strategy needs anyway:
+// The extraction strategy question (CLAUDE.md §9.6) was settled by the corpus
+// spike — see docs/decisions/pillar-6-add-by-link-spike.md and
+// docs/spike/results.md. What ships here is the measured winner:
 //
-//   fetch the page → read generic, standards-based metadata → prefill the form
+//   fetch through the SSRF guard → generic heuristics over the static text
+//   (100% exact / 0% wrong-but-confident on the 44-page corpus) → optional
+//   LLM enrichment BEHIND the same evidence-anchoring guard when configured →
+//   the user confirms; nothing is auto-created.
 //
-// It reads <title>, OpenGraph and JSON-LD — no per-programme rules, no model
-// call. Deadline and required-materials extraction, which is what the open
-// question is actually about, is NOT attempted here. See
-// docs/decisions/pillar-6-add-by-link-spike.md.
-//
-// The user always confirms before anything is saved. That is a product
-// decision, not a limitation of this slice: whichever extractor wins, a
-// wrong auto-created deadline is worse than no deadline.
+// Per-programme rules were measured at zero marginal value and are not built.
+// JS-rendered pages (Chevening, CSC, Gates Cambridge at spike time) honestly
+// return "nothing readable" — rendering them is a separate, future workstream.
 
 const FETCH_TIMEOUT_MS = 8000;
 // Enough for a <head>; guards against being handed a multi-GB response.
 const MAX_BYTES = 512 * 1024;
+
+/** What the heuristics (or an anchored LLM pass) read off the page. Plain JSON — crosses the action boundary. */
+export interface FoundDeadline {
+  kind: "single" | "multiple";
+  /** single */
+  isoDate?: string;
+  timeOfDay?: string | null;
+  /** "usable" (future), "passed" (recently — maybe a late window), "stale" (a long-dead call; never prefilled) */
+  status?: "usable" | "passed" | "stale";
+  evidence?: string;
+  /** multiple */
+  candidates?: Array<{ isoDate: string; timeOfDay: string | null; evidence: string }>;
+}
 
 export interface ExtractedOpportunity {
   url: string;
@@ -30,6 +43,10 @@ export interface ExtractedOpportunity {
   description: string | null;
   /** Best-effort guess from keywords; the form always lets the user change it. */
   type: OpportunityType | null;
+  /** Deadline found on the page, with the sentence it came from. Undefined = none found. */
+  deadline?: FoundDeadline;
+  /** Document names the page says applicants must submit. Undefined/null = none stated. */
+  materials?: string[];
 }
 
 export type ExtractResult =
@@ -94,6 +111,7 @@ export function guessType(text: string): OpportunityType | null {
 export function parseOpportunityHtml(
   html: string,
   url: string,
+  now: Date = new Date(),
 ): ExtractedOpportunity {
   const ogTitle = metaContent(html, "og:title");
   const rawTitle = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
@@ -115,13 +133,67 @@ export function parseOpportunityHtml(
     }
   }
 
+  const text = htmlToText(html);
+  const deadline = toFoundDeadline(extractDeadlineFromText(text, { now }));
+  const materials = extractMaterialsFromText(text);
+
   return {
     url,
     title,
     organization,
     description,
     type: guessType([title, description].filter(Boolean).join(" ")),
+    ...(deadline ? { deadline } : {}),
+    ...(materials.length ? { materials } : {}),
   };
+}
+
+function toFoundDeadline(d: DeadlineExtraction): FoundDeadline | undefined {
+  if (d.kind === "none") return undefined;
+  if (d.kind === "single") {
+    return {
+      kind: "single",
+      isoDate: d.candidate.isoDate,
+      timeOfDay: d.candidate.timeOfDay,
+      status: d.status,
+      evidence: d.candidate.evidence,
+    };
+  }
+  return {
+    kind: "multiple",
+    candidates: d.candidates.map((c) => ({
+      isoDate: c.isoDate,
+      timeOfDay: c.timeOfDay,
+      evidence: c.evidence,
+    })),
+  };
+}
+
+/**
+ * Optional second pass: when an OpenAI-compatible endpoint is configured
+ * (EXTRACTION_LLM_* env), let a model propose fields over the SAME
+ * already-fetched text — then keep only what survives evidence anchoring
+ * (lib/llm-extract.ts). Deterministic heuristics win on conflict; the model
+ * can only add what they missed. Never blocks the response on failure.
+ */
+async function enrichWithLlm(data: ExtractedOpportunity, text: string): Promise<ExtractedOpportunity> {
+  const cfg = llmConfigFromEnv(process.env as Record<string, string | undefined>);
+  if (!cfg) return data;
+  if (data.deadline && data.materials?.length) return data; // nothing left to add
+
+  const res = await llmExtract(text, data.url, cfg);
+  if (!res.ok) return data;
+  const anchored = anchorLlmResult(res.raw, text, new Date());
+
+  const out: ExtractedOpportunity = { ...data };
+  if (!out.deadline && anchored.deadline.kind !== "none") {
+    out.deadline = toFoundDeadline(anchored.deadline);
+  }
+  if (anchored.materials.length) {
+    const merged = new Set([...(out.materials ?? []), ...anchored.materials]);
+    out.materials = [...merged];
+  }
+  return out;
 }
 
 /** Fetches and parses. Never throws — failures come back as { ok: false }. */
@@ -159,7 +231,8 @@ export async function extractFromUrl(raw: string): Promise<ExtractResult> {
     }
 
     const html = await readCapped(res, MAX_BYTES);
-    return { ok: true, data: parseOpportunityHtml(html, res.url || check.url.href) };
+    const data = parseOpportunityHtml(html, res.url || check.url.href);
+    return { ok: true, data: await enrichWithLlm(data, htmlToText(html)) };
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
     return {

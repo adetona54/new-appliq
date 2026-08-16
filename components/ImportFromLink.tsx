@@ -1,12 +1,16 @@
 "use client";
 
+import { useEffect } from "react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { formatType } from "@/lib/format";
 import { importFromLink, type ImportState } from "@/app/opportunities/import/actions";
+import type { ExtractedOpportunity } from "@/lib/link-extract";
 
-// Pillar 6 (Add by Link) — first slice. Reads a pasted page and offers what it
-// found; the user confirms before anything is created. Nothing here writes.
+// Pillar 6 (Add by Link). Reads a pasted page and hands what it found to the
+// create form as editable defaults; the user's Save is the confirmation.
+// Nothing here writes. The evidence sentence under a found deadline is the
+// trust device — "check we read this right" beats "trust the machine".
 
 function Fetch() {
   const { pending } = useFormStatus();
@@ -21,12 +25,24 @@ function Fetch() {
   );
 }
 
-export function ImportFromLink() {
+export function ImportFromLink({
+  onExtracted,
+}: {
+  onExtracted?: (data: ExtractedOpportunity) => void;
+}) {
   const [state, action] = useActionState<ImportState, FormData>(
     importFromLink,
     {},
   );
   const found = state.data;
+
+  useEffect(() => {
+    if (found && onExtracted) onExtracted(found);
+  }, [found, onExtracted]);
+
+  const deadline = found?.deadline;
+  const single = deadline?.kind === "single" ? deadline : null;
+  const multiple = deadline?.kind === "multiple" ? deadline : null;
 
   return (
     <div className="rounded-2xl border border-ink/10 bg-white/40 p-5">
@@ -57,7 +73,7 @@ export function ImportFromLink() {
       {found && (
         <div className="mt-4 border-t border-ink/10 pt-4">
           <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-            Found — check it, then copy into the form below
+            Found — check it, then adjust the form below
           </p>
           <dl className="mt-2 space-y-1.5 text-sm">
             <div className="flex gap-2">
@@ -84,12 +100,41 @@ export function ImportFromLink() {
             )}
           </dl>
 
-          {/* Honest about the half that isn't built. The deadline is the field
-              users most want auto-filled, and pretending otherwise would be
-              worse than saying so. */}
-          <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
-            Deadline and documents still need adding by hand
-          </p>
+          {single && (
+            <div className="mt-3">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+                Deadline we read
+              </p>
+              <p className="mt-1 text-sm">
+                <span className="font-medium">{single.isoDate}</span>
+                {single.timeOfDay ? ` · ${single.timeOfDay}` : ""}
+              </p>
+              <blockquote className="mt-1.5 border-l-2 border-lime pl-2.5 text-xs italic leading-relaxed text-muted-ink">
+                “{single.evidence}”
+              </blockquote>
+            </div>
+          )}
+
+          {multiple && (
+            <p className="mt-3 text-sm text-muted-ink">
+              Several deadlines on this page — pick yours in the form below.
+            </p>
+          )}
+
+          {!deadline && (
+            /* Honest about the fetch-level reality: JS-rendered pages and PDFs
+               give the reader nothing to work with. */
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+              No deadline readable on that page — the field below is yours
+            </p>
+          )}
+
+          {found.materials && found.materials.length > 0 && (
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+              {found.materials.length} document{found.materials.length === 1 ? "" : "s"} ticked
+              into the checklist below
+            </p>
+          )}
         </div>
       )}
     </div>

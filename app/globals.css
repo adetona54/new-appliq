@@ -1,4 +1,13 @@
-@import "tailwindcss";
+/* source(none) disables Tailwind v4's automatic source detection, which walks
+   the whole git root — here the user's home directory, since the repo is
+   rooted there. Without this, any stray file with class-looking text (the
+   Pillar-6 spike corpus in docs/ froze real marketing pages whose Tailwind
+   classes include quoted arbitrary URLs) gets compiled and breaks css-loader.
+   Real sources are declared explicitly below. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
 
 /* Keep tailwind.config.ts as the single source of brand tokens (CLAUDE.md §4).
    Tailwind v4 is CSS-first, but @config lets the existing JS config stay
@@ -10,10 +19,14 @@
 }
 
 body {
-  /* Brand tokens from tailwind.config.ts (paper background, ink text). */
-  background-color: theme(colors.paper);
-  color: theme(colors.ink);
-  font-family: theme(fontFamily.sans);
+  /* Brand tokens from tailwind.config.ts (paper background, ink text).
+     Tailwind v4 exposes @config JS tokens as CSS variables (--color-*,
+     --font-*), which keeps the JS config the single source (CLAUDE.md §4).
+     The old theme() calls broke on Tailwind 4.3 — the compat layer emits an
+     unresolvable './&' import. Do not reintroduce theme() here. */
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

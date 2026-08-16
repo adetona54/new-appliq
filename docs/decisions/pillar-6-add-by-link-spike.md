@@ -1,6 +1,6 @@
 # Pillar 6 — "Add by Link": extraction strategy spike
 
-**Status:** open — needs a PM/tech decision before the rest of Pillar 6 is scheduled.
+**Status: CLOSED — decided 2026-08-16.** Measured and settled in `docs/spike/results.md` (44-page corpus + harness + numbers). Summary: generic heuristics over static text won (100% exact, 0% wrong-but-confident); per-programme rules measured at zero marginal value and were not built; the anchored-LLM leg is implemented but disabled by default; the coverage ceiling is a fetching problem (JS-rendered pages), not a parsing one. The "user always confirms" rule below now holds in code as well.
 **Raised by:** CLAUDE.md §9.6 ("rules-based per known program, an LLM-based extractor, or a hybrid? Needs a real technical spike").
 **Written:** during the Pillar 5 + 6 session. Nothing in this document has been decided.
 
