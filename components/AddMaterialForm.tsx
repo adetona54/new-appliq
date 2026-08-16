@@ -31,7 +31,7 @@ export function AddMaterialForm({ opportunityId }: { opportunityId: string }) {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-md bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
+        className="min-h-11 rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 disabled:opacity-50 sm:min-h-0 sm:py-2"
       >
         {isPending ? "Adding…" : "Add"}
       </button>

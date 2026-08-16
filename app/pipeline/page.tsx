@@ -5,6 +5,7 @@ import { computeCompletion } from "@/lib/completion";
 import { displayName } from "@/lib/format";
 import type { StageValue } from "@/lib/pipeline";
 import { ViewNav } from "@/components/ViewNav";
+import { BottomNav } from "@/components/BottomNav";
 import { SignOutButton } from "@/components/SignOutButton";
 import { PipelineBoard } from "@/components/PipelineBoard";
 
@@ -34,7 +35,7 @@ export default async function PipelinePage() {
   });
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-12 sm:py-16">
+    <main className="mx-auto max-w-5xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
@@ -49,7 +50,7 @@ export default async function PipelinePage() {
           <ViewNav active="pipeline" />
           <Link
             href="/opportunities/new"
-            className="rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90"
+            className="min-h-11 rounded-md bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
           >
             New
           </Link>
@@ -61,7 +62,7 @@ export default async function PipelinePage() {
           <p className="font-serif text-2xl">Nothing in the pipeline yet.</p>
           <Link
             href="/opportunities/new"
-            className="mt-6 inline-block rounded-md bg-lime px-5 py-2.5 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
+            className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
           >
             Add an opportunity
           </Link>
@@ -69,6 +70,8 @@ export default async function PipelinePage() {
       ) : (
         <PipelineBoard opportunities={cards} />
       )}
+
+      <BottomNav active="pipeline" />
     </main>
   );
 }

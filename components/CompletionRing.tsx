@@ -10,6 +10,9 @@ interface CompletionRingProps {
   strokeWidth?: number;
   /** Small caption under the numeral, e.g. "ready". */
   caption?: string;
+  /** Appended to the root div — lets callers vary size by breakpoint
+      (e.g. render 56px below sm: and 68px above via two instances). */
+  className?: string;
 }
 
 // Type scales with the ring instead of being fixed: the same component renders
@@ -30,6 +33,7 @@ export function CompletionRing({
   size = 132,
   strokeWidth = 12,
   caption = "ready",
+  className = "",
 }: CompletionRingProps) {
   const clamped = Math.max(0, Math.min(100, percent));
   const radius = (size - strokeWidth) / 2;
@@ -41,7 +45,7 @@ export function CompletionRing({
 
   return (
     <div
-      className="relative shrink-0"
+      className={`relative shrink-0 ${className}`}
       style={{ width: size, height: size }}
       role="img"
       aria-label={`${clamped}% of documents ready`}

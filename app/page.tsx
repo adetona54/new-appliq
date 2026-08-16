@@ -7,6 +7,7 @@ import { CompletionRing } from "@/components/CompletionRing";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { StagePill, type StageValue } from "@/components/StagePill";
 import { ViewNav } from "@/components/ViewNav";
+import { BottomNav } from "@/components/BottomNav";
 import { SignOutButton } from "@/components/SignOutButton";
 
 // Per-user, DB-backed view — render on demand rather than prerendering at build
@@ -25,8 +26,8 @@ export default async function HomePage() {
   });
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
-      <header className="flex items-end justify-between gap-4">
+    <main className="mx-auto max-w-3xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
             {displayName(user)}&rsquo;s applications
@@ -40,7 +41,7 @@ export default async function HomePage() {
           <ViewNav active="list" />
           <Link
             href="/opportunities/new"
-            className="rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90"
+            className="min-h-11 rounded-md bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
           >
             New
           </Link>
@@ -57,7 +58,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/opportunities/new"
-              className="mt-6 inline-block rounded-md bg-lime px-5 py-2.5 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
+              className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
             >
               Add an opportunity
             </Link>
@@ -66,23 +67,35 @@ export default async function HomePage() {
           opportunities.map((opp) => {
             const completion = computeCompletion(opp.requiredMaterials);
             return (
-              <Link
-                key={opp.id}
-                href={`/opportunities/${opp.id}`}
-                className="flex items-center gap-5 rounded-2xl border border-ink/10 bg-white/40 p-5 transition-colors hover:border-ink/25"
-              >
-                <CompletionRing
-                  percent={completion.percent}
-                  size={68}
-                  strokeWidth={7}
-                  caption=""
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-[11px] uppercase tracking-widest text-muted-ink">
-                    {formatType(opp.type)}
-                    {opp.organization ? ` · ${opp.organization}` : ""}
-                  </p>
-                  <p className="mt-1 truncate font-serif text-xl">{opp.title}</p>
+            <Link
+              key={opp.id}
+              href={`/opportunities/${opp.id}`}
+              className="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white/40 p-4 transition-colors hover:border-ink/25 active:border-ink/25 sm:gap-5 sm:p-5"
+            >
+              {/* Two sizes rather than one responsive ring: the SVG is sized
+                  in px, so 68px on a 360px screen starves the title column. */}
+              <CompletionRing
+                percent={completion.percent}
+                size={56}
+                strokeWidth={6}
+                caption=""
+                className="sm:hidden"
+              />
+              <CompletionRing
+                percent={completion.percent}
+                size={68}
+                strokeWidth={7}
+                caption=""
+                className="hidden sm:block"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-mono text-[11px] uppercase tracking-widest text-muted-ink">
+                  {formatType(opp.type)}
+                  {opp.organization ? ` · ${opp.organization}` : ""}
+                </p>
+                <p className="mt-1 line-clamp-2 font-serif text-lg leading-snug sm:text-xl">
+                  {opp.title}
+                </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <StagePill stage={opp.stage as StageValue} />
                     <UrgencyBadge deadline={opp.deadline} />
@@ -107,6 +120,8 @@ export default async function HomePage() {
           })
         )}
       </div>
+
+      <BottomNav active="list" />
     </main>
   );
 }

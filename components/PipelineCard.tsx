@@ -37,7 +37,7 @@ export function PipelineCard({
           {formatType(opportunity.type)}
           {opportunity.organization ? ` · ${opportunity.organization}` : ""}
         </p>
-        <p className="mt-1 font-serif text-lg leading-snug group-hover:underline decoration-lime decoration-2 underline-offset-2">
+        <p className="mt-1 line-clamp-2 font-serif text-lg leading-snug group-hover:underline decoration-lime decoration-2 underline-offset-2">
           {opportunity.title}
         </p>
       </Link>

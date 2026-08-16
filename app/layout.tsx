@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -29,6 +29,17 @@ export const metadata: Metadata = {
   title: "Appliq — every document, every deadline",
   description:
     "Track what each opportunity actually requires — which document is done, which is missing — and follow through before the deadline.",
+};
+
+// viewportFit=cover lets the mobile bottom tab bar pad against the home
+// indicator with env(safe-area-inset-bottom). The literal hex repeats the
+// paper token from tailwind.config.ts because this is TS, not CSS — update
+// both if the token ever changes.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#F4EFE6",
 };
 
 export default function RootLayout({

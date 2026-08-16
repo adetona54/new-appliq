@@ -7,6 +7,7 @@ import { CompletionRing } from "@/components/CompletionRing";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { StagePill, type StageValue } from "@/components/StagePill";
 import { ViewNav } from "@/components/ViewNav";
+import { BottomNav } from "@/components/BottomNav";
 import { SignOutButton } from "@/components/SignOutButton";
 
 export const dynamic = "force-dynamic";
@@ -54,7 +55,7 @@ export default async function DashboardPage() {
   const d = buildDashboard(opportunities);
 
   return (
-    <main className="mx-auto max-w-4xl px-5 py-12 sm:py-16">
+    <main className="mx-auto max-w-4xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
@@ -76,12 +77,12 @@ export default async function DashboardPage() {
           <p className="mt-2 text-sm text-muted-ink">
             Add an opportunity and its documents — this page fills in as you go.
           </p>
-          <Link
-            href="/opportunities/new"
-            className="mt-6 inline-block rounded-md bg-lime px-5 py-2.5 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
-          >
-            Add an opportunity
-          </Link>
+            <Link
+              href="/opportunities/new"
+              className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
+            >
+              Add an opportunity
+            </Link>
         </div>
       ) : (
         <>
@@ -172,7 +173,9 @@ export default async function DashboardPage() {
                         caption=""
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-serif text-lg">{e.title}</p>
+                        <p className="line-clamp-2 font-serif text-lg leading-snug">
+                          {e.title}
+                        </p>
                         <div className="mt-1 flex flex-wrap items-center gap-2">
                           <UrgencyBadge deadline={e.deadline} />
                           <span className="font-mono text-xs text-muted-ink">
@@ -191,6 +194,8 @@ export default async function DashboardPage() {
           </section>
         </>
       )}
+
+      <BottomNav active="dashboard" />
     </main>
   );
 }

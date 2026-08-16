@@ -7,7 +7,7 @@ export function SignOutButton() {
     <form action={signOutAction}>
       <button
         type="submit"
-        className="font-mono text-xs uppercase tracking-wide text-muted-ink transition-colors hover:text-ink"
+        className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wide text-muted-ink transition-colors hover:text-ink active:text-ink sm:min-h-0 sm:py-1"
       >
         Sign out
       </button>

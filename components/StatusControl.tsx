@@ -35,8 +35,10 @@ export function StatusControl({
             title={meta.label}
             disabled={disabled}
             onClick={() => onChange(status)}
-            className={`flex h-8 w-9 items-center justify-center text-sm transition-colors disabled:opacity-50 ${
-              active ? meta.pill : "bg-transparent text-muted-ink hover:bg-ink/5"
+            className={`flex h-11 w-12 items-center justify-center text-base transition-colors disabled:opacity-50 sm:h-8 sm:w-9 sm:text-sm ${
+              active
+                ? meta.pill
+                : "bg-transparent text-muted-ink hover:bg-ink/5 active:bg-ink/10"
             }`}
           >
             <span aria-hidden>{meta.icon}</span>

@@ -42,7 +42,7 @@ export function DeadlineControl({
           setValue(toDateInput(deadline));
           setEditing(true);
         }}
-        className="font-mono text-xs text-muted-ink underline decoration-dotted decoration-ink/30 underline-offset-4 hover:text-ink"
+        className="-ml-1 min-h-11 px-1 font-mono text-xs text-muted-ink underline decoration-dotted decoration-ink/30 underline-offset-4 hover:text-ink active:text-ink"
       >
         {deadline ? `Deadline ${formatDate(deadline)} · edit` : "+ Set deadline"}
       </button>
@@ -56,13 +56,13 @@ export function DeadlineControl({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         disabled={isPending}
-        className="rounded-md border border-ink/15 bg-white/60 px-2 py-1 font-mono text-xs outline-none focus:border-ink/40"
+        className="min-h-11 rounded-md border border-ink/15 bg-white/60 px-2 py-2 font-mono text-xs outline-none focus:border-ink/40"
       />
       <button
         type="button"
         onClick={() => save(value || null)}
         disabled={isPending}
-        className="rounded-md bg-ink px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-paper hover:opacity-90 disabled:opacity-50"
+        className="min-h-11 rounded-md bg-ink px-3 py-2 font-mono text-[11px] uppercase tracking-wide text-paper hover:opacity-90 active:opacity-70 disabled:opacity-50"
       >
         {isPending ? "Saving…" : "Save"}
       </button>
@@ -70,7 +70,7 @@ export function DeadlineControl({
         type="button"
         onClick={() => setEditing(false)}
         disabled={isPending}
-        className="font-mono text-[11px] uppercase tracking-wide text-muted-ink hover:text-ink disabled:opacity-50"
+        className="min-h-11 px-1 font-mono text-[11px] uppercase tracking-wide text-muted-ink hover:text-ink disabled:opacity-50"
       >
         Cancel
       </button>
@@ -79,7 +79,7 @@ export function DeadlineControl({
           type="button"
           onClick={() => save(null)}
           disabled={isPending}
-          className="font-mono text-[11px] uppercase tracking-wide text-muted-ink hover:text-coral disabled:opacity-50"
+          className="min-h-11 px-1 font-mono text-[11px] uppercase tracking-wide text-muted-ink hover:text-coral disabled:opacity-50"
         >
           Clear
         </button>

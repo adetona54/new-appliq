@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 // List ⇆ Pipeline toggle shared by the two top-level views. `active` is passed
-// by each page, so no client-side usePathname is needed.
+// by each page, so no client-side usePathname is needed. Hidden below sm:,
+// where the bottom tab bar (BottomNav) is the primary navigation instead.
 export function ViewNav({
   active,
 }: {
@@ -14,7 +15,8 @@ export function ViewNav({
   ] as const;
 
   return (
-    <nav className="inline-flex rounded-full border border-ink/10 p-0.5">
+    <nav className="hidden sm:inline-flex" aria-label="Primary">
+      <div className="inline-flex rounded-full border border-ink/10 p-0.5">
       {items.map((item) => (
         <Link
           key={item.key}
@@ -29,6 +31,7 @@ export function ViewNav({
           {item.label}
         </Link>
       ))}
+      </div>
     </nav>
   );
 }
