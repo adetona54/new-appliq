@@ -41,7 +41,11 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run dev",
+    // Port pinned so a silent fallback to another port can never happen —
+    // if 3000 is occupied by anything other than a healthy server, this
+    // fails fast with a clear error instead of ghost-waiting on the wrong
+    // port (a lesson from the build-clobber incident).
+    command: "npm run dev -- --port 3000",
     url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,

@@ -52,12 +52,24 @@ enum ReminderChannel {
   SMS
   WHATSAPP
 }
-
 enum ReminderStatus {
   SCHEDULED
   SENT
   FAILED
   CANCELLED
+}
+
+// In-app notifications (Pillar 3 adjacent, first slice): deadline alerts
+// surfaced in the dashboard bell. Rows are STATE, not events — one row per
+// active opportunity whose deadline is within 7 days or overdue, with `kind`
+// tracking the tightest current band. The feed is derived from live data by
+// lib/notification-service's sync; display fields (title, deadline) are joined
+// at render, never snapshotted, so the feed can't show stale programme names.
+enum NotificationKind {
+  DEADLINE_7D
+  DEADLINE_3D
+  DEADLINE_TODAY
+  DEADLINE_OVERDUE
 }
 
 // ---------------------------------------------------------------------------
@@ -87,6 +99,7 @@ model User {
   opportunities Opportunity[]
   accounts      Account[]
   sessions      Session[]
+  notifications Notification[]
 
   @@map("users")
 }
@@ -163,6 +176,7 @@ model Opportunity {
 
   requiredMaterials RequiredMaterial[]
   reminders         Reminder[]
+  notifications     Notification[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -208,8 +222,29 @@ model Reminder {
   sentAt         DateTime?
   status         ReminderStatus  @default(SCHEDULED)
 
-  createdAt      DateTime        @default(now())
+  createdAt      DateTime @default(now())
 
   @@index([status, scheduledFor])
   @@map("reminders")
+}
+
+// In-app deadline alerts (see NotificationKind comment above). readAt is
+// cleared by the sync whenever the band escalates (7d → 3d → today →
+// overdue) — an escalation is new information and must re-surface.
+model Notification {
+  id            String         @id @default(cuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunityId String
+  opportunity   Opportunity    @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  kind          NotificationKind
+  readAt        DateTime?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([userId, opportunityId])
+  @@index([userId, readAt])
+  @@map("notifications")
 }

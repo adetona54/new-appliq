@@ -109,6 +109,13 @@ test("phone: checklist status buttons meet 40px height", async ({ page }, testIn
   expect(height).toBeGreaterThanOrEqual(40);
 });
 
+test("dashboard: notification bell renders", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(
+    page.getByRole("button", { name: /^Notifications/ }).first(),
+  ).toBeVisible();
+});
+
 // --- screenshots for the record ------------------------------------------------
 // Captured on every run into e2e/screenshots/ — cheap, and diffing them is
 // the fastest design review there is.

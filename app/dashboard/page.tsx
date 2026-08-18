@@ -6,11 +6,13 @@ import { displayName } from "@/lib/format";
 import { ViewNav } from "@/components/ViewNav";
 import { BottomNav } from "@/components/BottomNav";
 import { SignOutButton } from "@/components/SignOutButton";
+import { syncNotifications, getNotifications } from "@/lib/notification-service";
 import { StatCards } from "@/components/dash/StatCards";
 import { Spotlight, type SpotlightApp } from "@/components/dash/Spotlight";
 import { ApplicationsList, type ListApp } from "@/components/dash/ApplicationsList";
 import { MiniCalendar } from "@/components/dash/MiniCalendar";
 import { NeedsAttention } from "@/components/dash/NeedsAttention";
+import { NotificationBell } from "@/components/dash/NotificationBell";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +48,12 @@ export default async function DashboardPage() {
 
   const now = new Date();
   const d = buildDashboard(opportunities, now);
+
+  // In-app deadline alerts: reconcile the stored set with what the deadlines
+  // say right now, then read the feed back. At most one visit stale, and it
+  // self-heals after any outage (see lib/notification-service.ts).
+  await syncNotifications(user.id);
+  const feed = await getNotifications(user.id);
 
   const spotlightApp: SpotlightApp | null = d.mostUrgent
     ? (() => {
@@ -121,6 +129,7 @@ export default async function DashboardPage() {
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <SignOutButton />
+          <NotificationBell items={feed} />
           <ViewNav active="dashboard" />
           <Link
             href="/opportunities/new"
