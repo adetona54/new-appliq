@@ -1,6 +1,7 @@
 import { computeCompletion, type MaterialStatusValue } from "@/lib/completion";
 import { daysUntil, getUrgency, type Urgency } from "@/lib/urgency";
 import type { StageValue } from "@/lib/pipeline";
+import type { MaterialKindValue } from "@/lib/recommenders";
 
 // Pillar 5 — Progress Dashboard aggregation. Downstream of Pillars 1–4, never a
 // separate data source (CLAUDE.md §2): readiness comes from computeCompletion()
@@ -194,6 +195,8 @@ export interface AttentionMaterial {
   id: string;
   label: string;
   status: MaterialStatusValue;
+  /** Optional so callers that don't track letters (and tests) can omit it. */
+  kind?: MaterialKindValue;
 }
 
 export interface AttentionSource {
@@ -218,6 +221,11 @@ export interface AttentionRow {
  * applications, grouped by label. A document required by several applications
  * (a CV, a transcript) collapses into one "shared across N" row — that shared
  * leverage is exactly the insight a student can't see by opening folders.
+ *
+ * Recommendation letters are excluded: they have their own card
+ * (buildLetterWatch), and listing them here too would double-count the same
+ * work and — worse — file "chase your professor" under a list of things the
+ * student can sit down and finish tonight.
  */
 export function buildAttention(
   sources: AttentionSource[],
@@ -238,6 +246,7 @@ export function buildAttention(
   for (const src of sources) {
     for (const m of src.materials) {
       if (m.status === "READY") continue;
+      if (m.kind === "RECOMMENDATION") continue;
       const g = groups.get(m.label) ?? {
         label: m.label,
         opportunityId: src.id,

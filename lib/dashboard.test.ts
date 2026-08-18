@@ -236,4 +236,36 @@ describe("buildAttention", () => {
   it("skips ready documents entirely", () => {
     expect(buildAttention([src("a", "Org", [["Transcript", "READY"]])])).toEqual([]);
   });
+
+  it("excludes recommendation letters — buildLetterWatch owns those", () => {
+    // Otherwise the same letter shows in both dashboard cards, and "chase your
+    // professor" ends up filed under work the student can finish tonight.
+    const rows = buildAttention([
+      {
+        id: "a",
+        organization: "Chevening",
+        materials: [
+          { id: "m1", label: "Networking essay", status: "MISSING" },
+          {
+            id: "m2",
+            label: "Reference letter — academic",
+            status: "MISSING",
+            kind: "RECOMMENDATION",
+          },
+        ],
+      },
+    ]);
+    expect(rows.map((r) => r.label)).toEqual(["Networking essay"]);
+  });
+
+  it("still counts materials that carry no kind (plain documents)", () => {
+    const rows = buildAttention([
+      {
+        id: "a",
+        organization: "Org",
+        materials: [{ id: "m1", label: "CV", status: "MISSING", kind: "DOCUMENT" }],
+      },
+    ]);
+    expect(rows).toHaveLength(1);
+  });
 });

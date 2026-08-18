@@ -1,4 +1,9 @@
-import { OpportunityType } from "@prisma/client";
+// Type-only, deliberately: kindForLabel() runs in the browser (the add-document
+// form auto-detects letters as you type), and a value import of @prisma/client
+// would drag the server-only client into that bundle. Same discipline as
+// lib/completion.
+import type { OpportunityType } from "@prisma/client";
+import type { MaterialKindValue } from "@/lib/recommenders";
 
 // Starter document sets per opportunity type, offered during onboarding so a
 // new user's first checklist is populated in one tap instead of typed from
@@ -13,12 +18,18 @@ export type MaterialTemplate = {
   label: string;
   /** Pre-ticked in the onboarding picker — the near-universal ones. */
   common?: boolean;
+  /**
+   * Marks the items somebody else has to write. Set here rather than inferred
+   * at render so the checklist knows a letter is a letter from the moment it's
+   * created, and lib/recommenders can start tracking who's been asked.
+   */
+  kind?: MaterialKindValue;
 };
 
 const SCHOLARSHIP: MaterialTemplate[] = [
   { label: "Personal statement", common: true },
   { label: "Academic transcript", common: true },
-  { label: "Recommendation letter", common: true },
+  { label: "Recommendation letter", common: true, kind: "RECOMMENDATION" },
   { label: "CV / résumé", common: true },
   { label: "Proof of citizenship" },
   { label: "Passport photograph" },
@@ -29,8 +40,8 @@ const FELLOWSHIP: MaterialTemplate[] = [
   { label: "Personal statement", common: true },
   { label: "Research proposal", common: true },
   { label: "CV / résumé", common: true },
-  { label: "Recommendation letter — academic", common: true },
-  { label: "Recommendation letter — professional" },
+  { label: "Recommendation letter — academic", common: true, kind: "RECOMMENDATION" },
+  { label: "Recommendation letter — professional", kind: "RECOMMENDATION" },
   { label: "Academic transcript" },
 ];
 
@@ -39,7 +50,7 @@ const INTERNSHIP: MaterialTemplate[] = [
   { label: "Cover letter", common: true },
   { label: "Academic transcript" },
   { label: "Portfolio / work samples" },
-  { label: "Referee contacts" },
+  { label: "Referee contacts", kind: "RECOMMENDATION" },
 ];
 
 const ACCELERATOR: MaterialTemplate[] = [
@@ -54,7 +65,7 @@ const GRANT: MaterialTemplate[] = [
   { label: "Project proposal", common: true },
   { label: "Budget breakdown", common: true },
   { label: "CV / résumé", common: true },
-  { label: "Institutional support letter" },
+  { label: "Institutional support letter", kind: "RECOMMENDATION" },
   { label: "Ethics approval" },
 ];
 
@@ -67,7 +78,7 @@ const HACKATHON: MaterialTemplate[] = [
 const RESEARCH_COMPETITION: MaterialTemplate[] = [
   { label: "Abstract", common: true },
   { label: "Full paper", common: true },
-  { label: "Supervisor endorsement", common: true },
+  { label: "Supervisor endorsement", common: true, kind: "RECOMMENDATION" },
   { label: "Presentation slides" },
 ];
 
@@ -83,7 +94,7 @@ const OTHER: MaterialTemplate[] = [
   { label: "Personal statement", common: true },
   { label: "CV / résumé", common: true },
   { label: "Academic transcript" },
-  { label: "Recommendation letter" },
+  { label: "Recommendation letter", kind: "RECOMMENDATION" },
 ];
 
 const TEMPLATES: Record<OpportunityType, MaterialTemplate[]> = {
@@ -108,4 +119,40 @@ export function defaultLabelsFor(type: OpportunityType): string[] {
   return templatesFor(type)
     .filter((t) => t.common)
     .map((t) => t.label);
+}
+
+// Words that mean "somebody else writes this". Checked against labels that did
+// not come from a template — hand-typed items, and the ones Pillar 6 extracts
+// from a programme page ("Two letters of recommendation", "Academic referees").
+// Deliberately conservative: a false positive puts a document into the letters
+// list where it doesn't belong, and the student then has to convert it back.
+const LETTER_WORDS = [
+  "recommendation",
+  "reference letter",
+  "letter of support",
+  "referee",
+  "endorsement",
+];
+
+const TEMPLATE_KINDS: Map<string, MaterialKindValue> = new Map(
+  Object.values(TEMPLATES)
+    .flat()
+    .map((t) => [t.label.toLowerCase(), t.kind ?? "DOCUMENT"] as const),
+);
+
+/**
+ * Best guess at whether a label describes a letter someone else writes.
+ *
+ * Template labels are looked up exactly — those are curated, so they win over
+ * any keyword rule. Everything else falls back to the keyword scan. This is the
+ * seam Pillar 6 needs: extracted requirement text arrives as free-form labels,
+ * and a letter that arrives typed as a plain document never starts its clock.
+ */
+export function kindForLabel(label: string): MaterialKindValue {
+  const normalised = label.trim().toLowerCase();
+  const known = TEMPLATE_KINDS.get(normalised);
+  if (known) return known;
+  return LETTER_WORDS.some((w) => normalised.includes(w))
+    ? "RECOMMENDATION"
+    : "DOCUMENT";
 }

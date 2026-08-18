@@ -10,7 +10,10 @@ import { DeadlineControl } from "@/components/DeadlineControl";
 import type { StageValue } from "@/components/StagePill";
 import { ChecklistPanel } from "@/components/ChecklistPanel";
 import { SubmitButton } from "@/components/SubmitButton";
+import { AppShell } from "@/components/AppShell";
 import { deleteOpportunity } from "@/app/opportunities/actions";
+import { suggestLetterDueDate } from "@/lib/recommenders";
+import type { MaterialKindValue } from "@/lib/recommenders";
 
 // The centerpiece: one opportunity, its deadline urgency, and — dominating the
 // page — its document checklist (Pillar 1, the core wedge).
@@ -29,15 +32,28 @@ export default async function OpportunityPage({
 
   if (!opportunity) notFound();
 
+  // Dates cross the server/client boundary as ISO strings: ChecklistPanel and
+  // its rows are client components, and a Date would be serialised anyway —
+  // being explicit keeps the prop types honest about what arrives.
   const materials = opportunity.requiredMaterials.map((m) => ({
     id: m.id,
     label: m.label,
     note: m.note,
     status: m.status as MaterialStatusValue,
+    kind: m.kind as MaterialKindValue,
+    recommenderName: m.recommenderName,
+    recommenderEmail: m.recommenderEmail,
+    requestedAt: m.requestedAt ? m.requestedAt.toISOString() : null,
+    dueDate: m.dueDate ? m.dueDate.toISOString() : null,
   }));
 
+  // Offered as the prefilled due date when a letter has none — two weeks before
+  // the application deadline (lib/recommenders). Never written without the
+  // student saving the form.
+  const suggestedDue = suggestLetterDueDate(opportunity.deadline);
+
   return (
-    <main className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
+    <AppShell active="list" user={user} width="3xl">
       <Link
         href="/"
         className="font-mono text-xs uppercase tracking-widest text-muted-ink hover:text-ink"
@@ -79,7 +95,13 @@ export default async function OpportunityPage({
         />
       </div>
 
-      <ChecklistPanel opportunityId={opportunity.id} materials={materials} />
+      <ChecklistPanel
+        opportunityId={opportunity.id}
+        materials={materials}
+        suggestedLetterDue={
+          suggestedDue ? suggestedDue.toISOString().slice(0, 10) : null
+        }
+      />
 
       <form
         action={deleteOpportunity.bind(null, opportunity.id)}
@@ -92,6 +114,6 @@ export default async function OpportunityPage({
           Delete this opportunity
         </SubmitButton>
       </form>
-    </main>
+    </AppShell>
   );
 }

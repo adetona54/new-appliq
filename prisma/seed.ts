@@ -3,6 +3,7 @@ import {
   OpportunityType,
   Stage,
   MaterialStatus,
+  MaterialKind,
   ReminderChannel,
   ReminderStatus,
 } from "@prisma/client";
@@ -28,6 +29,8 @@ function daysFromNow(days: number): Date {
   d.setHours(23, 59, 0, 0);
   return d;
 }
+
+const daysAgo = (days: number): Date => daysFromNow(-days);
 
 async function main() {
   const passwordHash = await bcrypt.hash(DEMO_USER_PASSWORD, 10);
@@ -67,7 +70,20 @@ async function main() {
         create: [
           { label: "Personal statement", note: "650 words · final", status: MaterialStatus.READY },
           { label: "Academic transcript", note: "Certified copy from UNILAG registrar", status: MaterialStatus.READY },
-          { label: "Recommendation — Prof. Okafor", note: "Requested 18 Jun", status: MaterialStatus.IN_PROGRESS },
+          // Letters are seeded across the states lib/recommenders derives, so
+          // the dashboard's "Letters" card is demonstrable without hand-editing
+          // dates. This one is the failure mode the feature exists for: asked
+          // in good time, still not delivered, and now past its own due date
+          // with the application five days out.
+          {
+            label: "Recommendation — Prof. Okafor",
+            status: MaterialStatus.IN_PROGRESS,
+            kind: MaterialKind.RECOMMENDATION,
+            recommenderName: "Prof. Okafor",
+            recommenderEmail: "n.okafor@unilag.edu.ng",
+            requestedAt: daysAgo(12),
+            dueDate: daysAgo(9),
+          },
           { label: "Proof of citizenship", note: "International passport data page", status: MaterialStatus.IN_PROGRESS },
           { label: "Financial-need essay", status: MaterialStatus.MISSING },
         ],
@@ -90,7 +106,25 @@ async function main() {
           { label: "Networking essay", status: MaterialStatus.MISSING },
           { label: "Study-in-UK essay", status: MaterialStatus.MISSING },
           { label: "Career-plan essay", status: MaterialStatus.MISSING },
-          { label: "Two reference letters", note: "Prof. Okafor + line manager", status: MaterialStatus.MISSING },
+          // Chevening asks for two, and they're at different stages — the
+          // reason a letter is a row rather than a checkbox on the application.
+          {
+            label: "Reference letter — academic",
+            status: MaterialStatus.MISSING,
+            kind: MaterialKind.RECOMMENDATION,
+            recommenderName: "Prof. Okafor",
+            recommenderEmail: "n.okafor@unilag.edu.ng",
+            requestedAt: daysAgo(15), // past the nudge threshold
+            dueDate: daysFromNow(5),
+          },
+          {
+            label: "Reference letter — professional",
+            status: MaterialStatus.MISSING,
+            kind: MaterialKind.RECOMMENDATION,
+            // Nobody picked yet — the state a student forgets they're in.
+            recommenderName: null,
+            dueDate: daysFromNow(5),
+          },
           { label: "Bachelor's degree certificate", status: MaterialStatus.READY },
         ],
       },
@@ -111,6 +145,15 @@ async function main() {
           { label: "Project proposal", note: "Org: Prisma", status: MaterialStatus.IN_PROGRESS },
           { label: "CV", status: MaterialStatus.READY },
           { label: "GitHub portfolio link", status: MaterialStatus.READY },
+          // Named but not yet asked — correct behaviour four weeks out, and
+          // exactly the row that quietly rots if nothing tracks it.
+          {
+            label: "Referee — open-source mentor",
+            status: MaterialStatus.MISSING,
+            kind: MaterialKind.RECOMMENDATION,
+            recommenderName: "Dr. Chidi Nwosu",
+            dueDate: daysFromNow(14),
+          },
         ],
       },
     },

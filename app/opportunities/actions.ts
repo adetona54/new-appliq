@@ -2,10 +2,16 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { OpportunityType, MaterialStatus, Stage } from "@prisma/client";
+import {
+  OpportunityType,
+  MaterialStatus,
+  MaterialKind,
+  Stage,
+} from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 import { displayName } from "@/lib/format";
+import { kindForLabel } from "@/lib/material-templates";
 import { syncOpportunityReminders } from "@/lib/reminder-service";
 import { sendOpportunityAddedEmail } from "@/lib/opportunity-email";
 
@@ -24,6 +30,47 @@ function str(formData: FormData, key: string): string {
 function optionalStr(formData: FormData, key: string): string | null {
   const v = str(formData, key);
   return v.length > 0 ? v : null;
+}
+
+/** A `yyyy-mm-dd` field → Date, or null when blank or unparseable. */
+function optionalDate(formData: FormData, key: string): Date | null {
+  const v = optionalStr(formData, key);
+  if (!v) return null;
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/**
+ * The recommender block for a create/update, normalised against `kind`.
+ *
+ * A DOCUMENT clears every recommender field rather than leaving them set. If a
+ * student converts a letter back into a document, stale data that the UI no
+ * longer shows would still drive lib/recommenders if it were ever converted
+ * back — invisible state that silently changes behaviour is worse than a
+ * retyped name.
+ */
+function recommenderFields(formData: FormData, kind: MaterialKind) {
+  if (kind !== MaterialKind.RECOMMENDATION) {
+    return {
+      recommenderName: null,
+      recommenderEmail: null,
+      requestedAt: null,
+      dueDate: null,
+    };
+  }
+  return {
+    recommenderName: optionalStr(formData, "recommenderName"),
+    recommenderEmail: optionalStr(formData, "recommenderEmail"),
+    requestedAt: optionalDate(formData, "requestedAt"),
+    dueDate: optionalDate(formData, "dueDate"),
+  };
+}
+
+function materialKind(formData: FormData): MaterialKind {
+  const raw = str(formData, "kind");
+  return raw in MaterialKind
+    ? (raw as MaterialKind)
+    : MaterialKind.DOCUMENT;
 }
 
 /** Resolve a material only if it belongs to the current user. Throws otherwise. */
@@ -91,6 +138,10 @@ export async function createOpportunity(formData: FormData) {
       data: materials.map((label) => ({
         opportunityId: opportunity.id,
         label,
+        // Letters are identified at creation, not at render: a "letters of
+        // recommendation" row extracted from a programme page has to start
+        // tracking who's been asked from the moment it exists.
+        kind: kindForLabel(label) as MaterialKind,
         status: MaterialStatus.MISSING,
       })),
     });
@@ -171,11 +222,15 @@ export async function addMaterial(opportunityId: string, formData: FormData) {
   const label = str(formData, "label");
   if (!label) throw new Error("Material label is required");
 
+  const kind = materialKind(formData);
+
   await prisma.requiredMaterial.create({
     data: {
       opportunityId,
       label,
       note: optionalStr(formData, "note"),
+      kind,
+      ...recommenderFields(formData, kind),
       // New materials start Missing — the checklist's whole point is watching
       // them move toward Ready.
       status: MaterialStatus.MISSING,
@@ -184,6 +239,7 @@ export async function addMaterial(opportunityId: string, formData: FormData) {
 
   revalidatePath(`/opportunities/${opportunityId}`);
   revalidatePath("/");
+  revalidatePath("/dashboard");
 }
 
 export async function updateMaterialStatus(
@@ -200,6 +256,7 @@ export async function updateMaterialStatus(
 
   revalidatePath(`/opportunities/${material.opportunity.id}`);
   revalidatePath("/");
+  revalidatePath("/dashboard");
 }
 
 export async function updateMaterial(materialId: string, formData: FormData) {
@@ -208,12 +265,43 @@ export async function updateMaterial(materialId: string, formData: FormData) {
   const label = str(formData, "label");
   if (!label) throw new Error("Material label is required");
 
+  const kind = materialKind(formData);
+
   await prisma.requiredMaterial.update({
     where: { id: materialId },
-    data: { label, note: optionalStr(formData, "note") },
+    data: {
+      label,
+      note: optionalStr(formData, "note"),
+      kind,
+      ...recommenderFields(formData, kind),
+    },
   });
 
   revalidatePath(`/opportunities/${material.opportunity.id}`);
+  revalidatePath("/dashboard");
+}
+
+/**
+ * One-tap "I asked them today" — the single most common letter update, and the
+ * one worth not making a student open a form for on a phone. Idempotent: an
+ * already-requested letter keeps its original date, because the nudge clock
+ * should run from the first ask, not the most recent tap.
+ */
+export async function markRecommenderRequested(materialId: string) {
+  const material = await ownedMaterial(materialId);
+  if (material.kind !== MaterialKind.RECOMMENDATION) {
+    throw new Error("Not a recommendation letter");
+  }
+
+  if (!material.requestedAt) {
+    await prisma.requiredMaterial.update({
+      where: { id: materialId },
+      data: { requestedAt: new Date() },
+    });
+  }
+
+  revalidatePath(`/opportunities/${material.opportunity.id}`);
+  revalidatePath("/dashboard");
 }
 
 export async function deleteMaterial(materialId: string) {
@@ -221,4 +309,5 @@ export async function deleteMaterial(materialId: string) {
   await prisma.requiredMaterial.delete({ where: { id: materialId } });
   revalidatePath(`/opportunities/${material.opportunity.id}`);
   revalidatePath("/");
+  revalidatePath("/dashboard");
 }

@@ -6,9 +6,7 @@ import { formatType, formatDate, displayName } from "@/lib/format";
 import { CompletionRing } from "@/components/CompletionRing";
 import { UrgencyBadge } from "@/components/UrgencyBadge";
 import { StagePill, type StageValue } from "@/components/StagePill";
-import { ViewNav } from "@/components/ViewNav";
-import { BottomNav } from "@/components/BottomNav";
-import { SignOutButton } from "@/components/SignOutButton";
+import { AppShell } from "@/components/AppShell";
 
 // Per-user, DB-backed view — render on demand rather than prerendering at build
 // (there's no request context or DB during `next build`).
@@ -26,26 +24,14 @@ export default async function HomePage() {
   });
 
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-            {displayName(user)}&rsquo;s applications
-          </p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
-            Every <em>document</em>, every deadline.
-          </h1>
-        </div>
-        <div className="flex shrink-0 items-center gap-3">
-          <SignOutButton />
-          <ViewNav active="list" />
-          <Link
-            href="/opportunities/new"
-            className="min-h-11 rounded-md bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
-          >
-            New
-          </Link>
-        </div>
+    <AppShell active="list" user={user} width="3xl">
+      <header>
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+          {displayName(user)}&rsquo;s applications
+        </p>
+        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+          Every <em>document</em>, every deadline.
+        </h1>
       </header>
 
       <div className="mt-10 space-y-3">
@@ -120,8 +106,6 @@ export default async function HomePage() {
           })
         )}
       </div>
-
-      <BottomNav active="list" />
-    </main>
+    </AppShell>
   );
 }

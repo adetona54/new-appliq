@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { OpportunityType, MaterialStatus } from "@prisma/client";
+import { OpportunityType, MaterialStatus, MaterialKind } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 import { syncOpportunityReminders } from "@/lib/reminder-service";
-import { templatesFor } from "@/lib/material-templates";
+import { templatesFor, kindForLabel } from "@/lib/material-templates";
 
 // Onboarding (first-run) actions. Kept separate from app/opportunities/actions
 // because these also move the user through the flow and stamp onboardedAt —
@@ -79,6 +79,9 @@ export async function finishOnboarding(opportunityId: string, formData: FormData
       data: chosen.map((label) => ({
         opportunityId: opportunity.id,
         label,
+        // Curated template kinds, so a starter "Recommendation letter" is a
+        // tracked letter from the student's very first checklist onward.
+        kind: kindForLabel(label) as MaterialKind,
         status: MaterialStatus.MISSING,
       })),
     });

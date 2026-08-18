@@ -4,9 +4,7 @@ import { getCurrentUser } from "@/lib/current-user";
 import { computeCompletion } from "@/lib/completion";
 import { displayName } from "@/lib/format";
 import type { StageValue } from "@/lib/pipeline";
-import { ViewNav } from "@/components/ViewNav";
-import { BottomNav } from "@/components/BottomNav";
-import { SignOutButton } from "@/components/SignOutButton";
+import { AppShell } from "@/components/AppShell";
 import { PipelineBoard } from "@/components/PipelineBoard";
 
 // Per-user, DB-backed board — render on demand (no request context/DB at build).
@@ -35,26 +33,14 @@ export default async function PipelinePage() {
   });
 
   return (
-    <main className="mx-auto max-w-5xl px-5 pb-28 pt-12 sm:pb-16 sm:pt-16">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
-            {displayName(user)}&rsquo;s pipeline
-          </p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
-            From <em>saved</em> to offer.
-          </h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <SignOutButton />
-          <ViewNav active="pipeline" />
-          <Link
-            href="/opportunities/new"
-            className="min-h-11 rounded-md bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
-          >
-            New
-          </Link>
-        </div>
+    <AppShell active="pipeline" user={user} width="5xl">
+      <header>
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+          {displayName(user)}&rsquo;s pipeline
+        </p>
+        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+          From <em>saved</em> to offer.
+        </h1>
       </header>
 
       {cards.length === 0 ? (
@@ -70,8 +56,6 @@ export default async function PipelinePage() {
       ) : (
         <PipelineBoard opportunities={cards} />
       )}
-
-      <BottomNav active="pipeline" />
-    </main>
+    </AppShell>
   );
 }

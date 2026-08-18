@@ -27,7 +27,18 @@ function kindCopy(kind: NotificationKind, daysLeft: number | null): string {
   return `${daysLeft ?? 7} days left`;
 }
 
-export function NotificationBell({ items }: { items: FeedItem[] }) {
+export function NotificationBell({
+  items,
+  // Which edge the panel hangs from. "right" (the default) suits a button at
+  // the right end of a page header; "left" is for the desktop side rail, where
+  // a right-anchored panel would open off the left edge of the screen.
+  align = "right",
+  size = "md",
+}: {
+  items: FeedItem[];
+  align?: "left" | "right";
+  size?: "sm" | "md";
+}) {
   const [open, setOpen] = useState(false);
   const [readIds, setReadIds] = useState<Set<string>>(
     () => new Set(items.filter((i) => i.read).map((i) => i.id)),
@@ -52,7 +63,9 @@ export function NotificationBell({ items }: { items: FeedItem[] }) {
         aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="relative grid size-11 place-items-center rounded-full border-[1.5px] border-ink bg-paper font-mono text-base font-semibold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+        className={`relative grid place-items-center rounded-full border-[1.5px] border-ink bg-paper font-mono font-semibold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
+          size === "sm" ? "size-9 text-sm" : "size-11 text-base"
+        }`}
       >
         !
         {unread > 0 && (
@@ -73,7 +86,11 @@ export function NotificationBell({ items }: { items: FeedItem[] }) {
             onClick={() => setOpen(false)}
             className="fixed inset-0 z-40 cursor-default"
           />
-          <div className="absolute right-0 z-50 mt-2 max-h-[70vh] w-[min(92vw,380px)] overflow-y-auto rounded-3xl border-[1.5px] border-ink bg-paper p-5 shadow-[8px_8px_0_0_var(--color-ink)]">
+          <div
+            className={`absolute z-50 mt-2 max-h-[70vh] w-[min(92vw,380px)] overflow-y-auto rounded-3xl border-[1.5px] border-ink bg-paper p-5 shadow-[8px_8px_0_0_var(--color-ink)] ${
+              align === "left" ? "left-0" : "right-0"
+            }`}
+          >
             <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
               <span className="text-ink">Notifications</span>
               {unread > 0 && (

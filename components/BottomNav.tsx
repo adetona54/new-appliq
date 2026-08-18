@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-// Mobile primary navigation (below sm:) — sticky bottom tab bar. The header
-// capsule (ViewNav) takes over at sm: and up; on a phone, three nav tabs plus
+// Mobile primary navigation (below sm:) — sticky bottom tab bar. The desktop
+// side rail (SideNav) takes over at sm: and up; on a phone, three nav tabs plus
 // sign-out and New in a page header overflows 360px, so the primary nav moves
 // to the thumb zone instead (CLAUDE.md §3: design for short mobile bursts).
 // Editorial-quiet on purpose — paper, hairline border, mono labels; the one

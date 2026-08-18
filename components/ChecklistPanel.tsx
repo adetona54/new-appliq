@@ -15,9 +15,12 @@ import { AddMaterialForm } from "@/components/AddMaterialForm";
 export function ChecklistPanel({
   opportunityId,
   materials,
+  suggestedLetterDue,
 }: {
   opportunityId: string;
   materials: ChecklistMaterial[];
+  /** `yyyy-mm-dd`, two weeks before this opportunity's deadline. */
+  suggestedLetterDue?: string | null;
 }) {
   const [, startTransition] = useTransition();
   const [optimisticMaterials, applyStatus] = useOptimistic(
@@ -65,6 +68,7 @@ export function ChecklistPanel({
               <ChecklistItem
                 key={material.id}
                 material={material}
+                suggestedLetterDue={suggestedLetterDue}
                 onStatusChange={handleStatusChange}
               />
             ))}

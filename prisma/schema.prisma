@@ -196,6 +196,18 @@ enum MaterialStatus {
   READY
 }
 
+// Who produces this item. DOCUMENT is something the student writes or fetches
+// themselves; RECOMMENDATION is written by a third party, which changes the
+// nature of the work entirely — you can't finish it, you can only ask and
+// chase. That asymmetry is why it's a discriminator on the checklist rather
+// than a separate model: a letter IS a required material and belongs on the
+// same list (CLAUDE.md §4 "does this make the checklist more central?"), it
+// just carries extra fields and a different sense of "what do I do next".
+enum MaterialKind {
+  DOCUMENT
+  RECOMMENDATION
+}
+
 model RequiredMaterial {
   id             String         @id @default(cuid())
   opportunityId  String
@@ -204,6 +216,19 @@ model RequiredMaterial {
   label          String         // e.g. "Personal statement", "Academic transcript", "Recommendation — Prof. X"
   note           String?        // e.g. "650 words · final", "Requested Apr 18" — short status context shown under the label
   status         MaterialStatus @default(MISSING)
+  kind           MaterialKind   @default(DOCUMENT)
+
+  // RECOMMENDATION-only. All nullable and all null on DOCUMENT rows — the
+  // fields describe the person you're waiting on, and are meaningless without
+  // one. lib/recommenders.ts derives the actionable state from them; nothing
+  // here is a duplicate of `status`, which still owns Missing/In progress/Ready.
+  recommenderName  String?
+  recommenderEmail String?
+  requestedAt      DateTime?    // when the student actually asked — nudge timing hangs off this
+  // The letter's own due date, deliberately separate from Opportunity.deadline:
+  // a recommender who delivers on the application deadline has delivered late.
+  // Never auto-written; suggested in the UI, confirmed by the student.
+  dueDate          DateTime?
 
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
