@@ -11,8 +11,15 @@ import { MiniCalendar } from "@/components/dash/MiniCalendar";
 import { NeedsAttention } from "@/components/dash/NeedsAttention";
 import { LetterWatch } from "@/components/dash/LetterWatch";
 import { buildLetterWatch } from "@/lib/recommenders";
-import { buildActivity, activityLine, ACTIVITY_WINDOW_DAYS } from "@/lib/activity";
-import type { StageValue } from "@/lib/pipeline";
+import {
+  buildActivity,
+  buildWeeklyActivity,
+  activityLine,
+  ACTIVITY_WINDOW_DAYS,
+} from "@/lib/activity";
+import { countByStage, type StageValue } from "@/lib/pipeline";
+import { ActivityChart } from "@/components/dash/ActivityChart";
+import { PipelineFunnel } from "@/components/dash/PipelineFunnel";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +30,9 @@ export const dynamic = "force-dynamic";
 // spotlight → applications whose checklists expand in place → deadline
 // calendar + cross-application "needs attention" list. Every number still
 // flows through lib/dashboard, downstream of Pillars 1–4.
+
+/** Weeks shown in the activity chart. Also sizes the history query below. */
+const CHART_WEEKS = 8;
 
 function greeting(hour: number): string {
   if (hour < 12) return "Good morning";
@@ -61,11 +71,12 @@ export default async function DashboardPage() {
 
   // Activity is the only thing on this page that asks a question about *time*
   // rather than current state, so it's the only thing that needs history
-  // (lib/activity.ts). Scoped to the window plus a day of slack so a row
-  // written just outside it can't flicker in and out between renders.
-  const windowStart = new Date(
-    now.getTime() - (ACTIVITY_WINDOW_DAYS + 1) * 24 * 60 * 60 * 1000,
-  );
+  // (lib/activity.ts). One fetch serves both readers — the 7-day headline
+  // sentence and the 8-week chart — so the two can never disagree about what
+  // happened. Sized to the longer of the two, plus a day of slack so a row
+  // written just outside the window can't flicker in and out between renders.
+  const historyDays = Math.max(ACTIVITY_WINDOW_DAYS, CHART_WEEKS * 7) + 1;
+  const windowStart = new Date(now.getTime() - historyDays * 24 * 60 * 60 * 1000);
   const events = await prisma.stageEvent.findMany({
     where: {
       opportunity: { userId: user.id },
@@ -78,18 +89,17 @@ export default async function DashboardPage() {
     select: { createdAt: true },
   });
 
-  const activity = buildActivity(
-    {
-      events: events.map((e) => ({
-        from: e.from as StageValue | null,
-        to: e.to as StageValue,
-        createdAt: e.createdAt,
-      })),
-      createdAt: createdAt.map((o) => o.createdAt),
-
-    },
-    now,
-  );
+  const history = {
+    events: events.map((e) => ({
+      from: e.from as StageValue | null,
+      to: e.to as StageValue,
+      createdAt: e.createdAt,
+    })),
+    createdAt: createdAt.map((o) => o.createdAt),
+  };
+  const activity = buildActivity(history, now);
+  const weeklyActivity = buildWeeklyActivity(history, now, CHART_WEEKS);
+  const funnel = countByStage(opportunities.map((o) => ({ stage: o.stage as StageValue })));
   // "Waiting on you" means active and not yet fully assembled — an application
   // whose checklist is done is waiting on the institution, not the student.
   const openCount = d.active.filter((e) => e.ready < e.total).length;
@@ -225,6 +235,8 @@ export default async function DashboardPage() {
               />
             </div>
             <div className="flex flex-col gap-5">
+              <ActivityChart weeks={weeklyActivity} />
+              <PipelineFunnel rows={funnel} />
               <MiniCalendar month={calendar} />
               <LetterWatch rows={letters} />
               <NeedsAttention rows={attention} />

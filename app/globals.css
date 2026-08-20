@@ -43,6 +43,32 @@
   --font-display: var(--font-outfit), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-label: var(--font-inter), system-ui, sans-serif;
+
+  /* Chart marks. These are NOT the pill colours and must not be swapped for
+     them: the brand pastels are built to sit behind ink text inside a bordered
+     badge, and as chart fills on cream they measure 1.1–1.6:1 contrast with
+     lightness ~0.82–0.90 — they fail every check a categorical palette has to
+     pass. These are darker steps of the same hues, produced by running the
+     dataviz validator until all six checks passed against the #f4efe6 surface.
+     Re-run it before changing any value here; do not eyeball CVD safety. */
+
+  /* Two-series activity chart. Worst pair ΔE 31.8 (protan), 33.9 normal. */
+  --color-chart-saved: #6d4bd8;
+  --color-chart-applied: #b87d08;
+
+  /* Funnel ramp — sequential, one hue, light→dark, ordered by PIPELINE
+     POSITION and never by value (a value-ramp on categories is an
+     anti-pattern). Lightness is monotonic: 0.835 → 0.745 → 0.585 → 0.427.
+     The light end of any sequential ramp is inherently low-contrast on a light
+     surface (1.47:1 here); the relief is that every bar is directly labelled
+     with its stage and value, and the track behind it defines the shape. */
+  --color-funnel-1: #b4da55;
+  --color-funnel-2: #8cc02b;
+  --color-funnel-3: #5e8c1a;
+  --color-funnel-4: #3a5a0d;
+  /* Rejected: deliberately achromatic. It is not a fifth category competing for
+     attention, it is the pipeline's exit. */
+  --color-funnel-out: #b7b1a6;
 }
 
 :root {

@@ -8,7 +8,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
-// Step 3 of 3 — the payoff. The checklist is the wedge (CLAUDE.md §1), so
+// Step 4 of 4 — the payoff. The checklist is the wedge (CLAUDE.md §1), so
 // onboarding ends by handing the user a populated one rather than a dashboard.
 export default async function OnboardingChecklistPage({
   params,
@@ -28,8 +28,8 @@ export default async function OnboardingChecklistPage({
   const finish = finishOnboarding.bind(null, opportunity.id);
 
   return (
-    <OnboardingShell step={3} eyebrow="Required documents">
-      <h1 className="mt-2 font-display text-4xl leading-tight">
+    <OnboardingShell step={4} eyebrow="Required documents">
+      <h1 className="mt-4 font-display text-4xl leading-tight">
         What does <em>{opportunity.title}</em> ask for?
       </h1>
       <p className="mt-3 text-sm text-muted-ink">

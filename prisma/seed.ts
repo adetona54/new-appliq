@@ -66,6 +66,7 @@ async function main() {
       applicationUrl: "https://mastercardfdn.org/all/scholars/",
       deadline: daysFromNow(5), // hot
       stage: Stage.APPLIED,
+      createdAt: daysAgo(21),
       // Stage history, so the dashboard's activity line has something true to
       // say. Saved three weeks ago, submitted two days ago — which is what
       // makes "you applied to 1 opportunity this week" correct rather than
@@ -110,6 +111,7 @@ async function main() {
       applicationUrl: "https://www.chevening.org/scholarships/",
       deadline: daysFromNow(12), // warm
       stage: Stage.SAVED,
+      createdAt: daysAgo(4),
       // Genesis only — saved, not yet moved.
       stageEvents: { create: [{ from: null, to: Stage.SAVED, createdAt: daysAgo(4) }] },
       requiredMaterials: {
@@ -152,6 +154,7 @@ async function main() {
       applicationUrl: "https://summerofcode.withgoogle.com/",
       deadline: daysFromNow(28), // cool
       stage: Stage.SAVED,
+      createdAt: daysAgo(1),
       // Genesis only — saved, not yet moved.
       stageEvents: { create: [{ from: null, to: Stage.SAVED, createdAt: daysAgo(1) }] },
       requiredMaterials: {
@@ -168,6 +171,63 @@ async function main() {
             recommenderName: "Dr. Chidi Nwosu",
             dueDate: daysFromNow(14),
           },
+        ],
+      },
+    },
+  });
+
+  // Two older applications that have travelled further. Without them every
+  // funnel stage past Applied is empty and the chart demonstrates nothing —
+  // and a student tracking 14 things (Amina, CLAUDE.md §3) always has some in
+  // flight and some already lost.
+  await prisma.opportunity.create({
+    data: {
+      userId: user.id,
+      title: "MEST Africa Entrepreneurial Training Programme",
+      type: OpportunityType.ACCELERATOR,
+      organization: "MEST Africa",
+      applicationUrl: "https://meltwater.org/",
+      deadline: daysFromNow(9), // warm — interview scheduled
+      stage: Stage.INTERVIEW,
+      createdAt: daysAgo(45),
+      stageEvents: {
+        create: [
+          { from: null, to: Stage.SAVED, createdAt: daysAgo(45) },
+          { from: Stage.SAVED, to: Stage.APPLIED, createdAt: daysAgo(30) },
+          { from: Stage.APPLIED, to: Stage.INTERVIEW, createdAt: daysAgo(9) },
+        ],
+      },
+      requiredMaterials: {
+        create: [
+          { label: "Pitch deck", note: "12 slides · v3", status: MaterialStatus.READY },
+          { label: "Founder bios", status: MaterialStatus.READY },
+          { label: "Traction summary", status: MaterialStatus.IN_PROGRESS },
+        ],
+      },
+    },
+  });
+
+  await prisma.opportunity.create({
+    data: {
+      userId: user.id,
+      title: "DAAD EPOS Development-Related Postgraduate Course",
+      type: OpportunityType.SCHOLARSHIP,
+      organization: "DAAD",
+      applicationUrl: "https://www.daad.de/en/",
+      deadline: daysAgo(14), // already passed; terminal stage keeps it off the active list
+      stage: Stage.REJECTED,
+      createdAt: daysAgo(52),
+      stageEvents: {
+        create: [
+          { from: null, to: Stage.SAVED, createdAt: daysAgo(52) },
+          { from: Stage.SAVED, to: Stage.APPLIED, createdAt: daysAgo(40) },
+          { from: Stage.APPLIED, to: Stage.REJECTED, createdAt: daysAgo(14) },
+        ],
+      },
+      requiredMaterials: {
+        create: [
+          { label: "Motivation letter", status: MaterialStatus.READY },
+          { label: "Two years' work experience proof", status: MaterialStatus.READY },
         ],
       },
     },

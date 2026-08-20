@@ -20,6 +20,19 @@ export const STAGE_ORDER: StageValue[] = [
   "REJECTED",
 ];
 
+/**
+ * Count per stage, in STAGE_ORDER, always all five (zeroes included) so the
+ * funnel chart keeps a stable shape as applications move.
+ */
+export function countByStage<T extends { stage: StageValue }>(
+  opportunities: T[],
+): { stage: StageValue; count: number }[] {
+  return STAGE_ORDER.map((stage) => ({
+    stage,
+    count: opportunities.filter((o) => o.stage === stage).length,
+  }));
+}
+
 export interface StageColumn<T> {
   stage: StageValue;
   opportunities: T[];

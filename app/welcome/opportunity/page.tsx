@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
-// Step 2 of 3. Four fields, one of them required. The full opportunity form
+// Step 3 of 4. Four fields, one of them required. The full opportunity form
 // (/opportunities/new) has more — this is deliberately the short version,
 // because the point of onboarding is to reach a populated checklist fast.
 export default async function FirstOpportunityPage({
@@ -17,8 +17,8 @@ export default async function FirstOpportunityPage({
   const { error } = await searchParams;
 
   return (
-    <OnboardingShell step={2} eyebrow="Your first opportunity">
-      <h1 className="mt-2 font-display text-4xl leading-tight">
+    <OnboardingShell step={3} eyebrow="Your first opportunity">
+      <h1 className="mt-4 font-display text-4xl leading-tight">
         What are you <em>applying</em> for?
       </h1>
       <p className="mt-3 text-sm text-muted-ink">

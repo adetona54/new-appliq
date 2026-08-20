@@ -13,7 +13,35 @@ import { templatesFor, kindForLabel } from "@/lib/material-templates";
 // the ordinary CRUD actions should stay unaware that onboarding exists.
 
 /**
- * Step 2 → 3. Creates the user's first opportunity and hands off to the
+ * Step 2 → 3. Saves the optional profile fields.
+ *
+ * Every field is optional, and a blank one clears rather than preserves: the
+ * form shows current values, so an emptied box is the student deleting it, not
+ * declining to answer. Never blocks — a profile is worth having, but not worth
+ * standing between a new user and their first checklist (CLAUDE.md §10).
+ */
+export async function saveProfile(formData: FormData) {
+  const user = await getCurrentUser();
+
+  const field = (key: string): string | null => {
+    const v = String(formData.get(key) ?? "").trim();
+    return v.length > 0 ? v.slice(0, 120) : null;
+  };
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      school: field("school"),
+      fieldOfStudy: field("fieldOfStudy"),
+      country: field("country"),
+    },
+  });
+
+  redirect("/welcome/opportunity");
+}
+
+/**
+ * Step 3 → 4. Creates the user's first opportunity and hands off to the
  * checklist picker. Intentionally asks for less than the full "new
  * opportunity" form — title, type and deadline are enough to be useful, and
  * every extra field on a phone is a chance to abandon.

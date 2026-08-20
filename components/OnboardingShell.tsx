@@ -1,8 +1,13 @@
-// Shared frame for the three onboarding steps: a mono step counter and the
-// narrow single-column measure. Separate from the app shell because onboarding
-// deliberately has no nav — there is exactly one thing to do on each screen.
+// Shared frame for the onboarding steps: a labelled step counter, a segmented
+// progress bar, and the narrow single-column measure. Separate from the app
+// shell because onboarding deliberately has no nav — there is exactly one thing
+// to do on each screen.
+//
+// The bar is segments rather than a percentage fill because the steps are
+// discrete and countable: a student should be able to see "two more screens",
+// not estimate it from a bar's width.
 
-const TOTAL_STEPS = 3;
+const TOTAL_STEPS = 4;
 
 export function OnboardingShell({
   step,
@@ -24,6 +29,25 @@ export function OnboardingShell({
           {step}/{TOTAL_STEPS}
         </span>
       </div>
+
+      <ol
+        aria-label={`Step ${step} of ${TOTAL_STEPS}`}
+        className="mt-3 flex gap-1.5"
+      >
+        {Array.from({ length: TOTAL_STEPS }, (_, i) => {
+          const n = i + 1;
+          return (
+            <li
+              key={n}
+              aria-current={n === step ? "step" : undefined}
+              className={`h-1.5 flex-1 rounded-full ${
+                n < step ? "bg-ink/25" : n === step ? "bg-lime" : "bg-ink/10"
+              }`}
+            />
+          );
+        })}
+      </ol>
+
       {children}
     </main>
   );

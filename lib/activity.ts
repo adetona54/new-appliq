@@ -97,6 +97,64 @@ export function buildActivity(
 }
 
 // ---------------------------------------------------------------------------
+// Weekly series (the activity chart)
+// ---------------------------------------------------------------------------
+
+export interface WeekBucket {
+  /** Start of the 7-day bucket, inclusive. */
+  start: Date;
+  /** Opportunities first saved in this bucket. */
+  saved: number;
+  /** Moved into APPLIED in this bucket. */
+  applied: number;
+}
+
+/**
+ * The last `weeks` seven-day buckets, oldest first.
+ *
+ * Rolling buckets anchored to `now` rather than calendar weeks: a student
+ * looking at this on a Wednesday wants "the last eight weeks", and a calendar
+ * grid would show a stub week whose short bar looks like a collapse in effort
+ * rather than a Monday.
+ */
+export function buildWeeklyActivity(
+  input: ActivityInput,
+  now: Date = new Date(),
+  weeks = 8,
+): WeekBucket[] {
+  const buckets: WeekBucket[] = Array.from({ length: weeks }, (_, i) => ({
+    // Bucket 0 is the oldest; the last bucket ends at `now`.
+    start: new Date(now.getTime() - (weeks - i) * 7 * MS_PER_DAY),
+    saved: 0,
+    applied: 0,
+  }));
+
+  /** Bucket index for a date, or -1 when it falls outside the window. */
+  const indexOf = (d: Date): number => {
+    const agoDays = (now.getTime() - d.getTime()) / MS_PER_DAY;
+    // Future-dated rows land in the newest bucket, matching within().
+    if (agoDays < 0) return weeks - 1;
+    const idx = weeks - 1 - Math.floor(agoDays / 7);
+    return idx >= 0 && idx < weeks ? idx : -1;
+  };
+
+  for (const d of input.createdAt) {
+    const i = indexOf(d);
+    if (i >= 0) buckets[i].saved += 1;
+  }
+  for (const e of input.events) {
+    // Same rule as buildActivity: a genesis row is the opportunity appearing,
+    // which `createdAt` already counts as a save. Counting it here too would
+    // double it.
+    if (e.from === null || e.to !== "APPLIED") continue;
+    const i = indexOf(e.createdAt);
+    if (i >= 0) buckets[i].applied += 1;
+  }
+
+  return buckets;
+}
+
+// ---------------------------------------------------------------------------
 // Copy
 // ---------------------------------------------------------------------------
 

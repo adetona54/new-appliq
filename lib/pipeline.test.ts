@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { groupByStage, STAGE_ORDER, type StageValue } from "./pipeline";
+import { groupByStage, countByStage, STAGE_ORDER, type StageValue } from "./pipeline";
 
 type Opp = { id: string; stage: StageValue };
 
@@ -35,5 +35,21 @@ describe("groupByStage", () => {
     ];
     const applied = groupByStage(opps).find((c) => c.stage === "APPLIED");
     expect(applied?.opportunities.map((o) => o.id)).toEqual(["x", "y", "z"]);
+  });
+});
+
+describe("countByStage", () => {
+  const opp = (stage: StageValue) => ({ stage });
+
+  it("always returns all five stages in STAGE_ORDER, zeroes included", () => {
+    const rows = countByStage([opp("SAVED")]);
+    expect(rows.map((r) => r.stage)).toEqual(STAGE_ORDER);
+    expect(rows.find((r) => r.stage === "OFFER")!.count).toBe(0);
+  });
+
+  it("counts each stage", () => {
+    const rows = countByStage([opp("SAVED"), opp("SAVED"), opp("OFFER")]);
+    expect(rows.find((r) => r.stage === "SAVED")!.count).toBe(2);
+    expect(rows.find((r) => r.stage === "OFFER")!.count).toBe(1);
   });
 });

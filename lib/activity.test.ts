@@ -3,6 +3,7 @@ import {
   ACTIVITY_WINDOW_DAYS,
   activityLine,
   buildActivity,
+  buildWeeklyActivity,
   type ActivityInput,
   type StageEventInput,
 } from "./activity";
@@ -149,5 +150,51 @@ describe("activityLine", () => {
 
   it("says nothing extra when a quiet week has nothing outstanding either", () => {
     expect(activityLine({ ...base, quiet: true }, 0)).toBe("Nothing moved this week.");
+  });
+});
+
+describe("buildWeeklyActivity", () => {
+  it("returns the requested number of buckets, oldest first", () => {
+    const b = buildWeeklyActivity(input(), NOW, 8);
+    expect(b).toHaveLength(8);
+    expect(b[0].start.getTime()).toBeLessThan(b[7].start.getTime());
+  });
+
+  it("buckets saves by age", () => {
+    const b = buildWeeklyActivity(
+      input({ createdAt: [daysAgo(1), daysAgo(3), daysAgo(10)] }),
+      NOW,
+      8,
+    );
+    expect(b[7].saved).toBe(2); // this week
+    expect(b[6].saved).toBe(1); // last week
+  });
+
+  it("drops anything older than the window rather than piling it into bucket 0", () => {
+    const b = buildWeeklyActivity(input({ createdAt: [daysAgo(200)] }), NOW, 8);
+    expect(b.reduce((s, x) => s + x.saved, 0)).toBe(0);
+  });
+
+  it("counts applications from real moves only, never the genesis row", () => {
+    const b = buildWeeklyActivity(
+      input({ events: [ev(null, "APPLIED", 1), ev("SAVED", "APPLIED", 1)] }),
+      NOW,
+      8,
+    );
+    expect(b[7].applied).toBe(1);
+  });
+
+  it("ignores stage moves that are not into APPLIED", () => {
+    const b = buildWeeklyActivity(
+      input({ events: [ev("APPLIED", "INTERVIEW", 1)] }),
+      NOW,
+      8,
+    );
+    expect(b.reduce((s, x) => s + x.applied, 0)).toBe(0);
+  });
+
+  it("puts a future-dated row in the newest bucket", () => {
+    const b = buildWeeklyActivity(input({ createdAt: [daysAgo(-3)] }), NOW, 8);
+    expect(b[7].saved).toBe(1);
   });
 });
