@@ -11,7 +11,7 @@ export default function SignUpPage() {
 
   return (
     <>
-      <h1 className="mt-6 font-serif text-4xl leading-tight">
+      <h1 className="mt-6 font-display text-4xl leading-tight">
         Stop losing track of what&rsquo;s <em>due</em>.
       </h1>
       <p className="mt-3 text-sm text-muted-ink">
@@ -25,7 +25,7 @@ export default function SignUpPage() {
         googleEnabled={googleEnabled}
       />
 
-      <p className="mt-8 font-mono text-xs text-muted-ink">
+      <p className="mt-8 font-label text-xs text-muted-ink">
         Already tracking?{" "}
         <Link href="/sign-in" className="text-ink underline underline-offset-4">
           Sign in

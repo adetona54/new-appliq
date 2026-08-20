@@ -35,20 +35,20 @@ export default async function PipelinePage() {
   return (
     <AppShell active="pipeline" user={user} width="5xl">
       <header>
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+        <p className="font-label text-xs uppercase tracking-widest text-muted-ink">
           {displayName(user)}&rsquo;s pipeline
         </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
           From <em>saved</em> to offer.
         </h1>
       </header>
 
       {cards.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-ink/20 p-10 text-center">
-          <p className="font-serif text-2xl">Nothing in the pipeline yet.</p>
+          <p className="font-display text-2xl">Nothing in the pipeline yet.</p>
           <Link
             href="/opportunities/new"
-            className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
+            className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-label text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
           >
             Add an opportunity
           </Link>

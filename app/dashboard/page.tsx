@@ -11,6 +11,8 @@ import { MiniCalendar } from "@/components/dash/MiniCalendar";
 import { NeedsAttention } from "@/components/dash/NeedsAttention";
 import { LetterWatch } from "@/components/dash/LetterWatch";
 import { buildLetterWatch } from "@/lib/recommenders";
+import { buildActivity, activityLine, ACTIVITY_WINDOW_DAYS } from "@/lib/activity";
+import type { StageValue } from "@/lib/pipeline";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +58,41 @@ export default async function DashboardPage() {
 
   const now = new Date();
   const d = buildDashboard(opportunities, now);
+
+  // Activity is the only thing on this page that asks a question about *time*
+  // rather than current state, so it's the only thing that needs history
+  // (lib/activity.ts). Scoped to the window plus a day of slack so a row
+  // written just outside it can't flicker in and out between renders.
+  const windowStart = new Date(
+    now.getTime() - (ACTIVITY_WINDOW_DAYS + 1) * 24 * 60 * 60 * 1000,
+  );
+  const events = await prisma.stageEvent.findMany({
+    where: {
+      opportunity: { userId: user.id },
+      createdAt: { gte: windowStart },
+    },
+    select: { from: true, to: true, createdAt: true },
+  });
+  const createdAt = await prisma.opportunity.findMany({
+    where: { userId: user.id, createdAt: { gte: windowStart } },
+    select: { createdAt: true },
+  });
+
+  const activity = buildActivity(
+    {
+      events: events.map((e) => ({
+        from: e.from as StageValue | null,
+        to: e.to as StageValue,
+        createdAt: e.createdAt,
+      })),
+      createdAt: createdAt.map((o) => o.createdAt),
+
+    },
+    now,
+  );
+  // "Waiting on you" means active and not yet fully assembled — an application
+  // whose checklist is done is waiting on the institution, not the student.
+  const openCount = d.active.filter((e) => e.ready < e.total).length;
 
   const spotlightApp: SpotlightApp | null = d.mostUrgent
     ? (() => {
@@ -122,13 +159,23 @@ export default async function DashboardPage() {
   return (
     <AppShell active="dashboard" user={user} width="6xl">
       <header>
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+        <p className="font-label text-xs uppercase tracking-widest text-muted-ink">
           Dashboard · {monthLabel}
         </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
           {greeting(now.getHours())}, <em>{displayName(user)}</em>.
         </h1>
-        <p className="mt-2.5 text-sm text-muted-ink">
+
+        {/* The week in one sentence. Sized between the greeting and the meta
+            line because it carries the actual news — and it's derived
+            arithmetic over stage history, never a guess (lib/activity.ts). */}
+        {!empty && (
+          <p className="mt-4 max-w-xl border-l-[3px] border-lime pl-3.5 text-base leading-relaxed sm:text-lg">
+            {activityLine(activity, openCount)}
+          </p>
+        )}
+
+        <p className="mt-4 text-sm text-muted-ink">
           {d.activeCount} active{" "}
           {d.activeCount === 1 ? "application" : "applications"}
           {d.overdue > 0 ? (
@@ -146,13 +193,13 @@ export default async function DashboardPage() {
 
       {empty ? (
         <div className="mt-10 rounded-3xl border-[1.5px] border-dashed border-ink/25 p-10 text-center">
-          <p className="font-serif text-2xl">Nothing to report yet.</p>
+          <p className="font-display text-2xl">Nothing to report yet.</p>
           <p className="mt-2 text-sm text-muted-ink">
             Add an opportunity and its documents — this page fills in as you go.
           </p>
           <Link
             href="/opportunities/new"
-            className="mt-6 inline-block min-h-11 rounded-full border-[1.5px] border-ink bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none sm:py-2.5"
+            className="mt-6 inline-block min-h-11 rounded-full border-[1.5px] border-ink bg-lime px-5 py-3 font-label text-xs uppercase tracking-wide text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none sm:py-2.5"
           >
             Add an opportunity
           </Link>

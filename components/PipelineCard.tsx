@@ -33,11 +33,11 @@ export function PipelineCard({
   return (
     <article className="rounded-xl border border-ink/10 bg-paper p-4">
       <Link href={`/opportunities/${opportunity.id}`} className="block group">
-        <p className="truncate font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+        <p className="truncate font-label text-[10px] uppercase tracking-widest text-muted-ink">
           {formatType(opportunity.type)}
           {opportunity.organization ? ` · ${opportunity.organization}` : ""}
         </p>
-        <p className="mt-1 line-clamp-2 font-serif text-lg leading-snug group-hover:underline decoration-lime decoration-2 underline-offset-2">
+        <p className="mt-1 line-clamp-2 font-display text-lg leading-snug group-hover:underline decoration-lime decoration-2 underline-offset-2">
           {opportunity.title}
         </p>
       </Link>
@@ -45,7 +45,7 @@ export function PipelineCard({
       <div className="mt-3 flex items-center gap-3">
         <CompletionRing percent={percent} size={44} strokeWidth={5} caption="" />
         <div className="min-w-0">
-          <p className="font-serif text-base tabular-nums">
+          <p className="font-display text-base tabular-nums">
             {ready}
             <span className="text-muted-ink">/{total}</span>
             <span className="ml-1 font-sans text-xs text-muted-ink">ready</span>

@@ -91,7 +91,7 @@ async function ownedOpportunity(opportunityId: string) {
   const user = await getCurrentUser();
   const opportunity = await prisma.opportunity.findUnique({
     where: { id: opportunityId },
-    select: { id: true, userId: true },
+    select: { id: true, userId: true, stage: true },
   });
   if (!opportunity || opportunity.userId !== user.id) {
     throw new Error("Opportunity not found");
@@ -122,6 +122,10 @@ export async function createOpportunity(formData: FormData) {
       organization: optionalStr(formData, "organization"),
       applicationUrl: optionalStr(formData, "applicationUrl"),
       deadline: deadline && !Number.isNaN(deadline.getTime()) ? deadline : null,
+      // Genesis event: `from` is null because the opportunity did not move
+      // here, it began here. buildActivity() reads that null and correctly
+      // scores this as a save rather than as pipeline progress.
+      stageEvents: { create: { from: null, to: Stage.SAVED } },
     },
   });
 
@@ -196,16 +200,29 @@ export async function updateDeadline(
 
 export async function updateStage(opportunityId: string, stage: Stage) {
   if (!(stage in Stage)) throw new Error("Invalid stage");
-  await ownedOpportunity(opportunityId);
+  const existing = await ownedOpportunity(opportunityId);
 
-  await prisma.opportunity.update({
-    where: { id: opportunityId },
-    data: { stage },
-  });
+  // A no-op tap (dragging a card back where it was, double-tapping a stage)
+  // must not write history — it would show up as activity the student didn't do.
+  if (existing.stage === stage) return;
+
+  // The update and its history row go together or not at all: a stage change
+  // with no event is invisible to the activity summary forever, and an event
+  // with no change is a lie. Nothing else writes stage_events.
+  await prisma.$transaction([
+    prisma.opportunity.update({
+      where: { id: opportunityId },
+      data: { stage },
+    }),
+    prisma.stageEvent.create({
+      data: { opportunityId, from: existing.stage, to: stage },
+    }),
+  ]);
 
   // Stage shows on the board, the home list, and the detail header.
   revalidatePath("/pipeline");
   revalidatePath("/");
+  revalidatePath("/dashboard");
   revalidatePath(`/opportunities/${opportunityId}`);
 }
 

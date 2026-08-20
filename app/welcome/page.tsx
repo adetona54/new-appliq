@@ -13,7 +13,7 @@ export default async function WelcomePage() {
 
   return (
     <OnboardingShell step={1} eyebrow="Welcome">
-      <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+      <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
         Hello, {displayName(user)}. Let&rsquo;s set up your{" "}
         <em>first checklist</em>.
       </h1>
@@ -27,14 +27,14 @@ export default async function WelcomePage() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <Link
           href="/welcome/opportunity"
-          className="rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
+          className="rounded-md bg-lime px-5 py-3 font-label text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90"
         >
           Add my first opportunity
         </Link>
         <form action={skipOnboarding}>
           <button
             type="submit"
-            className="font-mono text-xs uppercase tracking-wide text-muted-ink transition-colors hover:text-ink"
+            className="font-label text-xs uppercase tracking-wide text-muted-ink transition-colors hover:text-ink"
           >
             Skip for now
           </button>

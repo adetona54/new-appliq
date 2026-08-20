@@ -177,6 +177,7 @@ model Opportunity {
   requiredMaterials RequiredMaterial[]
   reminders         Reminder[]
   notifications     Notification[]
+  stageEvents       StageEvent[]
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -184,6 +185,32 @@ model Opportunity {
   @@index([userId, stage])
   @@index([userId, deadline])
   @@map("opportunities")
+}
+
+// Stage history — the append-only record of how an application moved.
+//
+// `Opportunity.stage` is a snapshot: it says where something is, never when it
+// got there or where it came from. That makes any question phrased over time
+// ("how many did I apply to this week?", "how is my pipeline trending?")
+// unanswerable, and `updatedAt` is not a substitute — editing a deadline bumps
+// it just as much as submitting an application does.
+//
+// Append-only on purpose: rows are written when a stage changes and never
+// updated or deleted (except by cascade). A history you can rewrite is not
+// history. `from` is null for the row recorded at creation.
+model StageEvent {
+  id            String      @id @default(cuid())
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  from      Stage?
+  to        Stage
+  createdAt DateTime @default(now())
+
+  // The activity summary reads "every event for this user's opportunities
+  // since <date>", so the index leads with the opportunity and orders by time.
+  @@index([opportunityId, createdAt])
+  @@map("stage_events")
 }
 
 // Pillar 1: Document Checklist — THE core wedge feature. Do not simplify this

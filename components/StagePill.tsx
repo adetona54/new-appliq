@@ -27,7 +27,7 @@ export function StagePill({ stage }: { stage: StageValue }) {
   const meta = STAGE_META[stage];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${meta.pill}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-label text-[11px] uppercase tracking-wide ${meta.pill}`}
     >
       <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${meta.swatch}`} />
       {meta.label}

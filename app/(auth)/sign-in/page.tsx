@@ -11,7 +11,7 @@ export default function SignInPage() {
 
   return (
     <>
-      <h1 className="mt-6 font-serif text-4xl leading-tight">
+      <h1 className="mt-6 font-display text-4xl leading-tight">
         Welcome <em>back</em>.
       </h1>
       <p className="mt-3 text-sm text-muted-ink">
@@ -24,7 +24,7 @@ export default function SignInPage() {
         googleEnabled={googleEnabled}
       />
 
-      <p className="mt-8 font-mono text-xs text-muted-ink">
+      <p className="mt-8 font-label text-xs text-muted-ink">
         No account yet?{" "}
         <Link href="/sign-up" className="text-ink underline underline-offset-4">
           Start tracking

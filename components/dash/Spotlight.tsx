@@ -30,10 +30,10 @@ export function Spotlight({ app }: { app: SpotlightApp }) {
 
   return (
     <section className="relative overflow-hidden rounded-3xl border-[1.5px] border-ink bg-ink p-6 text-paper sm:p-7">
-      <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-lime">
+      <p className="flex items-center gap-2.5 font-label text-[11px] uppercase tracking-[0.08em] text-lime">
         <span aria-hidden>✦</span> Most urgent
       </p>
-      <h2 className="mt-2.5 max-w-[520px] font-serif text-2xl leading-[1.05] tracking-tight sm:text-3xl">
+      <h2 className="mt-2.5 max-w-[520px] font-display text-2xl leading-[1.05] tracking-tight sm:text-3xl">
         {app.organization ? `${app.organization} — ` : ""}
         {app.title}
       </h2>

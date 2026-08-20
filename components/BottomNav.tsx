@@ -31,7 +31,7 @@ export function BottomNav({
               key={item.key}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 font-mono text-[11px] uppercase tracking-wide transition-colors active:opacity-70 ${
+              className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 font-label text-[11px] uppercase tracking-wide transition-colors active:opacity-70 ${
                 isActive ? "text-ink" : "text-muted-ink"
               }`}
             >

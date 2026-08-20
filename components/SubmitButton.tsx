@@ -8,7 +8,7 @@ import { useFormStatus } from "react-dom";
 export function SubmitButton({
   children,
   pendingLabel,
-  className = "rounded-md bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 disabled:opacity-50",
+  className = "rounded-md bg-ink px-5 py-2.5 font-label text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 disabled:opacity-50",
 }: {
   children: React.ReactNode;
   pendingLabel?: string;

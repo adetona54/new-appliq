@@ -11,7 +11,7 @@ export default function AuthLayout({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-12">
       <Link
         href="/sign-in"
-        className="font-mono text-xs uppercase tracking-widest text-muted-ink"
+        className="font-label text-xs uppercase tracking-widest text-muted-ink"
       >
         Appliq
       </Link>

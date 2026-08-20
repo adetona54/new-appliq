@@ -55,17 +55,17 @@ export function PipelineBoard({
                   aria-hidden
                   className={`h-2.5 w-2.5 rounded-full ${meta.swatch}`}
                 />
-                <h2 className="font-mono text-xs uppercase tracking-widest">
+                <h2 className="font-label text-xs uppercase tracking-widest">
                   {meta.label}
                 </h2>
-                <span className="font-mono text-xs text-muted-ink">
+                <span className="font-label text-xs text-muted-ink">
                   {cards.length}
                 </span>
               </div>
 
               <div className="mt-3 flex flex-col gap-3">
                 {cards.length === 0 ? (
-                  <p className="rounded-xl border border-dashed border-ink/15 px-3 py-6 text-center font-mono text-[11px] uppercase tracking-wide text-muted-ink">
+                  <p className="rounded-xl border border-dashed border-ink/15 px-3 py-6 text-center font-label text-[11px] uppercase tracking-wide text-muted-ink">
                     Empty
                   </p>
                 ) : (
@@ -97,16 +97,16 @@ export function PipelineBoard({
                   aria-hidden
                   className={`h-2.5 w-2.5 rounded-full ${meta.swatch}`}
                 />
-                <h2 className="font-mono text-xs uppercase tracking-widest">
+                <h2 className="font-label text-xs uppercase tracking-widest">
                   {meta.label}
                 </h2>
-                <span className="font-mono text-xs text-muted-ink">
+                <span className="font-label text-xs text-muted-ink">
                   {cards.length}
                 </span>
               </div>
 
               {cards.length === 0 ? (
-                <p className="px-1 py-1.5 font-mono text-[10px] uppercase tracking-wide text-muted-ink/70">
+                <p className="px-1 py-1.5 font-label text-[10px] uppercase tracking-wide text-muted-ink/70">
                   Nothing here
                 </p>
               ) : (

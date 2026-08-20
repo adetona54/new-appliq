@@ -26,10 +26,10 @@ export default async function HomePage() {
   return (
     <AppShell active="list" user={user} width="3xl">
       <header>
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+        <p className="font-label text-xs uppercase tracking-widest text-muted-ink">
           {displayName(user)}&rsquo;s applications
         </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
           Every <em>document</em>, every deadline.
         </h1>
       </header>
@@ -37,14 +37,14 @@ export default async function HomePage() {
       <div className="mt-10 space-y-3">
         {opportunities.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ink/20 p-10 text-center">
-            <p className="font-serif text-2xl">Nothing tracked yet.</p>
+            <p className="font-display text-2xl">Nothing tracked yet.</p>
             <p className="mt-2 text-sm text-muted-ink">
               Add your first scholarship, fellowship, or internship — then build
               its document checklist.
             </p>
             <Link
               href="/opportunities/new"
-              className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
+              className="mt-6 inline-block min-h-11 rounded-md bg-lime px-5 py-3 font-label text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 active:opacity-70 sm:py-2.5"
             >
               Add an opportunity
             </Link>
@@ -75,29 +75,29 @@ export default async function HomePage() {
                 className="hidden sm:block"
               />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-mono text-[11px] uppercase tracking-widest text-muted-ink">
+                <p className="truncate font-label text-[11px] uppercase tracking-widest text-muted-ink">
                   {formatType(opp.type)}
                   {opp.organization ? ` · ${opp.organization}` : ""}
                 </p>
-                <p className="mt-1 line-clamp-2 font-serif text-lg leading-snug sm:text-xl">
+                <p className="mt-1 line-clamp-2 font-display text-lg leading-snug sm:text-xl">
                   {opp.title}
                 </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <StagePill stage={opp.stage as StageValue} />
                     <UrgencyBadge deadline={opp.deadline} />
                     {opp.deadline && (
-                      <span className="font-mono text-xs text-muted-ink">
+                      <span className="font-label text-xs text-muted-ink">
                         {formatDate(opp.deadline)}
                       </span>
                     )}
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <span className="font-serif text-2xl tabular-nums">
+                  <span className="font-display text-2xl tabular-nums">
                     {completion.ready}
                     <span className="text-muted-ink">/{completion.total}</span>
                   </span>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+                  <p className="font-label text-[10px] uppercase tracking-widest text-muted-ink">
                     ready
                   </p>
                 </div>

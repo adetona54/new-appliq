@@ -9,24 +9,86 @@
 @source "../components";
 @source "../lib";
 
-/* Keep tailwind.config.ts as the single source of brand tokens (CLAUDE.md §4).
-   Tailwind v4 is CSS-first, but @config lets the existing JS config stay
-   authoritative so tokens live in one place. Path is relative to this file. */
-@config "../tailwind.config.ts";
+/* Brand tokens — the single source of truth (CLAUDE.md §4).
+   ------------------------------------------------------------------
+   These used to live in tailwind.config.ts, pulled in with `@config`. That
+   worked for generating utilities but silently broke every hand-written
+   `var(--color-*)`: Tailwind v4's v3-compat path inlines theme values straight
+   into the utilities (`.bg-lime{background-color:#c7f23c}`) and never emits the
+   custom properties. So `background-color: var(--color-paper)` below resolved
+   to nothing, and `font-family: var(--font-sans)` fell through to Tailwind's
+   preflight system stack — body copy was not actually rendering in the brand
+   font at all. It went unnoticed because <body> also carries the `bg-paper`
+   utility, which masked the dead background.
+
+   `@theme` is the v4-native mechanism and does both jobs: it generates the same
+   utilities AND emits real CSS variables, so tokens work in utilities and in
+   plain CSS alike. Tokens still live in exactly one place — this block.
+   Do not reintroduce tailwind.config.ts or @config. */
+@theme {
+  --color-paper: #f4efe6; /* primary light background */
+  --color-ink: #16140f; /* primary dark background / text on paper */
+  --color-lime: #c7f23c; /* the one loud accent — CTAs, progress, "ready". Sparing use only. */
+  --color-coral: #ff6a4d; /* urgency / "hot" states */
+  --color-lilac: #c9b8ff; /* "saved" pipeline stage, tertiary accents */
+  --color-sky: #9bd4ff; /* tertiary accent, used sparingly */
+  --color-butter: #ffd86b; /* "applied" pipeline stage, warm-urgency states */
+  --color-muted-ink: #6b655a; /* secondary text / captions on paper */
+
+  /* Two families, three roles. The keys name the ROLE, not the classification:
+     there is no serif and no monospace in the product any more. `--font-label`
+     is Inter too — what makes a label a label is uppercase + letter-spacing,
+     not a different typeface. The referenced vars are set by next/font in
+     app/layout.tsx, which self-hosts both faces. */
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-label: var(--font-inter), system-ui, sans-serif;
+}
 
 :root {
   color-scheme: light;
 }
 
 body {
-  /* Brand tokens from tailwind.config.ts (paper background, ink text).
-     Tailwind v4 exposes @config JS tokens as CSS variables (--color-*,
-     --font-*), which keeps the JS config the single source (CLAUDE.md §4).
-     The old theme() calls broke on Tailwind 4.3 — the compat layer emits an
-     unresolvable './&' import. Do not reintroduce theme() here. */
+  /* These now resolve, because the tokens above are declared with @theme
+     rather than @config — see the note there. Do not reintroduce theme()
+     calls either; they broke on Tailwind 4.3 (the compat layer emits an
+     unresolvable './&' import). */
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Outfit is a geometric sans and sets loose by default at display sizes; the
+   negative tracking is what makes a headline read as one confident block
+   rather than spaced-out lettering. Applied once here so no headline has to
+   remember `tracking-tight`. */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* The emphasis device.
+   The brand's recurring move used to be an italic word inside a headline —
+   that was Fraunces' trick, and Outfit has no italic (a browser would fake one
+   by slanting the glyphs, which looks broken at display sizes). So the device
+   is re-cut, not dropped: the emphasised word now gets a lime highlighter
+   swipe behind it. Same job — one word carries the sentence — in the accent
+   colour the palette already reserves for emphasis (CLAUDE.md §4).
+
+   background-size on the Y axis is the swipe's thickness; positioning it at
+   88% sits it over the baseline like a marker stroke rather than a fill. */
+.font-display em {
+  font-style: normal;
+  font-weight: 600;
+  background-image: linear-gradient(
+    var(--color-lime),
+    var(--color-lime)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 88%;
+  /* Keeps the swipe from crowding the following character. */
+  padding-right: 0.04em;
 }

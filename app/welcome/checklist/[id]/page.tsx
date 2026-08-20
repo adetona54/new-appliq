@@ -29,7 +29,7 @@ export default async function OnboardingChecklistPage({
 
   return (
     <OnboardingShell step={3} eyebrow="Required documents">
-      <h1 className="mt-2 font-serif text-4xl leading-tight">
+      <h1 className="mt-2 font-display text-4xl leading-tight">
         What does <em>{opportunity.title}</em> ask for?
       </h1>
       <p className="mt-3 text-sm text-muted-ink">
@@ -55,13 +55,13 @@ export default async function OnboardingChecklistPage({
           ))}
         </ul>
 
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+        <p className="mt-4 font-label text-[10px] uppercase tracking-widest text-muted-ink">
           Each starts as Missing — you&rsquo;ll move them to In Progress and Ready
         </p>
 
         <SubmitButton
           pendingLabel="Building your checklist…"
-          className="mt-6 w-full rounded-md bg-lime px-5 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="mt-6 w-full rounded-md bg-lime px-5 py-3 font-label text-xs uppercase tracking-wide text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           Build my checklist
         </SubmitButton>

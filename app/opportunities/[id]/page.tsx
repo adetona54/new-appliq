@@ -56,17 +56,17 @@ export default async function OpportunityPage({
     <AppShell active="list" user={user} width="3xl">
       <Link
         href="/"
-        className="font-mono text-xs uppercase tracking-widest text-muted-ink hover:text-ink"
+        className="font-label text-xs uppercase tracking-widest text-muted-ink hover:text-ink"
       >
         ← All applications
       </Link>
 
       <header className="mt-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+        <p className="font-label text-xs uppercase tracking-widest text-muted-ink">
           {formatType(opportunity.type)}
           {opportunity.organization ? ` · ${opportunity.organization}` : ""}
         </p>
-        <h1 className="mt-2 font-serif text-4xl leading-tight sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
           {opportunity.title}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -80,7 +80,7 @@ export default async function OpportunityPage({
               href={opportunity.applicationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-wide text-ink underline decoration-lime decoration-2 underline-offset-4"
+              className="font-label text-xs uppercase tracking-wide text-ink underline decoration-lime decoration-2 underline-offset-4"
             >
               Application page ↗
             </a>
@@ -109,7 +109,7 @@ export default async function OpportunityPage({
       >
         <SubmitButton
           pendingLabel="Deleting…"
-          className="font-mono text-xs uppercase tracking-wide text-muted-ink hover:text-coral disabled:opacity-50"
+          className="font-label text-xs uppercase tracking-wide text-muted-ink hover:text-coral disabled:opacity-50"
         >
           Delete this opportunity
         </SubmitButton>

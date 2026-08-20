@@ -66,6 +66,16 @@ async function main() {
       applicationUrl: "https://mastercardfdn.org/all/scholars/",
       deadline: daysFromNow(5), // hot
       stage: Stage.APPLIED,
+      // Stage history, so the dashboard's activity line has something true to
+      // say. Saved three weeks ago, submitted two days ago — which is what
+      // makes "you applied to 1 opportunity this week" correct rather than
+      // decorative.
+      stageEvents: {
+        create: [
+          { from: null, to: Stage.SAVED, createdAt: daysAgo(21) },
+          { from: Stage.SAVED, to: Stage.APPLIED, createdAt: daysAgo(2) },
+        ],
+      },
       requiredMaterials: {
         create: [
           { label: "Personal statement", note: "650 words · final", status: MaterialStatus.READY },
@@ -100,6 +110,8 @@ async function main() {
       applicationUrl: "https://www.chevening.org/scholarships/",
       deadline: daysFromNow(12), // warm
       stage: Stage.SAVED,
+      // Genesis only — saved, not yet moved.
+      stageEvents: { create: [{ from: null, to: Stage.SAVED, createdAt: daysAgo(4) }] },
       requiredMaterials: {
         create: [
           { label: "Leadership essay", note: "Draft 2 of 4", status: MaterialStatus.IN_PROGRESS },
@@ -140,6 +152,8 @@ async function main() {
       applicationUrl: "https://summerofcode.withgoogle.com/",
       deadline: daysFromNow(28), // cool
       stage: Stage.SAVED,
+      // Genesis only — saved, not yet moved.
+      stageEvents: { create: [{ from: null, to: Stage.SAVED, createdAt: daysAgo(1) }] },
       requiredMaterials: {
         create: [
           { label: "Project proposal", note: "Org: Prisma", status: MaterialStatus.IN_PROGRESS },

@@ -53,7 +53,7 @@ export function ApplicationsList({
 
   return (
     <div className="flex flex-col gap-1.5 rounded-3xl border-[1.5px] border-ink bg-white/40 p-2">
-      <div className="flex items-center justify-between px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-ink">
+      <div className="flex items-center justify-between px-3 py-2.5 font-label text-[11px] uppercase tracking-[0.08em] text-muted-ink">
         <span>Applications · {apps.length} active</span>
         <span className="hidden sm:inline">sorted by deadline</span>
       </div>
@@ -74,7 +74,7 @@ export function ApplicationsList({
               className="grid min-h-16 w-full grid-cols-[1fr_auto] items-center gap-x-4 px-4 py-3.5 text-left sm:grid-cols-[1fr_auto_auto_auto_1.25rem]"
             >
               <span className="min-w-0">
-                <span className="block truncate font-mono text-[10px] uppercase tracking-[0.06em] text-muted-ink">
+                <span className="block truncate font-label text-[10px] uppercase tracking-[0.06em] text-muted-ink">
                   {app.organization ?? "Application"}
                 </span>
                 <span className="mt-0.5 block truncate text-[15px] font-semibold leading-snug">
@@ -96,7 +96,7 @@ export function ApplicationsList({
                 />
               </span>
 
-              <span className="hidden w-10 text-right font-mono text-[11px] text-muted-ink sm:col-start-4 sm:row-start-1 sm:block">
+              <span className="hidden w-10 text-right font-label text-[11px] text-muted-ink sm:col-start-4 sm:row-start-1 sm:block">
                 {app.percent}%
               </span>
 
@@ -134,7 +134,7 @@ export function ApplicationsList({
                         {m.label}
                       </span>
                       <span
-                        className={`rounded-full border border-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.05em] ${PILL_CLASS[m.status]}`}
+                        className={`rounded-full border border-ink px-2 py-0.5 font-label text-[9px] uppercase tracking-[0.05em] ${PILL_CLASS[m.status]}`}
                       >
                         {PILL_TEXT[m.status]}
                       </span>
@@ -142,7 +142,7 @@ export function ApplicationsList({
                   ))
                 )}
                 <div className="mt-1.5 flex items-center justify-between gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-muted-ink">
+                  <span className="font-label text-[10px] uppercase tracking-[0.05em] text-muted-ink">
                     {app.ready} of {app.total} ready
                   </span>
                   <Link

@@ -59,7 +59,7 @@ export async function AppShell({
             aria-hidden
             className="size-4 shrink-0 rounded-[5px] border-[1.5px] border-ink bg-lime"
           />
-          <span className="font-serif text-xl leading-none tracking-tight">
+          <span className="font-display text-xl leading-none tracking-tight">
             Appliq
           </span>
         </Link>

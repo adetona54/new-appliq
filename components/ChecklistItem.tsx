@@ -141,7 +141,7 @@ export function ChecklistItem({
         <div
           role="radiogroup"
           aria-label="What kind of item is this"
-          className="flex gap-1.5 font-mono text-[11px] uppercase tracking-wide"
+          className="flex gap-1.5 font-label text-[11px] uppercase tracking-wide"
         >
           {(["DOCUMENT", "RECOMMENDATION"] as const).map((k) => (
             <button
@@ -163,7 +163,7 @@ export function ChecklistItem({
 
         {kind === "RECOMMENDATION" && (
           <div className="flex flex-col gap-2 rounded-lg border border-ink/15 bg-white/40 p-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+            <p className="font-label text-[10px] uppercase tracking-[0.12em] text-muted-ink">
               Who you&rsquo;re waiting on
             </p>
             <input
@@ -181,7 +181,7 @@ export function ChecklistItem({
               aria-label="Recommender email"
               className="min-h-11 rounded-md border border-ink/15 bg-white/60 px-3 py-2 text-sm outline-none focus:border-ink/40"
             />
-            <label className="flex flex-col gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+            <label className="flex flex-col gap-1 font-label text-[10px] uppercase tracking-[0.12em] text-muted-ink">
               Asked on
               <input
                 name="requestedAt"
@@ -190,7 +190,7 @@ export function ChecklistItem({
                 className="min-h-11 rounded-md border border-ink/15 bg-white/60 px-3 py-2 font-sans text-sm normal-case tracking-normal text-ink outline-none focus:border-ink/40"
               />
             </label>
-            <label className="flex flex-col gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+            <label className="flex flex-col gap-1 font-label text-[10px] uppercase tracking-[0.12em] text-muted-ink">
               Letter due
               <input
                 name="dueDate"
@@ -208,7 +208,7 @@ export function ChecklistItem({
           </div>
         )}
 
-        <div className="flex gap-2 font-mono text-xs uppercase tracking-wide">
+        <div className="flex gap-2 font-label text-xs uppercase tracking-wide">
           <button
             type="submit"
             disabled={isPending}
@@ -258,7 +258,7 @@ export function ChecklistItem({
         {isLetter && state && (
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span
-              className={`shrink-0 rounded-full border border-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.05em] ${STATE_PILL[state]}`}
+              className={`shrink-0 rounded-full border border-ink px-2 py-0.5 font-label text-[9px] uppercase tracking-[0.05em] ${STATE_PILL[state]}`}
             >
               {recommenderStateLabel(state)}
             </span>
@@ -266,7 +266,7 @@ export function ChecklistItem({
               {describeRecommender(letter)}
             </span>
             {material.dueDate && (
-              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-ink">
+              <span className="shrink-0 font-label text-[10px] uppercase tracking-[0.06em] text-muted-ink">
                 due {formatDate(material.dueDate)}
               </span>
             )}
@@ -274,7 +274,7 @@ export function ChecklistItem({
         )}
 
         {material.note && (
-          <p className="mt-0.5 truncate font-mono text-xs text-muted-ink">
+          <p className="mt-0.5 truncate font-label text-xs text-muted-ink">
             {material.note}
           </p>
         )}
@@ -286,7 +286,7 @@ export function ChecklistItem({
           value={material.status}
           onChange={(status) => onStatusChange(material.id, status)}
         />
-        <div className="flex shrink-0 items-center gap-1.5 font-mono text-xs uppercase tracking-wide text-muted-ink">
+        <div className="flex shrink-0 items-center gap-1.5 font-label text-xs uppercase tracking-wide text-muted-ink">
           {askedButton && (
             <span className="flex min-h-11 items-center">{askedButton}</span>
           )}
@@ -316,7 +316,7 @@ export function ChecklistItem({
           onChange={(status) => onStatusChange(material.id, status)}
         />
       </div>
-      <div className="hidden shrink-0 items-center gap-1 font-mono text-xs uppercase tracking-wide text-muted-ink sm:order-3 sm:flex">
+      <div className="hidden shrink-0 items-center gap-1 font-label text-xs uppercase tracking-wide text-muted-ink sm:order-3 sm:flex">
         {askedButton && <span className="py-1">{askedButton}</span>}
         <button
           type="button"

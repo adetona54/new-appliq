@@ -16,11 +16,11 @@ export function OnboardingShell({
   return (
     <main className="mx-auto max-w-xl px-5 py-12 sm:py-16">
       <div className="flex items-center gap-3">
-        <span className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+        <span className="font-label text-xs uppercase tracking-widest text-muted-ink">
           {eyebrow}
         </span>
         <span className="h-px flex-1 bg-ink/10" />
-        <span className="font-mono text-xs tabular-nums text-muted-ink">
+        <span className="font-label text-xs tabular-nums text-muted-ink">
           {step}/{TOTAL_STEPS}
         </span>
       </div>

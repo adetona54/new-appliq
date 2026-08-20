@@ -53,14 +53,14 @@ export function SideNav({
             aria-hidden
             className="size-5 shrink-0 rounded-[6px] border-[1.5px] border-ink bg-lime"
           />
-          <span className="font-serif text-2xl leading-none tracking-tight">
+          <span className="font-display text-2xl leading-none tracking-tight">
             Appliq
           </span>
         </Link>
         <NotificationBell items={notifications} align="left" size="sm" />
       </div>
 
-      <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+      <p className="mt-8 font-label text-[10px] uppercase tracking-[0.14em] text-muted-ink">
         Navigate
       </p>
 
@@ -87,7 +87,7 @@ export function SideNav({
 
       <Link
         href="/opportunities/new"
-        className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-ink bg-lime px-3 py-2.5 font-mono text-xs uppercase tracking-wide text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none"
+        className="mt-6 flex min-h-11 items-center justify-center gap-2 rounded-lg border-[1.5px] border-ink bg-lime px-3 py-2.5 font-label text-xs uppercase tracking-wide text-ink transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-0 active:translate-y-0 active:shadow-none"
       >
         <Plus size={15} weight="bold" aria-hidden />
         New application
@@ -97,7 +97,7 @@ export function SideNav({
       <div className="flex-1" />
 
       <div className="border-t-[1.5px] border-ink/15 pt-4">
-        <p className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+        <p className="truncate font-label text-[10px] uppercase tracking-[0.12em] text-muted-ink">
           Signed in as
         </p>
         <p className="mt-1 truncate text-sm font-medium">{userName}</p>
@@ -107,7 +107,7 @@ export function SideNav({
         <form action={signOutAction}>
           <button
             type="submit"
-            className="mt-2 inline-flex min-h-9 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-muted-ink transition-colors hover:text-coral"
+            className="mt-2 inline-flex min-h-9 items-center gap-1.5 font-label text-[11px] uppercase tracking-wide text-muted-ink transition-colors hover:text-coral"
           >
             <SignOut size={14} weight="bold" aria-hidden />
             Sign out

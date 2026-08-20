@@ -38,7 +38,7 @@ export function StatusPill({ status }: { status: MaterialStatusValue }) {
   const meta = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide ${meta.pill}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-label text-[11px] uppercase tracking-wide ${meta.pill}`}
     >
       <span aria-hidden className={`text-sm leading-none ${meta.dot}`}>
         {meta.icon}

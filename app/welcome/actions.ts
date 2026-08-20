@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { OpportunityType, MaterialStatus, MaterialKind } from "@prisma/client";
+import { OpportunityType, MaterialStatus, MaterialKind, Stage } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/current-user";
 import { syncOpportunityReminders } from "@/lib/reminder-service";
@@ -42,6 +42,10 @@ export async function createFirstOpportunity(formData: FormData) {
       type,
       organization: organization || null,
       deadline,
+      // Genesis event — see the equivalent in app/opportunities/actions.ts.
+      // Onboarding creates opportunities too, and history that starts only
+      // when a student uses the *other* form is history with a hole in it.
+      stageEvents: { create: { from: null, to: Stage.SAVED } },
     },
   });
 

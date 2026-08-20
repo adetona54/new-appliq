@@ -17,7 +17,7 @@ export function MiniCalendar({ month }: { month: CalendarMonth }) {
 
   return (
     <div className="rounded-3xl border-[1.5px] border-ink bg-white/40 p-5">
-      <div className="mb-3.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+      <div className="mb-3.5 flex items-center justify-between font-label text-[11px] uppercase tracking-[0.08em]">
         <span className="text-ink">{month.monthLabel}</span>
         <span className="text-muted-ink">{datedDays} dated</span>
       </div>
@@ -26,7 +26,7 @@ export function MiniCalendar({ month }: { month: CalendarMonth }) {
         {DOW.map((d, i) => (
           <div
             key={i}
-            className="py-1 text-center font-mono text-[9px] uppercase text-muted-ink"
+            className="py-1 text-center font-label text-[9px] uppercase text-muted-ink"
           >
             {d}
           </div>
@@ -37,7 +37,7 @@ export function MiniCalendar({ month }: { month: CalendarMonth }) {
           ) : (
             <div
               key={c.day}
-              className={`relative flex aspect-square items-start justify-start rounded-md border p-1 font-mono text-[10px] ${
+              className={`relative flex aspect-square items-start justify-start rounded-md border p-1 font-label text-[10px] ${
                 c.today
                   ? "border-ink bg-ink font-medium text-paper"
                   : "border-ink/15 bg-paper text-ink"
@@ -55,7 +55,7 @@ export function MiniCalendar({ month }: { month: CalendarMonth }) {
         )}
       </div>
 
-      <div className="mt-3 flex items-center gap-3.5 font-mono text-[9px] uppercase tracking-[0.05em] text-muted-ink">
+      <div className="mt-3 flex items-center gap-3.5 font-label text-[9px] uppercase tracking-[0.05em] text-muted-ink">
         <span className="flex items-center gap-1">
           <span aria-hidden className="size-[5px] rounded-full bg-coral" /> ≤7d
         </span>

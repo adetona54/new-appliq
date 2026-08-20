@@ -32,7 +32,7 @@ export function StageControl({
             aria-checked={active}
             disabled={disabled || active}
             onClick={() => onChange(stage)}
-            className={`rounded-full px-3 py-2.5 font-mono text-[10px] uppercase tracking-wide transition-colors disabled:cursor-default sm:px-2.5 sm:py-1 ${
+            className={`rounded-full px-3 py-2.5 font-label text-[10px] uppercase tracking-wide transition-colors disabled:cursor-default sm:px-2.5 sm:py-1 ${
               active
                 ? meta.pill
                 : "border border-ink/15 text-muted-ink hover:border-ink/40 hover:text-ink active:bg-ink/10"

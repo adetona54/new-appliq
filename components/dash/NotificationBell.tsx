@@ -63,7 +63,7 @@ export function NotificationBell({
         aria-label={`Notifications${unread > 0 ? `, ${unread} unread` : ""}`}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`relative grid place-items-center rounded-full border-[1.5px] border-ink bg-paper font-mono font-semibold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
+        className={`relative grid place-items-center rounded-full border-[1.5px] border-ink bg-paper font-label font-semibold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0 ${
           size === "sm" ? "size-9 text-sm" : "size-11 text-base"
         }`}
       >
@@ -71,7 +71,7 @@ export function NotificationBell({
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border border-ink bg-coral px-1 py-0.5 font-mono text-[10px] font-medium leading-none text-paper"
+            className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full border border-ink bg-coral px-1 py-0.5 font-label text-[10px] font-medium leading-none text-paper"
           >
             {unread > 9 ? "9+" : unread}
           </span>
@@ -91,7 +91,7 @@ export function NotificationBell({
               align === "left" ? "left-0" : "right-0"
             }`}
           >
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+            <div className="flex items-center justify-between font-label text-[11px] uppercase tracking-[0.08em]">
               <span className="text-ink">Notifications</span>
               {unread > 0 && (
                 <button
@@ -105,7 +105,7 @@ export function NotificationBell({
             </div>
 
             {items.length === 0 ? (
-              <p className="mt-4 font-serif text-lg italic leading-snug text-ink/60">
+              <p className="mt-4 font-display text-lg leading-snug text-ink/70">
                 Nothing needs you — deadlines beyond a week out don&rsquo;t
                 earn a bell.
               </p>
@@ -122,7 +122,7 @@ export function NotificationBell({
                       >
                         <span
                           aria-hidden
-                          className={`shrink-0 rounded-full border border-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.05em] ${KIND_PILL[item.kind]}`}
+                          className={`shrink-0 rounded-full border border-ink px-2 py-0.5 font-label text-[9px] uppercase tracking-[0.05em] ${KIND_PILL[item.kind]}`}
                         >
                           {kindCopy(item.kind, item.daysLeft)}
                         </span>
@@ -131,7 +131,7 @@ export function NotificationBell({
                             {item.title}
                           </span>
                           {item.organization && (
-                            <span className="block truncate font-mono text-[10px] uppercase tracking-[0.04em] text-muted-ink">
+                            <span className="block truncate font-label text-[10px] uppercase tracking-[0.04em] text-muted-ink">
                               {item.organization}
                             </span>
                           )}

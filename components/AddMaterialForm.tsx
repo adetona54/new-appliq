@@ -56,7 +56,7 @@ export function AddMaterialForm({ opportunityId }: { opportunityId: string }) {
         <button
           type="submit"
           disabled={isPending}
-          className="min-h-11 rounded-md bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 disabled:opacity-50 sm:min-h-0 sm:py-2"
+          className="min-h-11 rounded-md bg-ink px-4 py-2.5 font-label text-xs uppercase tracking-wide text-paper transition-opacity hover:opacity-90 active:opacity-70 disabled:opacity-50 sm:min-h-0 sm:py-2"
         >
           {isPending ? "Adding…" : "Add"}
         </button>
@@ -65,7 +65,7 @@ export function AddMaterialForm({ opportunityId }: { opportunityId: string }) {
       <div
         role="radiogroup"
         aria-label="Who produces this item"
-        className="mt-2 flex gap-1.5 font-mono text-[10px] uppercase tracking-wide"
+        className="mt-2 flex gap-1.5 font-label text-[10px] uppercase tracking-wide"
       >
         {(["DOCUMENT", "RECOMMENDATION"] as const).map((k) => (
           <button

@@ -26,7 +26,7 @@ export function UrgencyBadge({
 }) {
   if (!deadline) {
     return (
-      <span className="inline-flex items-center rounded-full border border-ink/15 bg-ink/5 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-ink">
+      <span className="inline-flex items-center rounded-full border border-ink/15 bg-ink/5 px-2.5 py-0.5 font-label text-[11px] uppercase tracking-wide text-muted-ink">
         No deadline
       </span>
     );
@@ -39,7 +39,7 @@ export function UrgencyBadge({
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-ink px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide ${URGENCY_STYLE[urgency]}`}
+      className={`inline-flex items-center rounded-full border border-ink px-2.5 py-0.5 font-label text-[11px] font-medium uppercase tracking-wide ${URGENCY_STYLE[urgency]}`}
     >
       {label(date, now)}
     </span>

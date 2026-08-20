@@ -45,10 +45,10 @@ export function ChecklistPanel({
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8">
         <CompletionRing percent={completion.percent} />
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-ink">
+          <p className="font-label text-xs uppercase tracking-widest text-muted-ink">
             Documents
           </p>
-          <p className="mt-1 font-serif text-2xl">
+          <p className="mt-1 font-display text-2xl">
             {completion.ready} of {completion.total} ready
           </p>
           <p className="mt-1 text-sm text-muted-ink">

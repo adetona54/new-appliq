@@ -10,7 +10,7 @@ export function NeedsAttention({ rows }: { rows: AttentionRow[] }) {
 
   return (
     <div className="rounded-3xl border-[1.5px] border-ink bg-white/40 p-5">
-      <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+      <div className="mb-3 flex items-center justify-between font-label text-[11px] uppercase tracking-[0.08em]">
         <span className="text-ink">Needs attention</span>
         {rows.length > 0 && (
           <span
@@ -24,7 +24,7 @@ export function NeedsAttention({ rows }: { rows: AttentionRow[] }) {
       </div>
 
       {rows.length === 0 ? (
-        <p className="font-serif text-lg italic text-ink/60">
+        <p className="font-display text-lg text-ink/70">
           Nothing missing — everything you need is ready or underway.
         </p>
       ) : (
@@ -46,7 +46,7 @@ export function NeedsAttention({ rows }: { rows: AttentionRow[] }) {
                 <span className="min-w-0 flex-1 leading-snug">
                   <span className="block truncate font-medium">{r.label}</span>
                   <span
-                    className={`block truncate font-mono text-[10px] uppercase tracking-[0.04em] ${
+                    className={`block truncate font-label text-[10px] uppercase tracking-[0.04em] ${
                       r.sharedAcross ? "text-coral" : "text-muted-ink"
                     }`}
                   >

@@ -15,7 +15,7 @@ import type { ExtractedOpportunity } from "@/lib/link-extract";
 
 const inputClass =
   "w-full rounded-md border border-ink/15 bg-white/60 px-3 py-2.5 text-sm outline-none focus:border-ink/40";
-const labelClass = "font-mono text-xs uppercase tracking-widest text-muted-ink";
+const labelClass = "font-label text-xs uppercase tracking-widest text-muted-ink";
 
 export function NewOpportunityForm() {
   const [found, setFound] = useState<ExtractedOpportunity | null>(null);
@@ -126,7 +126,7 @@ export function NewOpportunityForm() {
                     key={c.isoDate}
                     type="button"
                     onClick={() => setChosenDeadline(c.isoDate)}
-                    className={`rounded-md border px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`rounded-md border px-2.5 py-1.5 font-label text-xs transition-colors ${
                       chosenDeadline === c.isoDate
                         ? "border-ink bg-lime text-ink"
                         : "border-ink/20 bg-white/60 hover:border-ink/50"
@@ -156,7 +156,7 @@ export function NewOpportunityForm() {
 
         {found?.materials && found.materials.length > 0 && (
           <div className="rounded-xl border border-ink/10 bg-white/40 p-4">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-ink">
+            <p className="font-label text-[10px] uppercase tracking-widest text-muted-ink">
               Documents this page asks for
             </p>
             <p className="mt-1 text-xs text-muted-ink">
@@ -184,7 +184,7 @@ export function NewOpportunityForm() {
           <SubmitButton pendingLabel="Saving…">Save opportunity</SubmitButton>
           <Link
             href="/"
-            className="font-mono text-xs uppercase tracking-wide text-muted-ink hover:text-ink"
+            className="font-label text-xs uppercase tracking-wide text-muted-ink hover:text-ink"
           >
             Cancel
           </Link>

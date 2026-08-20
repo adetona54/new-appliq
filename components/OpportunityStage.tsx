@@ -27,7 +27,7 @@ export function OpportunityStage({
 
   return (
     <div>
-      <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-ink">
+      <p className="mb-2 font-label text-xs uppercase tracking-widest text-muted-ink">
         Pipeline stage
       </p>
       <StageControl value={optimisticStage} onChange={handleChange} />

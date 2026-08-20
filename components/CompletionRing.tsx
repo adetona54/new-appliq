@@ -77,7 +77,7 @@ export function CompletionRing({
           visibly above center on every captionless ring. */}
       <div className="absolute inset-0 flex items-center justify-center">
         <span
-          className="font-serif leading-none tabular-nums"
+          className="font-display leading-none tabular-nums"
           style={{
             fontSize: numeralSize,
             transform: `translateY(${OPTICAL_NUDGE_EM}em)`,
@@ -95,7 +95,7 @@ export function CompletionRing({
           style={{ top: `${50 + NUMERAL_RATIO * 55}%` }}
         >
           <span
-            className="font-mono uppercase tracking-widest text-muted-ink"
+            className="font-label uppercase tracking-widest text-muted-ink"
             style={{ fontSize: captionSize }}
           >
             {caption}

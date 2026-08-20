@@ -33,7 +33,7 @@ export function LetterWatch({ rows }: { rows: LetterRow[] }) {
 
   return (
     <div className="rounded-3xl border-[1.5px] border-ink bg-white/40 p-5">
-      <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+      <div className="mb-3 flex items-center justify-between font-label text-[11px] uppercase tracking-[0.08em]">
         <span className="flex items-center gap-1.5 text-ink">
           <Envelope size={14} weight="bold" aria-hidden />
           Letters
@@ -50,7 +50,7 @@ export function LetterWatch({ rows }: { rows: LetterRow[] }) {
       </div>
 
       {rows.length === 0 ? (
-        <p className="font-serif text-lg italic text-ink/60">
+        <p className="font-display text-lg text-ink/70">
           No letters outstanding — nobody to chase this week.
         </p>
       ) : (
@@ -62,7 +62,7 @@ export function LetterWatch({ rows }: { rows: LetterRow[] }) {
                 className="flex min-h-11 items-start gap-2.5 border-b border-dashed border-ink/15 py-2.5 text-[13px] last:border-0 active:opacity-70"
               >
                 <span
-                  className={`mt-0.5 shrink-0 rounded-full border border-ink px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.05em] ${STATE_PILL[r.state]}`}
+                  className={`mt-0.5 shrink-0 rounded-full border border-ink px-2 py-0.5 font-label text-[9px] uppercase tracking-[0.05em] ${STATE_PILL[r.state]}`}
                 >
                   {recommenderStateLabel(r.state)}
                 </span>
@@ -73,7 +73,7 @@ export function LetterWatch({ rows }: { rows: LetterRow[] }) {
                   <span className="block truncate text-[11px] text-muted-ink">
                     {r.description}
                   </span>
-                  <span className="mt-0.5 block truncate font-mono text-[10px] uppercase tracking-[0.04em] text-muted-ink">
+                  <span className="mt-0.5 block truncate font-label text-[10px] uppercase tracking-[0.04em] text-muted-ink">
                     {r.context}
                   </span>
                 </span>
