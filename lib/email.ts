@@ -5,14 +5,41 @@ import { Resend } from "resend";
 // sender identity, the sandbox recipient override, and error handling so each
 // message type only has to render its own subject/html/text.
 
-const FROM = process.env.REMINDER_FROM_EMAIL || "Appliq <onboarding@resend.dev>";
-
-// DEV-ONLY: with an unverified Resend domain the sandbox only delivers to the
-// account owner. Set REMINDER_TEST_RECIPIENT to route every email to one inbox
-// for testing. Leave unset in production so mail goes to each user's address.
-const TEST_RECIPIENT = process.env.REMINDER_TEST_RECIPIENT?.trim();
+const FROM = () =>
+  process.env.REMINDER_FROM_EMAIL || "Appliq <onboarding@resend.dev>";
 
 export type SendResult = { ok: boolean; error?: string };
+
+/**
+ * Which address actually receives this message.
+ *
+ * REMINDER_TEST_RECIPIENT exists because an unverified Resend domain only
+ * delivers to the account owner, so dev needs every message funnelled into one
+ * inbox. That override is **ignored in production**, deliberately and loudly.
+ *
+ * It used to be enforced by a comment saying "leave unset in production". A
+ * comment is not a guard: one copied env var would have quietly redirected
+ * every student's deadline reminders to a single mailbox, and the symptom —
+ * mail sending successfully, to the wrong person — is invisible from inside the
+ * app. The failure mode has to be "the override stops working", never "every
+ * user silently stops receiving mail".
+ *
+ * Env is read per call rather than at module load so the guard can be tested
+ * and so a platform that injects env late still gets the right answer.
+ */
+export function resolveRecipient(to: string): string {
+  const override = process.env.REMINDER_TEST_RECIPIENT?.trim();
+  if (!override) return to;
+
+  if (process.env.NODE_ENV === "production") {
+    console.error(
+      "[email] REMINDER_TEST_RECIPIENT is set in production — ignoring it. " +
+        "Unset it; it is a development-only override. Delivering to the real recipient.",
+    );
+    return to;
+  }
+  return override;
+}
 
 /**
  * Sends one email via Resend. Never throws — failures come back as
@@ -31,12 +58,12 @@ export async function sendEmail(opts: {
     return { ok: false, error: "RESEND_API_KEY not set" };
   }
 
-  const recipient = TEST_RECIPIENT || opts.to;
+  const recipient = resolveRecipient(opts.to);
 
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: FROM,
+      from: FROM(),
       to: recipient,
       subject: opts.subject,
       html: opts.html,
